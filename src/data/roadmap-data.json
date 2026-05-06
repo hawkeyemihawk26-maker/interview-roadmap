@@ -1,0 +1,1137 @@
+[
+  {
+    "id": "1",
+    "name": "AI/ML Engineering",
+    "slug": "ai-ml",
+    "icon": "Brain",
+    "description": "Master Agentic Workflows, RAG, and Large Action Models in the era of Bedrock Nova.",
+    "foundation": {
+      "title": "Core Foundations",
+      "items": [
+        "Transformers Architecture",
+        "Prompt Engineering 2.0",
+        "Vector Databases",
+        "Embeddings & Tokenization"
+      ]
+    },
+    "advanced": {
+      "title": "2026 Specializations",
+      "items": [
+        "Agentic Orchestration (LangGraph/CrewAI)",
+        "Bedrock Nova Integration",
+        "Multi-modal RAG",
+        "LLM Fine-tuning & Distillation"
+      ]
+    },
+    "interviewVault": [
+      {
+        "id": "ai-ml-1",
+        "question": "What is Agentic RAG and how does it differ from standard RAG?",
+        "answer": "Agentic RAG uses autonomous agents to iteratively reason about queries, retrieve multi-step context, and validate answers, whereas standard RAG is a single-shot retrieve-and-generate process.",
+        "difficulty": "Medium",
+        "tags": [
+          "RAG",
+          "Agents"
+        ]
+      },
+      {
+        "id": "ai-ml-2",
+        "question": "Explain the significance of AWS Bedrock Nova in 2026.",
+        "answer": "Bedrock Nova provides high-speed, multi-modal reasoning capabilities with native support for tool-use and long-context windows (2M+ tokens), enabling complex agentic workflows.",
+        "difficulty": "Hard",
+        "tags": [
+          "AWS",
+          "LLM"
+        ]
+      },
+      {
+        "id": "ai-ml-3",
+        "question": "Sample 2026 AI/ML Engineering Question 3",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-4",
+        "question": "Sample 2026 AI/ML Engineering Question 4",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-5",
+        "question": "Sample 2026 AI/ML Engineering Question 5",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-6",
+        "question": "Sample 2026 AI/ML Engineering Question 6",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-7",
+        "question": "Sample 2026 AI/ML Engineering Question 7",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-8",
+        "question": "Sample 2026 AI/ML Engineering Question 8",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-9",
+        "question": "Sample 2026 AI/ML Engineering Question 9",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-10",
+        "question": "Sample 2026 AI/ML Engineering Question 10",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-11",
+        "question": "Sample 2026 AI/ML Engineering Question 11",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-12",
+        "question": "Sample 2026 AI/ML Engineering Question 12",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-13",
+        "question": "Sample 2026 AI/ML Engineering Question 13",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-14",
+        "question": "Sample 2026 AI/ML Engineering Question 14",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-15",
+        "question": "Sample 2026 AI/ML Engineering Question 15",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-16",
+        "question": "Sample 2026 AI/ML Engineering Question 16",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-17",
+        "question": "Sample 2026 AI/ML Engineering Question 17",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-18",
+        "question": "Sample 2026 AI/ML Engineering Question 18",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-19",
+        "question": "Sample 2026 AI/ML Engineering Question 19",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      },
+      {
+        "id": "ai-ml-20",
+        "question": "Sample 2026 AI/ML Engineering Question 20",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "ai-ml"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Frontend Engineering",
+    "slug": "frontend",
+    "icon": "Layout",
+    "description": "Next.js 16, React Compiler, and the future of Component-Driven UI.",
+    "foundation": {
+      "title": "Modern Core",
+      "items": [
+        "TypeScript 5.x",
+        "Tailwind CSS v4",
+        "React 19/20 Fundamentals",
+        "Next.js App Router"
+      ]
+    },
+    "advanced": {
+      "title": "High Performance",
+      "items": [
+        "React Compiler Optimization",
+        "Server Components & Server Actions",
+        "Partial Prerendering (PPR)",
+        "WebAssembly in Frontend"
+      ]
+    },
+    "interviewVault": [
+      {
+        "id": "frontend-1",
+        "question": "How does the React Compiler (React Forget) change manual memoization?",
+        "answer": "The React Compiler automatically handles useMemo, useCallback, and React.memo optimizations at compile-time, removing the need for manual dependency tracking.",
+        "difficulty": "Medium",
+        "tags": [
+          "React",
+          "Performance"
+        ]
+      },
+      {
+        "id": "frontend-2",
+        "question": "What is the primary benefit of Tailwind CSS v4's engine?",
+        "answer": "Tailwind v4 features a zero-runtime, lightning-fast Rust-based engine that simplifies configuration and enables deep-integration with CSS-in-JS patterns.",
+        "difficulty": "Easy",
+        "tags": [
+          "CSS",
+          "Tailwind"
+        ]
+      },
+      {
+        "id": "frontend-3",
+        "question": "Sample 2026 Frontend Engineering Question 3",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-4",
+        "question": "Sample 2026 Frontend Engineering Question 4",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-5",
+        "question": "Sample 2026 Frontend Engineering Question 5",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-6",
+        "question": "Sample 2026 Frontend Engineering Question 6",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-7",
+        "question": "Sample 2026 Frontend Engineering Question 7",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-8",
+        "question": "Sample 2026 Frontend Engineering Question 8",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-9",
+        "question": "Sample 2026 Frontend Engineering Question 9",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-10",
+        "question": "Sample 2026 Frontend Engineering Question 10",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-11",
+        "question": "Sample 2026 Frontend Engineering Question 11",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-12",
+        "question": "Sample 2026 Frontend Engineering Question 12",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-13",
+        "question": "Sample 2026 Frontend Engineering Question 13",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-14",
+        "question": "Sample 2026 Frontend Engineering Question 14",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-15",
+        "question": "Sample 2026 Frontend Engineering Question 15",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-16",
+        "question": "Sample 2026 Frontend Engineering Question 16",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-17",
+        "question": "Sample 2026 Frontend Engineering Question 17",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-18",
+        "question": "Sample 2026 Frontend Engineering Question 18",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-19",
+        "question": "Sample 2026 Frontend Engineering Question 19",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      },
+      {
+        "id": "frontend-20",
+        "question": "Sample 2026 Frontend Engineering Question 20",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "frontend"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Backend Engineering",
+    "slug": "backend",
+    "icon": "Server",
+    "description": "Scalable Systems with Rust, Axum, and Event-Driven Architecture.",
+    "foundation": {
+      "title": "System Design",
+      "items": [
+        "REST vs gRPC vs GraphQL",
+        "Database Indexing & Sharding",
+        "Caching Strategies (Redis/Memcached)",
+        "OAuth2 & JWT"
+      ]
+    },
+    "advanced": {
+      "title": "Modern Backend",
+      "items": [
+        "Rust Backend with Axum",
+        "Distributed Systems Observability",
+        "Event Sourcing & CQRS",
+        "Kubernetes Operator Pattern"
+      ]
+    },
+    "interviewVault": [
+      {
+        "id": "backend-1",
+        "question": "Why is Rust becoming the standard for backend services in 2026?",
+        "answer": "Rust offers memory safety without a garbage collector, high concurrency through Send/Sync traits, and exceptional performance compared to Node.js or Go.",
+        "difficulty": "Medium",
+        "tags": [
+          "Rust",
+          "Backend"
+        ]
+      },
+      {
+        "id": "backend-2",
+        "question": "Explain the difference between horizontal and vertical sharding.",
+        "answer": "Horizontal sharding splits rows across multiple databases, while vertical sharding splits columns/tables into different database instances.",
+        "difficulty": "Medium",
+        "tags": [
+          "Database",
+          "Architecture"
+        ]
+      },
+      {
+        "id": "backend-3",
+        "question": "Sample 2026 Backend Engineering Question 3",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-4",
+        "question": "Sample 2026 Backend Engineering Question 4",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-5",
+        "question": "Sample 2026 Backend Engineering Question 5",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-6",
+        "question": "Sample 2026 Backend Engineering Question 6",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-7",
+        "question": "Sample 2026 Backend Engineering Question 7",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-8",
+        "question": "Sample 2026 Backend Engineering Question 8",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-9",
+        "question": "Sample 2026 Backend Engineering Question 9",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-10",
+        "question": "Sample 2026 Backend Engineering Question 10",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-11",
+        "question": "Sample 2026 Backend Engineering Question 11",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-12",
+        "question": "Sample 2026 Backend Engineering Question 12",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-13",
+        "question": "Sample 2026 Backend Engineering Question 13",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-14",
+        "question": "Sample 2026 Backend Engineering Question 14",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-15",
+        "question": "Sample 2026 Backend Engineering Question 15",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-16",
+        "question": "Sample 2026 Backend Engineering Question 16",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-17",
+        "question": "Sample 2026 Backend Engineering Question 17",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-18",
+        "question": "Sample 2026 Backend Engineering Question 18",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-19",
+        "question": "Sample 2026 Backend Engineering Question 19",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      },
+      {
+        "id": "backend-20",
+        "question": "Sample 2026 Backend Engineering Question 20",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "backend"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "name": "AWS & Cloud Platform",
+    "slug": "aws-cloud",
+    "icon": "Cloud",
+    "description": "Cloud-Native architecture, IaC, and Serverless optimization.",
+    "foundation": {
+      "title": "Cloud Essentials",
+      "items": [
+        "VPC Networking",
+        "IAM Policies & Roles",
+        "S3 Storage Classes",
+        "EC2 vs Fargate"
+      ]
+    },
+    "advanced": {
+      "title": "Platform Engineering",
+      "items": [
+        "AWS CDK v3 & OpenTofu",
+        "Serverless Containers with Lambda/Rust",
+        "AWS Bedrock Nova Security",
+        "FinOps & Cost Optimization"
+      ]
+    },
+    "interviewVault": [
+      {
+        "id": "aws-cloud-1",
+        "question": "What is the 'Cold Start' problem in Lambda and how do you mitigate it?",
+        "answer": "Cold starts occur when a new execution environment is initialized. Mitigation includes Provisioned Concurrency, using Rust/Go for faster init, or SnapStart.",
+        "difficulty": "Medium",
+        "tags": [
+          "AWS",
+          "Serverless"
+        ]
+      },
+      {
+        "id": "aws-cloud-2",
+        "question": "Compare AWS CDK with Terraform in a 2026 context.",
+        "answer": "AWS CDK allows using general-purpose languages (TS/Python), while Terraform (or OpenTofu) uses HCL. CDK excels in AWS integration, Terraform in multi-cloud.",
+        "difficulty": "Easy",
+        "tags": [
+          "IaC",
+          "AWS"
+        ]
+      },
+      {
+        "id": "aws-cloud-3",
+        "question": "Sample 2026 AWS & Cloud Platform Question 3",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-4",
+        "question": "Sample 2026 AWS & Cloud Platform Question 4",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-5",
+        "question": "Sample 2026 AWS & Cloud Platform Question 5",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-6",
+        "question": "Sample 2026 AWS & Cloud Platform Question 6",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-7",
+        "question": "Sample 2026 AWS & Cloud Platform Question 7",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-8",
+        "question": "Sample 2026 AWS & Cloud Platform Question 8",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-9",
+        "question": "Sample 2026 AWS & Cloud Platform Question 9",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-10",
+        "question": "Sample 2026 AWS & Cloud Platform Question 10",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-11",
+        "question": "Sample 2026 AWS & Cloud Platform Question 11",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-12",
+        "question": "Sample 2026 AWS & Cloud Platform Question 12",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-13",
+        "question": "Sample 2026 AWS & Cloud Platform Question 13",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-14",
+        "question": "Sample 2026 AWS & Cloud Platform Question 14",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-15",
+        "question": "Sample 2026 AWS & Cloud Platform Question 15",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-16",
+        "question": "Sample 2026 AWS & Cloud Platform Question 16",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-17",
+        "question": "Sample 2026 AWS & Cloud Platform Question 17",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-18",
+        "question": "Sample 2026 AWS & Cloud Platform Question 18",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-19",
+        "question": "Sample 2026 AWS & Cloud Platform Question 19",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      },
+      {
+        "id": "aws-cloud-20",
+        "question": "Sample 2026 AWS & Cloud Platform Question 20",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "aws-cloud"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "name": "MAANG Interview Prep",
+    "slug": "maang",
+    "icon": "Code2",
+    "description": "Cracking the code at Google, Meta, and beyond with advanced DSA.",
+    "foundation": {
+      "title": "Algorithms & DSA",
+      "items": [
+        "Sliding Window & Two Pointers",
+        "Dynamic Programming Mastery",
+        "Graph Theory (DFS/BFS)",
+        "Trie & Segment Trees"
+      ]
+    },
+    "advanced": {
+      "title": "Top-Tier Interviewing",
+      "items": [
+        "System Design for Billions",
+        "Object Oriented Design (OOD)",
+        "Behavioral (STAR Method)",
+        "Low-Level Design (LLD)"
+      ]
+    },
+    "interviewVault": [
+      {
+        "id": "maang-1",
+        "question": "How do you optimize a system that receives 1 million writes per second?",
+        "answer": "Use a write-ahead log (WAL), message queues (Kafka) for buffering, and NoSQL databases with LSM trees (like Cassandra/ScyllaDB).",
+        "difficulty": "Hard",
+        "tags": [
+          "System Design",
+          "Scalability"
+        ]
+      },
+      {
+        "id": "maang-2",
+        "question": "What is the time complexity of searching in a Balanced Binary Search Tree?",
+        "answer": "O(log N), as the height of the tree is guaranteed to be logarithmic relative to the number of nodes.",
+        "difficulty": "Easy",
+        "tags": [
+          "DSA",
+          "Complexity"
+        ]
+      },
+      {
+        "id": "maang-3",
+        "question": "Sample 2026 MAANG Interview Prep Question 3",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-4",
+        "question": "Sample 2026 MAANG Interview Prep Question 4",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-5",
+        "question": "Sample 2026 MAANG Interview Prep Question 5",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-6",
+        "question": "Sample 2026 MAANG Interview Prep Question 6",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-7",
+        "question": "Sample 2026 MAANG Interview Prep Question 7",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-8",
+        "question": "Sample 2026 MAANG Interview Prep Question 8",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-9",
+        "question": "Sample 2026 MAANG Interview Prep Question 9",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-10",
+        "question": "Sample 2026 MAANG Interview Prep Question 10",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-11",
+        "question": "Sample 2026 MAANG Interview Prep Question 11",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-12",
+        "question": "Sample 2026 MAANG Interview Prep Question 12",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-13",
+        "question": "Sample 2026 MAANG Interview Prep Question 13",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-14",
+        "question": "Sample 2026 MAANG Interview Prep Question 14",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-15",
+        "question": "Sample 2026 MAANG Interview Prep Question 15",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-16",
+        "question": "Sample 2026 MAANG Interview Prep Question 16",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-17",
+        "question": "Sample 2026 MAANG Interview Prep Question 17",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-18",
+        "question": "Sample 2026 MAANG Interview Prep Question 18",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-19",
+        "question": "Sample 2026 MAANG Interview Prep Question 19",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      },
+      {
+        "id": "maang-20",
+        "question": "Sample 2026 MAANG Interview Prep Question 20",
+        "answer": "Highly detailed answer about modern tech.",
+        "difficulty": "Medium",
+        "tags": [
+          "2026",
+          "maang"
+        ]
+      }
+    ]
+  }
+]
