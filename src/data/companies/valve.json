@@ -1,0 +1,38 @@
+{
+  "name": "Valve",
+  "slug": "valve",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Dota2 Senate",
+      "frequency": "100.0",
+      "acceptance": "0.4890672536522696",
+      "link": "https://leetcode.com/problems/dota2-senate",
+      "topics": "String, Greedy, Queue"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "String to Integer (atoi)",
+      "frequency": "88.0",
+      "acceptance": "0.19229490109096387",
+      "link": "https://leetcode.com/problems/string-to-integer-atoi",
+      "topics": "String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Deep Merge of Two Objects",
+      "frequency": "66.2",
+      "acceptance": "0.6422558922558923",
+      "link": "https://leetcode.com/problems/deep-merge-of-two-objects",
+      "topics": ""
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Design Parking System",
+      "frequency": "66.2",
+      "acceptance": "0.8707487022637689",
+      "link": "https://leetcode.com/problems/design-parking-system",
+      "topics": "Design, Simulation, Counting"
+    }
+  ]
+}

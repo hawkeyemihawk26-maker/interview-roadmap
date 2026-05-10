@@ -1,0 +1,70 @@
+{
+  "name": "Remitly",
+  "slug": "remitly",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Isomorphic Strings",
+      "frequency": "100.0",
+      "acceptance": "0.4685798323600621",
+      "link": "https://leetcode.com/problems/isomorphic-strings",
+      "topics": "Hash Table, String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Task Scheduler II",
+      "frequency": "70.6",
+      "acceptance": "0.5397196782316108",
+      "link": "https://leetcode.com/problems/task-scheduler-ii",
+      "topics": "Array, Hash Table, Simulation"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Design Search Autocomplete System",
+      "frequency": "62.5",
+      "acceptance": "0.49406840347530717",
+      "link": "https://leetcode.com/problems/design-search-autocomplete-system",
+      "topics": "String, Depth-First Search, Design, Trie, Sorting, Heap (Priority Queue), Data Stream"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Task Scheduler",
+      "frequency": "62.5",
+      "acceptance": "0.6153925972156205",
+      "link": "https://leetcode.com/problems/task-scheduler",
+      "topics": "Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "62.5",
+      "acceptance": "0.5525968886230834",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Random Pick with Weight",
+      "frequency": "62.5",
+      "acceptance": "0.48278533987379574",
+      "link": "https://leetcode.com/problems/random-pick-with-weight",
+      "topics": "Array, Math, Binary Search, Prefix Sum, Randomized"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Course Schedule II",
+      "frequency": "62.5",
+      "acceptance": "0.5342357857229685",
+      "link": "https://leetcode.com/problems/course-schedule-ii",
+      "topics": "Depth-First Search, Breadth-First Search, Graph, Topological Sort"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Evaluate the Bracket Pairs of a String",
+      "frequency": "62.5",
+      "acceptance": "0.6823127483382226",
+      "link": "https://leetcode.com/problems/evaluate-the-bracket-pairs-of-a-string",
+      "topics": "Array, Hash Table, String"
+    }
+  ]
+}

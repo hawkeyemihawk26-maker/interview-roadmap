@@ -1,0 +1,14 @@
+{
+  "name": "Tanium",
+  "slug": "tanium",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Jump Game III",
+      "frequency": "100.0",
+      "acceptance": "0.660406355948716",
+      "link": "https://leetcode.com/problems/jump-game-iii",
+      "topics": "Array, Depth-First Search, Breadth-First Search"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Sentry",
+  "slug": "sentry",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Text Justification",
+      "frequency": "100.0",
+      "acceptance": "0.4815475571977295",
+      "link": "https://leetcode.com/problems/text-justification",
+      "topics": "Array, String, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Design Hit Counter",
+      "frequency": "79.8",
+      "acceptance": "0.6920824884300808",
+      "link": "https://leetcode.com/problems/design-hit-counter",
+      "topics": "Array, Binary Search, Design, Queue, Data Stream"
+    }
+  ]
+}

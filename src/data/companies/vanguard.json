@@ -1,0 +1,22 @@
+{
+  "name": "Vanguard",
+  "slug": "vanguard",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Check if the Sentence Is Pangram",
+      "frequency": "100.0",
+      "acceptance": "0.8385082905085836",
+      "link": "https://leetcode.com/problems/check-if-the-sentence-is-pangram",
+      "topics": "Hash Table, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Check Whether Two Strings are Almost Equivalent",
+      "frequency": "84.4",
+      "acceptance": "0.6364174253998252",
+      "link": "https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent",
+      "topics": "Hash Table, String, Counting"
+    }
+  ]
+}

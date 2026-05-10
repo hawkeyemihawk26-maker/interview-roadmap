@@ -1,0 +1,22 @@
+{
+  "name": "Machine Zone",
+  "slug": "machine-zone",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Range Module",
+      "frequency": "100.0",
+      "acceptance": "0.4419805147593428",
+      "link": "https://leetcode.com/problems/range-module",
+      "topics": "Design, Segment Tree, Ordered Set"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Number of Transactions per Visit",
+      "frequency": "100.0",
+      "acceptance": "0.4835259445677009",
+      "link": "https://leetcode.com/problems/number-of-transactions-per-visit",
+      "topics": "Database"
+    }
+  ]
+}

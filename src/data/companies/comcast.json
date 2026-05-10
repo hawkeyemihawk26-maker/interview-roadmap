@@ -1,0 +1,38 @@
+{
+  "name": "Comcast",
+  "slug": "comcast",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5577703933485458",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Substring Without Repeating Characters",
+      "frequency": "87.3",
+      "acceptance": "0.36936171394116274",
+      "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
+      "topics": "Hash Table, String, Sliding Window"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Symmetric Tree",
+      "frequency": "77.2",
+      "acceptance": "0.5927888034605081",
+      "link": "https://leetcode.com/problems/symmetric-tree",
+      "topics": "Tree, Depth-First Search, Breadth-First Search, Binary Tree"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Islands",
+      "frequency": "77.2",
+      "acceptance": "0.6232019481508296",
+      "link": "https://leetcode.com/problems/number-of-islands",
+      "topics": "Array, Depth-First Search, Breadth-First Search, Union Find, Matrix"
+    }
+  ]
+}

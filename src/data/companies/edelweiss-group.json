@@ -1,0 +1,14 @@
+{
+  "name": "Edelweiss Group",
+  "slug": "edelweiss-group",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Find if Array Can Be Sorted",
+      "frequency": "100.0",
+      "acceptance": "0.6654164634896618",
+      "link": "https://leetcode.com/problems/find-if-array-can-be-sorted",
+      "topics": "Array, Bit Manipulation, Sorting"
+    }
+  ]
+}

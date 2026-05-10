@@ -1,0 +1,182 @@
+{
+  "name": "Myntra",
+  "slug": "myntra",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Earnings From Taxi",
+      "frequency": "100.0",
+      "acceptance": "0.4478158965049748",
+      "link": "https://leetcode.com/problems/maximum-earnings-from-taxi",
+      "topics": "Array, Hash Table, Binary Search, Dynamic Programming, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Asteroid Collision",
+      "frequency": "76.1",
+      "acceptance": "0.4550051349550971",
+      "link": "https://leetcode.com/problems/asteroid-collision",
+      "topics": "Array, Stack, Simulation"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Trapping Rain Water",
+      "frequency": "69.3",
+      "acceptance": "0.651020475550146",
+      "link": "https://leetcode.com/problems/trapping-rain-water",
+      "topics": "Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Container With Most Water",
+      "frequency": "69.3",
+      "acceptance": "0.5778290777243622",
+      "link": "https://leetcode.com/problems/container-with-most-water",
+      "topics": "Array, Two Pointers, Greedy"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Rotting Oranges",
+      "frequency": "69.3",
+      "acceptance": "0.5661860286407837",
+      "link": "https://leetcode.com/problems/rotting-oranges",
+      "topics": "Array, Breadth-First Search, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "69.3",
+      "acceptance": "0.37071055104225953",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "First Missing Positive",
+      "frequency": "69.3",
+      "acceptance": "0.4108465120721653",
+      "link": "https://leetcode.com/problems/first-missing-positive",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Largest Rectangle in Histogram",
+      "frequency": "69.3",
+      "acceptance": "0.4737757052465067",
+      "link": "https://leetcode.com/problems/largest-rectangle-in-histogram",
+      "topics": "Array, Stack, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Deepest Leaves Sum",
+      "frequency": "69.3",
+      "acceptance": "0.8634979671040474",
+      "link": "https://leetcode.com/problems/deepest-leaves-sum",
+      "topics": "Tree, Depth-First Search, Breadth-First Search, Binary Tree"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Repeated Substring Pattern",
+      "frequency": "69.3",
+      "acceptance": "0.46889762560752873",
+      "link": "https://leetcode.com/problems/repeated-substring-pattern",
+      "topics": "String, String Matching"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Largest Number",
+      "frequency": "69.3",
+      "acceptance": "0.41280498079367123",
+      "link": "https://leetcode.com/problems/largest-number",
+      "topics": "Array, String, Greedy, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "LRU Cache",
+      "frequency": "69.3",
+      "acceptance": "0.45214835679238957",
+      "link": "https://leetcode.com/problems/lru-cache",
+      "topics": "Hash Table, Linked List, Design, Doubly-Linked List"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "frequency": "59.7",
+      "acceptance": "0.6675507493321811",
+      "link": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree",
+      "topics": "Tree, Depth-First Search, Binary Tree"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "59.7",
+      "acceptance": "0.7092889662302778",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Time to Collect All Apples in a Tree",
+      "frequency": "59.7",
+      "acceptance": "0.6297810592427932",
+      "link": "https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree",
+      "topics": "Hash Table, Tree, Depth-First Search, Breadth-First Search"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximal Square",
+      "frequency": "59.7",
+      "acceptance": "0.48761223109412016",
+      "link": "https://leetcode.com/problems/maximal-square",
+      "topics": "Array, Dynamic Programming, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Wiggle Sort",
+      "frequency": "59.7",
+      "acceptance": "0.6822006472491909",
+      "link": "https://leetcode.com/problems/wiggle-sort",
+      "topics": "Array, Greedy, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Target Sum",
+      "frequency": "59.7",
+      "acceptance": "0.5076670630713648",
+      "link": "https://leetcode.com/problems/target-sum",
+      "topics": "Array, Dynamic Programming, Backtracking"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Moves to Equal Array Elements II",
+      "frequency": "59.7",
+      "acceptance": "0.6095862132467602",
+      "link": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii",
+      "topics": "Array, Math, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "59.7",
+      "acceptance": "0.557770083053179",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Flatten Binary Tree to Linked List",
+      "frequency": "59.7",
+      "acceptance": "0.6851019754160277",
+      "link": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list",
+      "topics": "Linked List, Stack, Tree, Depth-First Search, Binary Tree"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "59.7",
+      "acceptance": "0.5525965062043136",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    }
+  ]
+}

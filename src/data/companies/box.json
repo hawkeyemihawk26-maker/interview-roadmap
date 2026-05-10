@@ -1,0 +1,54 @@
+{
+  "name": "Box",
+  "slug": "box",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Number of 1 Bits",
+      "frequency": "100.0",
+      "acceptance": "0.7450480575885099",
+      "link": "https://leetcode.com/problems/number-of-1-bits",
+      "topics": "Divide and Conquer, Bit Manipulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Top K Frequent Words",
+      "frequency": "92.6",
+      "acceptance": "0.5927711651861731",
+      "link": "https://leetcode.com/problems/top-k-frequent-words",
+      "topics": "Array, Hash Table, String, Trie, Sorting, Heap (Priority Queue), Bucket Sort, Counting"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Word Ladder",
+      "frequency": "77.0",
+      "acceptance": "0.42812064281842477",
+      "link": "https://leetcode.com/problems/word-ladder",
+      "topics": "Hash Table, String, Breadth-First Search"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Kth Largest Element in a Stream",
+      "frequency": "66.8",
+      "acceptance": "0.5985300600121747",
+      "link": "https://leetcode.com/problems/kth-largest-element-in-a-stream",
+      "topics": "Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Event Emitter",
+      "frequency": "58.8",
+      "acceptance": "0.7448014383989994",
+      "link": "https://leetcode.com/problems/event-emitter",
+      "topics": ""
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Redundant Connection",
+      "frequency": "58.8",
+      "acceptance": "0.6645611638154983",
+      "link": "https://leetcode.com/problems/redundant-connection",
+      "topics": "Depth-First Search, Breadth-First Search, Union Find, Graph"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "name": "Wipro",
+  "slug": "wipro",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5577702725256378",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Moves to Capture The Queen",
+      "frequency": "100.0",
+      "acceptance": "0.2143895195770762",
+      "link": "https://leetcode.com/problems/minimum-moves-to-capture-the-queen",
+      "topics": "Math, Enumeration"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Integer",
+      "frequency": "82.8",
+      "acceptance": "0.30308983939481043",
+      "link": "https://leetcode.com/problems/reverse-integer",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Second Highest Salary",
+      "frequency": "77.2",
+      "acceptance": "0.4386517852577502",
+      "link": "https://leetcode.com/problems/second-highest-salary",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Median of Two Sorted Arrays",
+      "frequency": "77.2",
+      "acceptance": "0.43814660531016775",
+      "link": "https://leetcode.com/problems/median-of-two-sorted-arrays",
+      "topics": "Array, Binary Search, Divide and Conquer"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Remove Duplicates from Sorted Array",
+      "frequency": "77.2",
+      "acceptance": "0.6035568199364946",
+      "link": "https://leetcode.com/problems/remove-duplicates-from-sorted-array",
+      "topics": "Array, Two Pointers"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Count Primes",
+      "frequency": "77.2",
+      "acceptance": "0.34790664479869343",
+      "link": "https://leetcode.com/problems/count-primes",
+      "topics": "Array, Math, Enumeration, Number Theory"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Anagram",
+      "frequency": "70.1",
+      "acceptance": "0.6666100222385566",
+      "link": "https://leetcode.com/problems/valid-anagram",
+      "topics": "Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Kth Largest Element in an Array",
+      "frequency": "70.1",
+      "acceptance": "0.6797703802112421",
+      "link": "https://leetcode.com/problems/kth-largest-element-in-an-array",
+      "topics": "Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Substring Without Repeating Characters",
+      "frequency": "70.1",
+      "acceptance": "0.36936148882070413",
+      "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
+      "topics": "Hash Table, String, Sliding Window"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Rotate Array",
+      "frequency": "70.1",
+      "acceptance": "0.4302142249769241",
+      "link": "https://leetcode.com/problems/rotate-array",
+      "topics": "Array, Math, Two Pointers"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Palindrome",
+      "frequency": "70.1",
+      "acceptance": "0.5096360389305621",
+      "link": "https://leetcode.com/problems/valid-palindrome",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "70.1",
+      "acceptance": "0.4232288547302654",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Palindrome Number",
+      "frequency": "70.1",
+      "acceptance": "0.5922453435421355",
+      "link": "https://leetcode.com/problems/palindrome-number",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Linked List Cycle",
+      "frequency": "60.1",
+      "acceptance": "0.5257072303601584",
+      "link": "https://leetcode.com/problems/linked-list-cycle",
+      "topics": "Hash Table, Linked List, Two Pointers"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Merge Sorted Array",
+      "frequency": "60.1",
+      "acceptance": "0.529196491131072",
+      "link": "https://leetcode.com/problems/merge-sorted-array",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Article Views I",
+      "frequency": "60.1",
+      "acceptance": "0.7714442183052952",
+      "link": "https://leetcode.com/problems/article-views-i",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Binary Search",
+      "frequency": "60.1",
+      "acceptance": "0.5956448348037899",
+      "link": "https://leetcode.com/problems/binary-search",
+      "topics": "Array, Binary Search"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Jump Game",
+      "frequency": "60.1",
+      "acceptance": "0.39479188803908405",
+      "link": "https://leetcode.com/problems/jump-game",
+      "topics": "Array, Dynamic Programming, Greedy"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Roman to Integer",
+      "frequency": "60.1",
+      "acceptance": "0.6486636808679633",
+      "link": "https://leetcode.com/problems/roman-to-integer",
+      "topics": "Hash Table, Math, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Climbing Stairs",
+      "frequency": "60.1",
+      "acceptance": "0.5354079945183374",
+      "link": "https://leetcode.com/problems/climbing-stairs",
+      "topics": "Math, Dynamic Programming, Memoization"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Sort Characters By Frequency",
+      "frequency": "60.1",
+      "acceptance": "0.7408067487917579",
+      "link": "https://leetcode.com/problems/sort-characters-by-frequency",
+      "topics": "Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Create Hello World Function",
+      "frequency": "60.1",
+      "acceptance": "0.8212981936329484",
+      "link": "https://leetcode.com/problems/create-hello-world-function",
+      "topics": ""
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Power of Two",
+      "frequency": "60.1",
+      "acceptance": "0.4838039986343547",
+      "link": "https://leetcode.com/problems/power-of-two",
+      "topics": "Math, Bit Manipulation, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "60.1",
+      "acceptance": "0.709289019979725",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    }
+  ]
+}

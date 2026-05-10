@@ -1,0 +1,38 @@
+{
+  "name": "Gameskraft",
+  "slug": "gameskraft",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Maximize Sum of Weights after Edge Removals",
+      "frequency": "100.0",
+      "acceptance": "0.2908775121991564",
+      "link": "https://leetcode.com/problems/maximize-sum-of-weights-after-edge-removals",
+      "topics": "Dynamic Programming, Tree, Depth-First Search"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "IPO",
+      "frequency": "65.7",
+      "acceptance": "0.5301970818223468",
+      "link": "https://leetcode.com/problems/ipo",
+      "topics": "Array, Greedy, Sorting, Heap (Priority Queue)"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "LFU Cache",
+      "frequency": "65.7",
+      "acceptance": "0.4660922759966748",
+      "link": "https://leetcode.com/problems/lfu-cache",
+      "topics": "Hash Table, Linked List, Design, Doubly-Linked List"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Sliding Window Maximum",
+      "frequency": "65.7",
+      "acceptance": "0.47604022390322664",
+      "link": "https://leetcode.com/problems/sliding-window-maximum",
+      "topics": "Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue"
+    }
+  ]
+}

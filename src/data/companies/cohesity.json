@@ -1,0 +1,30 @@
+{
+  "name": "Cohesity",
+  "slug": "cohesity",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "LRU Cache",
+      "frequency": "100.0",
+      "acceptance": "0.4521484728871755",
+      "link": "https://leetcode.com/problems/lru-cache",
+      "topics": "Hash Table, Linked List, Design, Doubly-Linked List"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Path With Minimum Effort",
+      "frequency": "88.3",
+      "acceptance": "0.61418869074625",
+      "link": "https://leetcode.com/problems/path-with-minimum-effort",
+      "topics": "Array, Binary Search, Depth-First Search, Breadth-First Search, Union Find, Heap (Priority Queue), Matrix"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Find Median from Data Stream",
+      "frequency": "88.3",
+      "acceptance": "0.532780181621694",
+      "link": "https://leetcode.com/problems/find-median-from-data-stream",
+      "topics": "Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Nielsen",
+  "slug": "nielsen",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "100.0",
+      "acceptance": "0.7093186853159158",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Palindromic Substring",
+      "frequency": "100.0",
+      "acceptance": "0.35850618033232723",
+      "link": "https://leetcode.com/problems/longest-palindromic-substring",
+      "topics": "Two Pointers, String, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Merge Intervals",
+      "frequency": "88.7",
+      "acceptance": "0.4939837605432105",
+      "link": "https://leetcode.com/problems/merge-intervals",
+      "topics": "Array, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Edit Distance",
+      "frequency": "88.7",
+      "acceptance": "0.5879426098902617",
+      "link": "https://leetcode.com/problems/edit-distance",
+      "topics": "String, Dynamic Programming"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Best Time to Buy and Sell Stock IV",
+      "frequency": "88.7",
+      "acceptance": "0.4709495347989951",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "88.7",
+      "acceptance": "0.5578041545572716",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    }
+  ]
+}

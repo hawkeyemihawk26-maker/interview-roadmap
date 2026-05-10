@@ -1,0 +1,150 @@
+{
+  "name": "Zopsmart",
+  "slug": "zopsmart",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Zigzag Conversion",
+      "frequency": "100.0",
+      "acceptance": "0.516106229324453",
+      "link": "https://leetcode.com/problems/zigzag-conversion",
+      "topics": "String"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Trapping Rain Water",
+      "frequency": "84.5",
+      "acceptance": "0.651086356034693",
+      "link": "https://leetcode.com/problems/trapping-rain-water",
+      "topics": "Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Nodes in Even Length Groups",
+      "frequency": "82.6",
+      "acceptance": "0.6105335755618355",
+      "link": "https://leetcode.com/problems/reverse-nodes-in-even-length-groups",
+      "topics": "Linked List"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Minimum Window Substring",
+      "frequency": "72.5",
+      "acceptance": "0.4535435822395003",
+      "link": "https://leetcode.com/problems/minimum-window-substring",
+      "topics": "Hash Table, String, Sliding Window"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Bulls and Cows",
+      "frequency": "68.9",
+      "acceptance": "0.5138771783652719",
+      "link": "https://leetcode.com/problems/bulls-and-cows",
+      "topics": "Hash Table, String, Counting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Fraction Addition and Subtraction",
+      "frequency": "68.9",
+      "acceptance": "0.6614505626107133",
+      "link": "https://leetcode.com/problems/fraction-addition-and-subtraction",
+      "topics": "Math, String, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Remove K Digits",
+      "frequency": "64.5",
+      "acceptance": "0.3494500561948273",
+      "link": "https://leetcode.com/problems/remove-k-digits",
+      "topics": "String, Stack, Greedy, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Container With Most Water",
+      "frequency": "58.8",
+      "acceptance": "0.5778594130677152",
+      "link": "https://leetcode.com/problems/container-with-most-water",
+      "topics": "Array, Two Pointers, Greedy"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "58.8",
+      "acceptance": "0.7093182554988369",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Words in a String",
+      "frequency": "58.8",
+      "acceptance": "0.5192721628620846",
+      "link": "https://leetcode.com/problems/reverse-words-in-a-string",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "50.8",
+      "acceptance": "0.3707497596929032",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "50.8",
+      "acceptance": "0.5526329995457592",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Add Two Numbers",
+      "frequency": "50.8",
+      "acceptance": "0.4623055426113341",
+      "link": "https://leetcode.com/problems/add-two-numbers",
+      "topics": "Linked List, Math, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Letter Combinations of a Phone Number",
+      "frequency": "50.8",
+      "acceptance": "0.6386139867557035",
+      "link": "https://leetcode.com/problems/letter-combinations-of-a-phone-number",
+      "topics": "Hash Table, String, Backtracking"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Reverse Linked List",
+      "frequency": "50.8",
+      "acceptance": "0.7921057307459562",
+      "link": "https://leetcode.com/problems/reverse-linked-list",
+      "topics": "Linked List, Recursion"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Reverse Nodes in k-Group",
+      "frequency": "50.8",
+      "acceptance": "0.6305056992681838",
+      "link": "https://leetcode.com/problems/reverse-nodes-in-k-group",
+      "topics": "Linked List, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Palindromic Substring",
+      "frequency": "50.8",
+      "acceptance": "0.3585054411256428",
+      "link": "https://leetcode.com/problems/longest-palindromic-substring",
+      "topics": "Two Pointers, String, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Sort Colors",
+      "frequency": "50.8",
+      "acceptance": "0.6758906413159929",
+      "link": "https://leetcode.com/problems/sort-colors",
+      "topics": "Array, Two Pointers, Sorting"
+    }
+  ]
+}

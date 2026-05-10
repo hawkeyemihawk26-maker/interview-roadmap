@@ -1,0 +1,54 @@
+{
+  "name": "Cadence",
+  "slug": "cadence",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Sudoku Solver",
+      "frequency": "100.0",
+      "acceptance": "0.6390844622410038",
+      "link": "https://leetcode.com/problems/sudoku-solver",
+      "topics": "Array, Hash Table, Backtracking, Matrix"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Island Perimeter",
+      "frequency": "100.0",
+      "acceptance": "0.7353943497919185",
+      "link": "https://leetcode.com/problems/island-perimeter",
+      "topics": "Array, Depth-First Search, Breadth-First Search, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Merge Intervals",
+      "frequency": "100.0",
+      "acceptance": "0.4939521330242054",
+      "link": "https://leetcode.com/problems/merge-intervals",
+      "topics": "Array, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5577704214653709",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Palindrome",
+      "frequency": "100.0",
+      "acceptance": "0.5096361518985055",
+      "link": "https://leetcode.com/problems/valid-palindrome",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "100.0",
+      "acceptance": "0.3707118624816828",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    }
+  ]
+}

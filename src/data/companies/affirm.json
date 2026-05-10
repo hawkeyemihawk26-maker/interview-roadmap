@@ -1,0 +1,94 @@
+{
+  "name": "Affirm",
+  "slug": "affirm",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Insert Delete GetRandom O(1)",
+      "frequency": "100.0",
+      "acceptance": "0.5499189489424546",
+      "link": "https://leetcode.com/problems/insert-delete-getrandom-o1",
+      "topics": "Array, Hash Table, Math, Design, Randomized"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Shortest Uncommon Substring in an Array",
+      "frequency": "81.0",
+      "acceptance": "0.482141410869037",
+      "link": "https://leetcode.com/problems/shortest-uncommon-substring-in-an-array",
+      "topics": "Array, Hash Table, String, Trie"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "76.6",
+      "acceptance": "0.709288476016785",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Parse Lisp Expression",
+      "frequency": "74.9",
+      "acceptance": "0.5275886554446347",
+      "link": "https://leetcode.com/problems/parse-lisp-expression",
+      "topics": "Hash Table, String, Stack, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Design Hit Counter",
+      "frequency": "73.0",
+      "acceptance": "0.6920824458148753",
+      "link": "https://leetcode.com/problems/design-hit-counter",
+      "topics": "Array, Binary Search, Design, Queue, Data Stream"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+      "frequency": "70.9",
+      "acceptance": "0.3577155976591297",
+      "link": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed",
+      "topics": "Array, Hash Table, Math, Design, Randomized"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "String Compression",
+      "frequency": "68.4",
+      "acceptance": "0.580915717497265",
+      "link": "https://leetcode.com/problems/string-compression",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Anagram",
+      "frequency": "65.6",
+      "acceptance": "0.6666091505167373",
+      "link": "https://leetcode.com/problems/valid-anagram",
+      "topics": "Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Coin Change",
+      "frequency": "58.3",
+      "acceptance": "0.46495504462798637",
+      "link": "https://leetcode.com/problems/coin-change",
+      "topics": "Array, Dynamic Programming, Breadth-First Search"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "String Compression III",
+      "frequency": "45.8",
+      "acceptance": "0.6681506980036712",
+      "link": "https://leetcode.com/problems/string-compression-iii",
+      "topics": "String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Number of Recent Calls",
+      "frequency": "45.8",
+      "acceptance": "0.7732793446019116",
+      "link": "https://leetcode.com/problems/number-of-recent-calls",
+      "topics": "Design, Queue, Data Stream"
+    }
+  ]
+}

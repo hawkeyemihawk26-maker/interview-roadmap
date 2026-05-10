@@ -1,0 +1,22 @@
+{
+  "name": "Veritas",
+  "slug": "veritas",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Shifting Letters II",
+      "frequency": "100.0",
+      "acceptance": "0.5333917702513844",
+      "link": "https://leetcode.com/problems/shifting-letters-ii",
+      "topics": "Array, String, Prefix Sum"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Reformat Date",
+      "frequency": "74.7",
+      "acceptance": "0.6733470658385863",
+      "link": "https://leetcode.com/problems/reformat-date",
+      "topics": "String"
+    }
+  ]
+}

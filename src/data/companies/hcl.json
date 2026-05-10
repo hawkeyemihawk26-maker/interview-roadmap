@@ -1,0 +1,78 @@
+{
+  "name": "HCL",
+  "slug": "hcl",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "100.0",
+      "acceptance": "0.423229021440664",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Substring Without Repeating Characters",
+      "frequency": "94.0",
+      "acceptance": "0.36936163319473875",
+      "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
+      "topics": "Hash Table, String, Sliding Window"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Merge Sorted Array",
+      "frequency": "86.3",
+      "acceptance": "0.5291965716793704",
+      "link": "https://leetcode.com/problems/merge-sorted-array",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Longest Common Prefix",
+      "frequency": "75.5",
+      "acceptance": "0.45483160561258307",
+      "link": "https://leetcode.com/problems/longest-common-prefix",
+      "topics": "String, Trie"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "75.5",
+      "acceptance": "0.7092891274785598",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "75.5",
+      "acceptance": "0.5577703941113128",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "75.5",
+      "acceptance": "0.3707110358869514",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Palindrome Number",
+      "frequency": "75.5",
+      "acceptance": "0.5922453168200937",
+      "link": "https://leetcode.com/problems/palindrome-number",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Reverse String",
+      "frequency": "75.5",
+      "acceptance": "0.7976439633443675",
+      "link": "https://leetcode.com/problems/reverse-string",
+      "topics": "Two Pointers, String"
+    }
+  ]
+}

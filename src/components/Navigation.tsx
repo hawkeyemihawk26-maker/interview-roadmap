@@ -4,13 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Brain, Layout, Server, Cloud, Code2, Home, Search, ChevronRight, ChevronLeft, Shield, Smartphone } from 'lucide-react';
+import { Brain, Layout, Server, Cloud, Code2, Home, Search, ChevronRight, ChevronLeft, Shield, Smartphone, Building } from 'lucide-react';
 
 import GlobalSearch from './GlobalSearch';
 
 // NOTE: When adding a new domain to roadmap-data.json, also add it here to appear in the navigation bar.
 const navItems = [
   { name: 'Home', href: '/', icon: Home },
+  { name: 'Company Qs', href: '/company-interview-questions', icon: Building },
   { name: 'AI/ML', href: '/domain/ai-ml', icon: Brain },
   { name: 'Frontend', href: '/domain/frontend', icon: Layout },
   { name: 'Backend', href: '/domain/backend', icon: Server },

@@ -1,0 +1,30 @@
+{
+  "name": "Thomson Reuters",
+  "slug": "thomson-reuters",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Substring Of All Vowels in Order",
+      "frequency": "100.0",
+      "acceptance": "0.505407116626567",
+      "link": "https://leetcode.com/problems/longest-substring-of-all-vowels-in-order",
+      "topics": "String, Sliding Window"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Minimum Time to Type Word Using Special Typewriter",
+      "frequency": "98.1",
+      "acceptance": "0.7771306948017184",
+      "link": "https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter",
+      "topics": "String, Greedy"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Roman to Integer",
+      "frequency": "65.3",
+      "acceptance": "0.6486655269483809",
+      "link": "https://leetcode.com/problems/roman-to-integer",
+      "topics": "Hash Table, Math, String"
+    }
+  ]
+}

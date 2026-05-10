@@ -1,0 +1,22 @@
+{
+  "name": "Devsinc",
+  "slug": "devsinc",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5578037456667413",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Palindrome Linked List",
+      "frequency": "90.1",
+      "acceptance": "0.5586534134693003",
+      "link": "https://leetcode.com/problems/palindrome-linked-list",
+      "topics": "Linked List, Two Pointers, Stack, Recursion"
+    }
+  ]
+}

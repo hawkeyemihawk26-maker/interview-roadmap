@@ -1,0 +1,14 @@
+{
+  "name": "Harness",
+  "slug": "harness",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Simplify Path",
+      "frequency": "100.0",
+      "acceptance": "0.4786389635666078",
+      "link": "https://leetcode.com/problems/simplify-path",
+      "topics": "String, Stack"
+    }
+  ]
+}

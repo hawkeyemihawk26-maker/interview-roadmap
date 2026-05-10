@@ -1,0 +1,94 @@
+{
+  "name": "Dream11",
+  "slug": "dream11",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Final Prices With a Special Discount in a Shop",
+      "frequency": "100.0",
+      "acceptance": "0.8330161578030366",
+      "link": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop",
+      "topics": "Array, Stack, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Asteroid Collision",
+      "frequency": "78.8",
+      "acceptance": "0.45500737161532884",
+      "link": "https://leetcode.com/problems/asteroid-collision",
+      "topics": "Array, Stack, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Furthest Building You Can Reach",
+      "frequency": "72.2",
+      "acceptance": "0.5037105972749183",
+      "link": "https://leetcode.com/problems/furthest-building-you-can-reach",
+      "topics": "Array, Greedy, Heap (Priority Queue)"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Gas Station",
+      "frequency": "72.2",
+      "acceptance": "0.46383586845548325",
+      "link": "https://leetcode.com/problems/gas-station",
+      "topics": "Array, Greedy"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "72.2",
+      "acceptance": "0.3707112712968184",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+      "frequency": "72.2",
+      "acceptance": "0.724276749873114",
+      "link": "https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array",
+      "topics": "Array, Dynamic Programming, Stack, Greedy, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Falling Path Sum",
+      "frequency": "62.8",
+      "acceptance": "0.6143995522039412",
+      "link": "https://leetcode.com/problems/minimum-falling-path-sum",
+      "topics": "Array, Dynamic Programming, Matrix"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Shortest Common Supersequence ",
+      "frequency": "62.8",
+      "acceptance": "0.6132098086836925",
+      "link": "https://leetcode.com/problems/shortest-common-supersequence",
+      "topics": "String, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Ways to Select Buildings",
+      "frequency": "62.8",
+      "acceptance": "0.5047505427656327",
+      "link": "https://leetcode.com/problems/number-of-ways-to-select-buildings",
+      "topics": "String, Dynamic Programming, Prefix Sum"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Partition Equal Subset Sum",
+      "frequency": "62.8",
+      "acceptance": "0.4844393368677416",
+      "link": "https://leetcode.com/problems/partition-equal-subset-sum",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Path Sum",
+      "frequency": "62.8",
+      "acceptance": "0.6648161041583261",
+      "link": "https://leetcode.com/problems/minimum-path-sum",
+      "topics": "Array, Dynamic Programming, Matrix"
+    }
+  ]
+}

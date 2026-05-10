@@ -1,0 +1,22 @@
+{
+  "name": "Moengage",
+  "slug": "moengage",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Redistribute Characters to Make All Strings Equal",
+      "frequency": "100.0",
+      "acceptance": "0.667783220795269",
+      "link": "https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal",
+      "topics": "Hash Table, String, Counting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Decode Ways",
+      "frequency": "68.5",
+      "acceptance": "0.3653272234435852",
+      "link": "https://leetcode.com/problems/decode-ways",
+      "topics": "String, Dynamic Programming"
+    }
+  ]
+}

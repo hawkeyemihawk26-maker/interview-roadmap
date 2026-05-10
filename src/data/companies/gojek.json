@@ -1,0 +1,46 @@
+{
+  "name": "Gojek",
+  "slug": "gojek",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Binary Tree Level Order Traversal",
+      "frequency": "100.0",
+      "acceptance": "0.706014341486616",
+      "link": "https://leetcode.com/problems/binary-tree-level-order-traversal",
+      "topics": "Tree, Breadth-First Search, Binary Tree"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Simplify Path",
+      "frequency": "100.0",
+      "acceptance": "0.4786401080268387",
+      "link": "https://leetcode.com/problems/simplify-path",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Sliding Window Maximum",
+      "frequency": "100.0",
+      "acceptance": "0.47605208939888494",
+      "link": "https://leetcode.com/problems/sliding-window-maximum",
+      "topics": "Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Convert an Array Into a 2D Array With Conditions",
+      "frequency": "89.9",
+      "acceptance": "0.8630692551951445",
+      "link": "https://leetcode.com/problems/convert-an-array-into-a-2d-array-with-conditions",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "89.9",
+      "acceptance": "0.37075075946117614",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    }
+  ]
+}

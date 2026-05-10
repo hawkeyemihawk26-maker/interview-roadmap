@@ -1,0 +1,22 @@
+{
+  "name": "INDmoney",
+  "slug": "indmoney",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Online Stock Span",
+      "frequency": "100.0",
+      "acceptance": "0.6738450657310683",
+      "link": "https://leetcode.com/problems/online-stock-span",
+      "topics": "Stack, Design, Monotonic Stack, Data Stream"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Count Nodes Equal to Average of Subtree",
+      "frequency": "100.0",
+      "acceptance": "0.8641895449417075",
+      "link": "https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree",
+      "topics": "Tree, Depth-First Search, Binary Tree"
+    }
+  ]
+}

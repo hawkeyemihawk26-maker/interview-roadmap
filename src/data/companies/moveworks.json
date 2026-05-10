@@ -1,0 +1,54 @@
+{
+  "name": "Moveworks",
+  "slug": "moveworks",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Text Justification",
+      "frequency": "100.0",
+      "acceptance": "0.4815035316083349",
+      "link": "https://leetcode.com/problems/text-justification",
+      "topics": "Array, String, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Shortest Uncommon Substring in an Array",
+      "frequency": "92.7",
+      "acceptance": "0.4821341799216042",
+      "link": "https://leetcode.com/problems/shortest-uncommon-substring-in-an-array",
+      "topics": "Array, Hash Table, String, Trie"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Synonymous Sentences",
+      "frequency": "91.5",
+      "acceptance": "0.5657701813916468",
+      "link": "https://leetcode.com/problems/synonymous-sentences",
+      "topics": "Array, Hash Table, String, Backtracking, Union Find"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Word Break II",
+      "frequency": "86.0",
+      "acceptance": "0.5364545782263879",
+      "link": "https://leetcode.com/problems/word-break-ii",
+      "topics": "Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Number of Removable Characters",
+      "frequency": "52.0",
+      "acceptance": "0.45759683183618277",
+      "link": "https://leetcode.com/problems/maximum-number-of-removable-characters",
+      "topics": "Array, Two Pointers, String, Binary Search"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Merge Intervals",
+      "frequency": "52.0",
+      "acceptance": "0.4939520668150291",
+      "link": "https://leetcode.com/problems/merge-intervals",
+      "topics": "Array, Sorting"
+    }
+  ]
+}

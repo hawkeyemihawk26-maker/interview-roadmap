@@ -1,0 +1,94 @@
+{
+  "name": "UKG",
+  "slug": "ukg",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Area Rectangle With Point Constraints I",
+      "frequency": "100.0",
+      "acceptance": "0.49693704332423055",
+      "link": "https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-i",
+      "topics": "Array, Math, Binary Indexed Tree, Segment Tree, Geometry, Sorting, Enumeration"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Maximum Area Rectangle With Point Constraints II",
+      "frequency": "100.0",
+      "acceptance": "0.20597264861847614",
+      "link": "https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-ii",
+      "topics": "Array, Math, Binary Indexed Tree, Segment Tree, Geometry, Sorting"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Special Binary String",
+      "frequency": "84.2",
+      "acceptance": "0.6351450158420667",
+      "link": "https://leetcode.com/problems/special-binary-string",
+      "topics": "String, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Length of Anagram Concatenation",
+      "frequency": "79.1",
+      "acceptance": "0.3972463749502319",
+      "link": "https://leetcode.com/problems/minimum-length-of-anagram-concatenation",
+      "topics": "Hash Table, String, Counting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Count the Number of Good Subsequences",
+      "frequency": "79.1",
+      "acceptance": "0.5057235104197241",
+      "link": "https://leetcode.com/problems/count-the-number-of-good-subsequences",
+      "topics": "Hash Table, Math, String, Combinatorics, Counting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Consecutive Sequence",
+      "frequency": "72.5",
+      "acceptance": "0.4703938693880114",
+      "link": "https://leetcode.com/problems/longest-consecutive-sequence",
+      "topics": "Array, Hash Table, Union Find"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "72.5",
+      "acceptance": "0.5578041456499886",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Word",
+      "frequency": "72.5",
+      "acceptance": "0.38720022411772076",
+      "link": "https://leetcode.com/problems/valid-word",
+      "topics": "String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "63.3",
+      "acceptance": "0.5526331434030223",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Angle Between Hands of a Clock",
+      "frequency": "63.3",
+      "acceptance": "0.6421431484309058",
+      "link": "https://leetcode.com/problems/angle-between-hands-of-a-clock",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Make a Positive Array",
+      "frequency": "63.3",
+      "acceptance": "0.3808630393996248",
+      "link": "https://leetcode.com/problems/make-a-positive-array",
+      "topics": "Array, Greedy, Prefix Sum"
+    }
+  ]
+}

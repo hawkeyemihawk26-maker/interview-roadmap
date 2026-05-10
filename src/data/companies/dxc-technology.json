@@ -1,0 +1,30 @@
+{
+  "name": "DXC Technology",
+  "slug": "dxc-technology",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Longest Common Prefix",
+      "frequency": "100.0",
+      "acceptance": "0.45487227473690034",
+      "link": "https://leetcode.com/problems/longest-common-prefix",
+      "topics": "String, Trie"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Sort Array By Parity",
+      "frequency": "100.0",
+      "acceptance": "0.7632307011030572",
+      "link": "https://leetcode.com/problems/sort-array-by-parity",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Rotate Array",
+      "frequency": "100.0",
+      "acceptance": "0.4302544804233154",
+      "link": "https://leetcode.com/problems/rotate-array",
+      "topics": "Array, Math, Two Pointers"
+    }
+  ]
+}

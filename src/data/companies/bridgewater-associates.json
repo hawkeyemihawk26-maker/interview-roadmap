@@ -1,0 +1,22 @@
+{
+  "name": "Bridgewater Associates",
+  "slug": "bridgewater-associates",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Count Strictly Increasing Subarrays",
+      "frequency": "100.0",
+      "acceptance": "0.712633953750705",
+      "link": "https://leetcode.com/problems/count-strictly-increasing-subarrays",
+      "topics": "Array, Math, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Knight Dialer",
+      "frequency": "86.4",
+      "acceptance": "0.6120918922213703",
+      "link": "https://leetcode.com/problems/knight-dialer",
+      "topics": "Dynamic Programming"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "name": "Deloitte",
+  "slug": "deloitte",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Change Null Values in a Table to the Previous Value",
+      "frequency": "100.0",
+      "acceptance": "0.5152052486922599",
+      "link": "https://leetcode.com/problems/change-null-values-in-a-table-to-the-previous-value",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "97.3",
+      "acceptance": "0.5577698935805033",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Merge k Sorted Lists",
+      "frequency": "91.0",
+      "acceptance": "0.5677423817534303",
+      "link": "https://leetcode.com/problems/merge-k-sorted-lists",
+      "topics": "Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "82.5",
+      "acceptance": "0.4232287331904933",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Palindromic Substring",
+      "frequency": "76.9",
+      "acceptance": "0.3584614184401339",
+      "link": "https://leetcode.com/problems/longest-palindromic-substring",
+      "topics": "Two Pointers, String, Dynamic Programming"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Palindrome Number",
+      "frequency": "76.9",
+      "acceptance": "0.5922447925324843",
+      "link": "https://leetcode.com/problems/palindrome-number",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Second Highest Salary",
+      "frequency": "76.9",
+      "acceptance": "0.4386518117872288",
+      "link": "https://leetcode.com/problems/second-highest-salary",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Container With Most Water",
+      "frequency": "76.9",
+      "acceptance": "0.5778289005385611",
+      "link": "https://leetcode.com/problems/container-with-most-water",
+      "topics": "Array, Two Pointers, Greedy"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Rising Temperature",
+      "frequency": "69.7",
+      "acceptance": "0.5018287657004238",
+      "link": "https://leetcode.com/problems/rising-temperature",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Integer",
+      "frequency": "69.7",
+      "acceptance": "0.3030899221460467",
+      "link": "https://leetcode.com/problems/reverse-integer",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Managers with at Least 5 Direct Reports",
+      "frequency": "69.7",
+      "acceptance": "0.48939672823644015",
+      "link": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Climbing Stairs",
+      "frequency": "69.7",
+      "acceptance": "0.5354075759623981",
+      "link": "https://leetcode.com/problems/climbing-stairs",
+      "topics": "Math, Dynamic Programming, Memoization"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Time to Repair Cars",
+      "frequency": "59.5",
+      "acceptance": "0.5991672990715053",
+      "link": "https://leetcode.com/problems/minimum-time-to-repair-cars",
+      "topics": "Array, Binary Search"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Words in a String",
+      "frequency": "59.5",
+      "acceptance": "0.5191333530123619",
+      "link": "https://leetcode.com/problems/reverse-words-in-a-string",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Max Consecutive Ones",
+      "frequency": "59.5",
+      "acceptance": "0.6248248491626799",
+      "link": "https://leetcode.com/problems/max-consecutive-ones",
+      "topics": "Array"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Kth Largest Element in an Array",
+      "frequency": "59.5",
+      "acceptance": "0.6797700934843032",
+      "link": "https://leetcode.com/problems/kth-largest-element-in-an-array",
+      "topics": "Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Merge Intervals",
+      "frequency": "59.5",
+      "acceptance": "0.4939525616898277",
+      "link": "https://leetcode.com/problems/merge-intervals",
+      "topics": "Array, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Coin Change",
+      "frequency": "59.5",
+      "acceptance": "0.4649557971017352",
+      "link": "https://leetcode.com/problems/coin-change",
+      "topics": "Array, Dynamic Programming, Breadth-First Search"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Longest Common Prefix",
+      "frequency": "59.5",
+      "acceptance": "0.4548314437013565",
+      "link": "https://leetcode.com/problems/longest-common-prefix",
+      "topics": "String, Trie"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Edit Distance",
+      "frequency": "59.5",
+      "acceptance": "0.5878980065613459",
+      "link": "https://leetcode.com/problems/edit-distance",
+      "topics": "String, Dynamic Programming"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Reverse Linked List",
+      "frequency": "59.5",
+      "acceptance": "0.7920658884935761",
+      "link": "https://leetcode.com/problems/reverse-linked-list",
+      "topics": "Linked List, Recursion"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Article Views I",
+      "frequency": "59.5",
+      "acceptance": "0.7714447529870836",
+      "link": "https://leetcode.com/problems/article-views-i",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Find Customer Referee",
+      "frequency": "59.5",
+      "acceptance": "0.7170904181686228",
+      "link": "https://leetcode.com/problems/find-customer-referee",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Majority Element",
+      "frequency": "59.5",
+      "acceptance": "0.657403393726359",
+      "link": "https://leetcode.com/problems/majority-element",
+      "topics": "Array, Hash Table, Divide and Conquer, Sorting, Counting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "59.5",
+      "acceptance": "0.5525964364560344",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Pascal's Triangle",
+      "frequency": "59.5",
+      "acceptance": "0.7702154336843631",
+      "link": "https://leetcode.com/problems/pascals-triangle",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Substring Without Repeating Characters",
+      "frequency": "59.5",
+      "acceptance": "0.3693614405294362",
+      "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
+      "topics": "Hash Table, String, Sliding Window"
+    }
+  ]
+}

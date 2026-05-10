@@ -1,0 +1,198 @@
+{
+  "name": "Wayfair",
+  "slug": "wayfair",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Product Subarray",
+      "frequency": "100.0",
+      "acceptance": "0.3494168573189366",
+      "link": "https://leetcode.com/problems/maximum-product-subarray",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Largest Magic Square",
+      "frequency": "94.3",
+      "acceptance": "0.5245031043773674",
+      "link": "https://leetcode.com/problems/largest-magic-square",
+      "topics": "Array, Matrix, Prefix Sum"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Moves to Reach Target Score",
+      "frequency": "94.3",
+      "acceptance": "0.5147368106292424",
+      "link": "https://leetcode.com/problems/minimum-moves-to-reach-target-score",
+      "topics": "Math, Greedy"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Team Scores in Football Tournament",
+      "frequency": "94.3",
+      "acceptance": "0.5581914007019356",
+      "link": "https://leetcode.com/problems/team-scores-in-football-tournament",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Tournament Winners",
+      "frequency": "92.0",
+      "acceptance": "0.49874071544437804",
+      "link": "https://leetcode.com/problems/tournament-winners",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Best Sightseeing Pair",
+      "frequency": "92.0",
+      "acceptance": "0.625930198502119",
+      "link": "https://leetcode.com/problems/best-sightseeing-pair",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Design A Leaderboard",
+      "frequency": "92.0",
+      "acceptance": "0.6796315583908346",
+      "link": "https://leetcode.com/problems/design-a-leaderboard",
+      "topics": "Hash Table, Design, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Alert Using Same Key-Card Three or More Times in a One Hour Period",
+      "frequency": "92.0",
+      "acceptance": "0.4587327987118235",
+      "link": "https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Maximum Number of Balloons",
+      "frequency": "92.0",
+      "acceptance": "0.5973671244028363",
+      "link": "https://leetcode.com/problems/maximum-number-of-balloons",
+      "topics": "Hash Table, String, Counting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Delete Characters to Make Fancy String",
+      "frequency": "92.0",
+      "acceptance": "0.716044738967375",
+      "link": "https://leetcode.com/problems/delete-characters-to-make-fancy-string",
+      "topics": "String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Happy String",
+      "frequency": "92.0",
+      "acceptance": "0.6546225631378025",
+      "link": "https://leetcode.com/problems/longest-happy-string",
+      "topics": "String, Greedy, Heap (Priority Queue)"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Add Strings",
+      "frequency": "89.5",
+      "acceptance": "0.5190381915378925",
+      "link": "https://leetcode.com/problems/add-strings",
+      "topics": "Math, String, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Divisible Substrings",
+      "frequency": "86.7",
+      "acceptance": "0.734086999262718",
+      "link": "https://leetcode.com/problems/number-of-divisible-substrings",
+      "topics": "Hash Table, String, Counting, Prefix Sum"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Palindromic Substring",
+      "frequency": "75.5",
+      "acceptance": "0.35846130733530757",
+      "link": "https://leetcode.com/problems/longest-palindromic-substring",
+      "topics": "Two Pointers, String, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "70.2",
+      "acceptance": "0.709288828623018",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Reaching Points",
+      "frequency": "63.4",
+      "acceptance": "0.336468882434809",
+      "link": "https://leetcode.com/problems/reaching-points",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Palindrome",
+      "frequency": "63.4",
+      "acceptance": "0.5096354254854607",
+      "link": "https://leetcode.com/problems/valid-palindrome",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Increasing Subsequence",
+      "frequency": "53.9",
+      "acceptance": "0.5780838894511294",
+      "link": "https://leetcode.com/problems/longest-increasing-subsequence",
+      "topics": "Array, Binary Search, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Number of Vowels in a Substring of Given Length",
+      "frequency": "53.9",
+      "acceptance": "0.6041915539250602",
+      "link": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length",
+      "topics": "String, Sliding Window"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Palindromic Substrings",
+      "frequency": "53.9",
+      "acceptance": "0.7167843223635828",
+      "link": "https://leetcode.com/problems/palindromic-substrings",
+      "topics": "Two Pointers, String, Dynamic Programming"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Backspace String Compare",
+      "frequency": "53.9",
+      "acceptance": "0.49481750190006574",
+      "link": "https://leetcode.com/problems/backspace-string-compare",
+      "topics": "Two Pointers, String, Stack, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Words in a String",
+      "frequency": "53.9",
+      "acceptance": "0.5191333530123619",
+      "link": "https://leetcode.com/problems/reverse-words-in-a-string",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Last Person to Fit in the Bus",
+      "frequency": "53.9",
+      "acceptance": "0.6839480056781807",
+      "link": "https://leetcode.com/problems/last-person-to-fit-in-the-bus",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Sliding Window Maximum",
+      "frequency": "53.9",
+      "acceptance": "0.47604168114275003",
+      "link": "https://leetcode.com/problems/sliding-window-maximum",
+      "topics": "Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue"
+    }
+  ]
+}

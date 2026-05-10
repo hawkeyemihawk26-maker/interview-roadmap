@@ -1,0 +1,2352 @@
+[
+  {
+    "name": "Accenture",
+    "slug": "accenture",
+    "count": 100
+  },
+  {
+    "name": "Accolite",
+    "slug": "accolite",
+    "count": 17
+  },
+  {
+    "name": "Acko",
+    "slug": "acko",
+    "count": 4
+  },
+  {
+    "name": "Activision",
+    "slug": "activision",
+    "count": 3
+  },
+  {
+    "name": "Adobe",
+    "slug": "adobe",
+    "count": 100
+  },
+  {
+    "name": "Affirm",
+    "slug": "affirm",
+    "count": 11
+  },
+  {
+    "name": "Agoda",
+    "slug": "agoda",
+    "count": 40
+  },
+  {
+    "name": "Airbnb",
+    "slug": "airbnb",
+    "count": 58
+  },
+  {
+    "name": "Airbus SE",
+    "slug": "airbus-se",
+    "count": 5
+  },
+  {
+    "name": "Airtel",
+    "slug": "airtel",
+    "count": 6
+  },
+  {
+    "name": "Airwallex",
+    "slug": "airwallex",
+    "count": 1
+  },
+  {
+    "name": "Akamai",
+    "slug": "akamai",
+    "count": 7
+  },
+  {
+    "name": "Akuna Capital",
+    "slug": "akuna-capital",
+    "count": 23
+  },
+  {
+    "name": "Alibaba",
+    "slug": "alibaba",
+    "count": 5
+  },
+  {
+    "name": "Altimetrik",
+    "slug": "altimetrik",
+    "count": 4
+  },
+  {
+    "name": "Amadeus",
+    "slug": "amadeus",
+    "count": 4
+  },
+  {
+    "name": "Amazon",
+    "slug": "amazon",
+    "count": 100
+  },
+  {
+    "name": "AMD",
+    "slug": "amd",
+    "count": 11
+  },
+  {
+    "name": "Amdocs",
+    "slug": "amdocs",
+    "count": 7
+  },
+  {
+    "name": "American Express",
+    "slug": "american-express",
+    "count": 23
+  },
+  {
+    "name": "Analytics quotient",
+    "slug": "analytics-quotient",
+    "count": 2
+  },
+  {
+    "name": "Anduril",
+    "slug": "anduril",
+    "count": 32
+  },
+  {
+    "name": "Aon",
+    "slug": "aon",
+    "count": 4
+  },
+  {
+    "name": "Apollo.io",
+    "slug": "apollo-io",
+    "count": 4
+  },
+  {
+    "name": "AppDynamics",
+    "slug": "appdynamics",
+    "count": 2
+  },
+  {
+    "name": "AppFolio",
+    "slug": "appfolio",
+    "count": 4
+  },
+  {
+    "name": "Apple",
+    "slug": "apple",
+    "count": 100
+  },
+  {
+    "name": "Applied Intuition",
+    "slug": "applied-intuition",
+    "count": 12
+  },
+  {
+    "name": "AQR Capital Management",
+    "slug": "aqr-capital-management",
+    "count": 3
+  },
+  {
+    "name": "Arcesium",
+    "slug": "arcesium",
+    "count": 20
+  },
+  {
+    "name": "Arista Networks",
+    "slug": "arista-networks",
+    "count": 38
+  },
+  {
+    "name": "Asana",
+    "slug": "asana",
+    "count": 3
+  },
+  {
+    "name": "athenahealth",
+    "slug": "athenahealth",
+    "count": 11
+  },
+  {
+    "name": "Atlassian",
+    "slug": "atlassian",
+    "count": 73
+  },
+  {
+    "name": "Attentive",
+    "slug": "attentive",
+    "count": 9
+  },
+  {
+    "name": "Audible",
+    "slug": "audible",
+    "count": 3
+  },
+  {
+    "name": "Aurora",
+    "slug": "aurora",
+    "count": 4
+  },
+  {
+    "name": "Autodesk",
+    "slug": "autodesk",
+    "count": 31
+  },
+  {
+    "name": "Avalara",
+    "slug": "avalara",
+    "count": 2
+  },
+  {
+    "name": "Avito",
+    "slug": "avito",
+    "count": 9
+  },
+  {
+    "name": "Axon",
+    "slug": "axon",
+    "count": 7
+  },
+  {
+    "name": "Baidu",
+    "slug": "baidu",
+    "count": 10
+  },
+  {
+    "name": "Bank of America",
+    "slug": "bank-of-america",
+    "count": 3
+  },
+  {
+    "name": "Barclays",
+    "slug": "barclays",
+    "count": 18
+  },
+  {
+    "name": "Bentley Systems",
+    "slug": "bentley-systems",
+    "count": 2
+  },
+  {
+    "name": "BharatPe",
+    "slug": "bharatpe",
+    "count": 2
+  },
+  {
+    "name": "BILL Holdings",
+    "slug": "bill-holdings",
+    "count": 1
+  },
+  {
+    "name": "BitGo",
+    "slug": "bitgo",
+    "count": 10
+  },
+  {
+    "name": "BlackRock",
+    "slug": "blackrock",
+    "count": 17
+  },
+  {
+    "name": "BlackStone",
+    "slug": "blackstone",
+    "count": 2
+  },
+  {
+    "name": "blinkit",
+    "slug": "blinkit",
+    "count": 2
+  },
+  {
+    "name": "Blizzard",
+    "slug": "blizzard",
+    "count": 2
+  },
+  {
+    "name": "Block",
+    "slug": "block",
+    "count": 14
+  },
+  {
+    "name": "Bloomberg",
+    "slug": "bloomberg",
+    "count": 100
+  },
+  {
+    "name": "BNY Mellon",
+    "slug": "bny-mellon",
+    "count": 21
+  },
+  {
+    "name": "Bolt",
+    "slug": "bolt",
+    "count": 7
+  },
+  {
+    "name": "Booking.com",
+    "slug": "booking-com",
+    "count": 16
+  },
+  {
+    "name": "Bosch",
+    "slug": "bosch",
+    "count": 2
+  },
+  {
+    "name": "Box",
+    "slug": "box",
+    "count": 6
+  },
+  {
+    "name": "BP",
+    "slug": "bp",
+    "count": 4
+  },
+  {
+    "name": "Braze",
+    "slug": "braze",
+    "count": 3
+  },
+  {
+    "name": "Brex",
+    "slug": "brex",
+    "count": 0
+  },
+  {
+    "name": "Bridgewater Associates",
+    "slug": "bridgewater-associates",
+    "count": 2
+  },
+  {
+    "name": "ByteDance",
+    "slug": "bytedance",
+    "count": 64
+  },
+  {
+    "name": "Cadence",
+    "slug": "cadence",
+    "count": 6
+  },
+  {
+    "name": "Canonical",
+    "slug": "canonical",
+    "count": 3
+  },
+  {
+    "name": "Capgemini",
+    "slug": "capgemini",
+    "count": 25
+  },
+  {
+    "name": "Capital One",
+    "slug": "capital-one",
+    "count": 47
+  },
+  {
+    "name": "Careem",
+    "slug": "careem",
+    "count": 3
+  },
+  {
+    "name": "CARS24",
+    "slug": "cars24",
+    "count": 8
+  },
+  {
+    "name": "carwale",
+    "slug": "carwale",
+    "count": 5
+  },
+  {
+    "name": "Cashfree",
+    "slug": "cashfree",
+    "count": 3
+  },
+  {
+    "name": "CEDCOSS",
+    "slug": "cedcoss",
+    "count": 4
+  },
+  {
+    "name": "Celigo",
+    "slug": "celigo",
+    "count": 2
+  },
+  {
+    "name": "Chewy",
+    "slug": "chewy",
+    "count": 6
+  },
+  {
+    "name": "Chime",
+    "slug": "chime",
+    "count": 2
+  },
+  {
+    "name": "ciena",
+    "slug": "ciena",
+    "count": 2
+  },
+  {
+    "name": "Circle",
+    "slug": "circle",
+    "count": 2
+  },
+  {
+    "name": "Cisco",
+    "slug": "cisco",
+    "count": 87
+  },
+  {
+    "name": "Citadel",
+    "slug": "citadel",
+    "count": 100
+  },
+  {
+    "name": "Citigroup",
+    "slug": "citigroup",
+    "count": 3
+  },
+  {
+    "name": "Citrix",
+    "slug": "citrix",
+    "count": 7
+  },
+  {
+    "name": "Clari",
+    "slug": "clari",
+    "count": 3
+  },
+  {
+    "name": "Cleartrip",
+    "slug": "cleartrip",
+    "count": 4
+  },
+  {
+    "name": "Cloudera",
+    "slug": "cloudera",
+    "count": 5
+  },
+  {
+    "name": "Cloudflare",
+    "slug": "cloudflare",
+    "count": 10
+  },
+  {
+    "name": "CME Group",
+    "slug": "cme-group",
+    "count": 2
+  },
+  {
+    "name": "Coforge",
+    "slug": "coforge",
+    "count": 0
+  },
+  {
+    "name": "Cognizant",
+    "slug": "cognizant",
+    "count": 29
+  },
+  {
+    "name": "Cohesity",
+    "slug": "cohesity",
+    "count": 3
+  },
+  {
+    "name": "Coinbase",
+    "slug": "coinbase",
+    "count": 12
+  },
+  {
+    "name": "Comcast",
+    "slug": "comcast",
+    "count": 4
+  },
+  {
+    "name": "Commvault",
+    "slug": "commvault",
+    "count": 11
+  },
+  {
+    "name": "Compass",
+    "slug": "compass",
+    "count": 6
+  },
+  {
+    "name": "Confluent",
+    "slug": "confluent",
+    "count": 12
+  },
+  {
+    "name": "ConsultAdd",
+    "slug": "consultadd",
+    "count": 11
+  },
+  {
+    "name": "Coupang",
+    "slug": "coupang",
+    "count": 49
+  },
+  {
+    "name": "Coursera",
+    "slug": "coursera",
+    "count": 11
+  },
+  {
+    "name": "Coveo",
+    "slug": "coveo",
+    "count": 2
+  },
+  {
+    "name": "CRED",
+    "slug": "cred",
+    "count": 2
+  },
+  {
+    "name": "Credit Karma",
+    "slug": "credit-karma",
+    "count": 0
+  },
+  {
+    "name": "Criteo",
+    "slug": "criteo",
+    "count": 8
+  },
+  {
+    "name": "CrowdStrike",
+    "slug": "crowdstrike",
+    "count": 11
+  },
+  {
+    "name": "Cruise",
+    "slug": "cruise",
+    "count": 6
+  },
+  {
+    "name": "CTC",
+    "slug": "ctc",
+    "count": 1
+  },
+  {
+    "name": "CureFit",
+    "slug": "curefit",
+    "count": 3
+  },
+  {
+    "name": "CVENT",
+    "slug": "cvent",
+    "count": 2
+  },
+  {
+    "name": "Darwinbox",
+    "slug": "darwinbox",
+    "count": 5
+  },
+  {
+    "name": "Databricks",
+    "slug": "databricks",
+    "count": 34
+  },
+  {
+    "name": "Datadog",
+    "slug": "datadog",
+    "count": 20
+  },
+  {
+    "name": "Dataminr",
+    "slug": "dataminr",
+    "count": 2
+  },
+  {
+    "name": "DE Shaw",
+    "slug": "de-shaw",
+    "count": 100
+  },
+  {
+    "name": "Delhivery",
+    "slug": "delhivery",
+    "count": 3
+  },
+  {
+    "name": "Deliveroo",
+    "slug": "deliveroo",
+    "count": 5
+  },
+  {
+    "name": "Dell",
+    "slug": "dell",
+    "count": 7
+  },
+  {
+    "name": "Deloitte",
+    "slug": "deloitte",
+    "count": 27
+  },
+  {
+    "name": "DeltaX",
+    "slug": "deltax",
+    "count": 3
+  },
+  {
+    "name": "Deutsche Bank",
+    "slug": "deutsche-bank",
+    "count": 30
+  },
+  {
+    "name": "DevRev",
+    "slug": "devrev",
+    "count": 4
+  },
+  {
+    "name": "Devsinc",
+    "slug": "devsinc",
+    "count": 2
+  },
+  {
+    "name": "Devtron",
+    "slug": "devtron",
+    "count": 2
+  },
+  {
+    "name": "Directi",
+    "slug": "directi",
+    "count": 9
+  },
+  {
+    "name": "Disney",
+    "slug": "disney",
+    "count": 19
+  },
+  {
+    "name": "Docusign",
+    "slug": "docusign",
+    "count": 34
+  },
+  {
+    "name": "DoorDash",
+    "slug": "doordash",
+    "count": 88
+  },
+  {
+    "name": "DP world",
+    "slug": "dp-world",
+    "count": 7
+  },
+  {
+    "name": "Dream11",
+    "slug": "dream11",
+    "count": 11
+  },
+  {
+    "name": "Dropbox",
+    "slug": "dropbox",
+    "count": 25
+  },
+  {
+    "name": "Druva",
+    "slug": "druva",
+    "count": 4
+  },
+  {
+    "name": "DRW",
+    "slug": "drw",
+    "count": 9
+  },
+  {
+    "name": "Dunzo",
+    "slug": "dunzo",
+    "count": 8
+  },
+  {
+    "name": "Duolingo",
+    "slug": "duolingo",
+    "count": 4
+  },
+  {
+    "name": "DXC Technology",
+    "slug": "dxc-technology",
+    "count": 3
+  },
+  {
+    "name": "EarnIn",
+    "slug": "earnin",
+    "count": 4
+  },
+  {
+    "name": "eBay",
+    "slug": "ebay",
+    "count": 78
+  },
+  {
+    "name": "Edelweiss Group",
+    "slug": "edelweiss-group",
+    "count": 1
+  },
+  {
+    "name": "Electronic Arts",
+    "slug": "electronic-arts",
+    "count": 3
+  },
+  {
+    "name": "EPAM Systems",
+    "slug": "epam-systems",
+    "count": 43
+  },
+  {
+    "name": "Epic Systems",
+    "slug": "epic-systems",
+    "count": 12
+  },
+  {
+    "name": "Expedia",
+    "slug": "expedia",
+    "count": 49
+  },
+  {
+    "name": "EY",
+    "slug": "ey",
+    "count": 3
+  },
+  {
+    "name": "FactSet",
+    "slug": "factset",
+    "count": 5
+  },
+  {
+    "name": "Faire",
+    "slug": "faire",
+    "count": 3
+  },
+  {
+    "name": "Fastenal",
+    "slug": "fastenal",
+    "count": 4
+  },
+  {
+    "name": "Fidelity",
+    "slug": "fidelity",
+    "count": 3
+  },
+  {
+    "name": "Fiverr",
+    "slug": "fiverr",
+    "count": 2
+  },
+  {
+    "name": "Flexera",
+    "slug": "flexera",
+    "count": 2
+  },
+  {
+    "name": "Flexport",
+    "slug": "flexport",
+    "count": 10
+  },
+  {
+    "name": "Flipkart",
+    "slug": "flipkart",
+    "count": 100
+  },
+  {
+    "name": "Fortinet",
+    "slug": "fortinet",
+    "count": 4
+  },
+  {
+    "name": "fourkites",
+    "slug": "fourkites",
+    "count": 3
+  },
+  {
+    "name": "FPT",
+    "slug": "fpt",
+    "count": 4
+  },
+  {
+    "name": "Freecharge",
+    "slug": "freecharge",
+    "count": 3
+  },
+  {
+    "name": "FreshWorks",
+    "slug": "freshworks",
+    "count": 9
+  },
+  {
+    "name": "Gameskraft",
+    "slug": "gameskraft",
+    "count": 4
+  },
+  {
+    "name": "Garmin",
+    "slug": "garmin",
+    "count": 6
+  },
+  {
+    "name": "GE Digital",
+    "slug": "ge-digital",
+    "count": 3
+  },
+  {
+    "name": "GE Healthcare",
+    "slug": "ge-healthcare",
+    "count": 7
+  },
+  {
+    "name": "Geico",
+    "slug": "geico",
+    "count": 20
+  },
+  {
+    "name": "General Motors",
+    "slug": "general-motors",
+    "count": 8
+  },
+  {
+    "name": "Genpact",
+    "slug": "genpact",
+    "count": 3
+  },
+  {
+    "name": "GoDaddy",
+    "slug": "godaddy",
+    "count": 0
+  },
+  {
+    "name": "Gojek",
+    "slug": "gojek",
+    "count": 5
+  },
+  {
+    "name": "Goldman Sachs",
+    "slug": "goldman-sachs",
+    "count": 100
+  },
+  {
+    "name": "Google",
+    "slug": "google",
+    "count": 100
+  },
+  {
+    "name": "Grab",
+    "slug": "grab",
+    "count": 13
+  },
+  {
+    "name": "Grammarly",
+    "slug": "grammarly",
+    "count": 27
+  },
+  {
+    "name": "Graviton",
+    "slug": "graviton",
+    "count": 7
+  },
+  {
+    "name": "Groupon",
+    "slug": "groupon",
+    "count": 4
+  },
+  {
+    "name": "Groww",
+    "slug": "groww",
+    "count": 8
+  },
+  {
+    "name": "Grubhub",
+    "slug": "grubhub",
+    "count": 2
+  },
+  {
+    "name": "GSA Capital",
+    "slug": "gsa-capital",
+    "count": 2
+  },
+  {
+    "name": "GSN Games",
+    "slug": "gsn-games",
+    "count": 5
+  },
+  {
+    "name": "Guidewire",
+    "slug": "guidewire",
+    "count": 6
+  },
+  {
+    "name": "Gusto",
+    "slug": "gusto",
+    "count": 3
+  },
+  {
+    "name": "Harness",
+    "slug": "harness",
+    "count": 1
+  },
+  {
+    "name": "HashedIn",
+    "slug": "hashedin",
+    "count": 23
+  },
+  {
+    "name": "HCL",
+    "slug": "hcl",
+    "count": 9
+  },
+  {
+    "name": "Hertz",
+    "slug": "hertz",
+    "count": 2
+  },
+  {
+    "name": "Highspot",
+    "slug": "highspot",
+    "count": 2
+  },
+  {
+    "name": "HiLabs",
+    "slug": "hilabs",
+    "count": 3
+  },
+  {
+    "name": "Hive",
+    "slug": "hive",
+    "count": 2
+  },
+  {
+    "name": "Hiver",
+    "slug": "hiver",
+    "count": 2
+  },
+  {
+    "name": "Honeywell",
+    "slug": "honeywell",
+    "count": 4
+  },
+  {
+    "name": "Hotstar",
+    "slug": "hotstar",
+    "count": 3
+  },
+  {
+    "name": "Houzz",
+    "slug": "houzz",
+    "count": 2
+  },
+  {
+    "name": "HP",
+    "slug": "hp",
+    "count": 3
+  },
+  {
+    "name": "HPE",
+    "slug": "hpe",
+    "count": 4
+  },
+  {
+    "name": "HSBC",
+    "slug": "hsbc",
+    "count": 4
+  },
+  {
+    "name": "Huawei",
+    "slug": "huawei",
+    "count": 15
+  },
+  {
+    "name": "Hubspot",
+    "slug": "hubspot",
+    "count": 10
+  },
+  {
+    "name": "Hudson River Trading",
+    "slug": "hudson-river-trading",
+    "count": 9
+  },
+  {
+    "name": "Hulu",
+    "slug": "hulu",
+    "count": 5
+  },
+  {
+    "name": "IBM",
+    "slug": "ibm",
+    "count": 100
+  },
+  {
+    "name": "IIT Bombay",
+    "slug": "iit-bombay",
+    "count": 2
+  },
+  {
+    "name": "IMC",
+    "slug": "imc",
+    "count": 8
+  },
+  {
+    "name": "Indeed",
+    "slug": "indeed",
+    "count": 7
+  },
+  {
+    "name": "INDmoney",
+    "slug": "indmoney",
+    "count": 2
+  },
+  {
+    "name": "Info Edge",
+    "slug": "info-edge",
+    "count": 7
+  },
+  {
+    "name": "Informatica",
+    "slug": "informatica",
+    "count": 3
+  },
+  {
+    "name": "Infosys",
+    "slug": "infosys",
+    "count": 100
+  },
+  {
+    "name": "InMobi",
+    "slug": "inmobi",
+    "count": 6
+  },
+  {
+    "name": "instabase",
+    "slug": "instabase",
+    "count": 2
+  },
+  {
+    "name": "Instacart",
+    "slug": "instacart",
+    "count": 15
+  },
+  {
+    "name": "Intel",
+    "slug": "intel",
+    "count": 25
+  },
+  {
+    "name": "Intuit",
+    "slug": "intuit",
+    "count": 73
+  },
+  {
+    "name": "IVP",
+    "slug": "ivp",
+    "count": 2
+  },
+  {
+    "name": "IXL",
+    "slug": "ixl",
+    "count": 17
+  },
+  {
+    "name": "J.P. Morgan",
+    "slug": "j-p-morgan",
+    "count": 79
+  },
+  {
+    "name": "Jane Street",
+    "slug": "jane-street",
+    "count": 11
+  },
+  {
+    "name": "jio",
+    "slug": "jio",
+    "count": 7
+  },
+  {
+    "name": "josh technology",
+    "slug": "josh-technology",
+    "count": 22
+  },
+  {
+    "name": "Jump Trading",
+    "slug": "jump-trading",
+    "count": 6
+  },
+  {
+    "name": "Juniper Networks",
+    "slug": "juniper-networks",
+    "count": 3
+  },
+  {
+    "name": "Juspay",
+    "slug": "juspay",
+    "count": 11
+  },
+  {
+    "name": "Kakao",
+    "slug": "kakao",
+    "count": 2
+  },
+  {
+    "name": "Karat",
+    "slug": "karat",
+    "count": 15
+  },
+  {
+    "name": "KLA",
+    "slug": "kla",
+    "count": 8
+  },
+  {
+    "name": "Komprise",
+    "slug": "komprise",
+    "count": 2
+  },
+  {
+    "name": "Larsen & Toubro",
+    "slug": "larsen-toubro",
+    "count": 2
+  },
+  {
+    "name": "Lendingkart Technologies",
+    "slug": "lendingkart-technologies",
+    "count": 1
+  },
+  {
+    "name": "Lenskart",
+    "slug": "lenskart",
+    "count": 2
+  },
+  {
+    "name": "Licious",
+    "slug": "licious",
+    "count": 2
+  },
+  {
+    "name": "Liftoff",
+    "slug": "liftoff",
+    "count": 4
+  },
+  {
+    "name": "LINE",
+    "slug": "line",
+    "count": 4
+  },
+  {
+    "name": "LinkedIn",
+    "slug": "linkedin",
+    "count": 100
+  },
+  {
+    "name": "LiveRamp",
+    "slug": "liveramp",
+    "count": 6
+  },
+  {
+    "name": "Lowe's",
+    "slug": "lowe-s",
+    "count": 4
+  },
+  {
+    "name": "LTI",
+    "slug": "lti",
+    "count": 4
+  },
+  {
+    "name": "Lucid",
+    "slug": "lucid",
+    "count": 8
+  },
+  {
+    "name": "Luxoft",
+    "slug": "luxoft",
+    "count": 2
+  },
+  {
+    "name": "Lyft",
+    "slug": "lyft",
+    "count": 26
+  },
+  {
+    "name": "Machine Zone",
+    "slug": "machine-zone",
+    "count": 2
+  },
+  {
+    "name": "MakeMyTrip",
+    "slug": "makemytrip",
+    "count": 29
+  },
+  {
+    "name": "Mapbox",
+    "slug": "mapbox",
+    "count": 2
+  },
+  {
+    "name": "MAQ Software",
+    "slug": "maq-software",
+    "count": 5
+  },
+  {
+    "name": "Mastercard",
+    "slug": "mastercard",
+    "count": 12
+  },
+  {
+    "name": "MathWorks",
+    "slug": "mathworks",
+    "count": 29
+  },
+  {
+    "name": "McKinsey",
+    "slug": "mckinsey",
+    "count": 4
+  },
+  {
+    "name": "Media.net",
+    "slug": "media-net",
+    "count": 39
+  },
+  {
+    "name": "Meesho",
+    "slug": "meesho",
+    "count": 0
+  },
+  {
+    "name": "Mercari",
+    "slug": "mercari",
+    "count": 5
+  },
+  {
+    "name": "Meta",
+    "slug": "meta",
+    "count": 100
+  },
+  {
+    "name": "Microsoft",
+    "slug": "microsoft",
+    "count": 100
+  },
+  {
+    "name": "Microstrategy",
+    "slug": "microstrategy",
+    "count": 9
+  },
+  {
+    "name": "Millennium",
+    "slug": "millennium",
+    "count": 7
+  },
+  {
+    "name": "Mindtickle",
+    "slug": "mindtickle",
+    "count": 4
+  },
+  {
+    "name": "MindTree",
+    "slug": "mindtree",
+    "count": 3
+  },
+  {
+    "name": "Miro",
+    "slug": "miro",
+    "count": 3
+  },
+  {
+    "name": "Mitsogo",
+    "slug": "mitsogo",
+    "count": 16
+  },
+  {
+    "name": "Mixpanel",
+    "slug": "mixpanel",
+    "count": 3
+  },
+  {
+    "name": "Mobileye",
+    "slug": "mobileye",
+    "count": 2
+  },
+  {
+    "name": "Moengage",
+    "slug": "moengage",
+    "count": 2
+  },
+  {
+    "name": "Moloco",
+    "slug": "moloco",
+    "count": 7
+  },
+  {
+    "name": "MongoDB",
+    "slug": "mongodb",
+    "count": 14
+  },
+  {
+    "name": "Morgan Stanley",
+    "slug": "morgan-stanley",
+    "count": 51
+  },
+  {
+    "name": "Mountblue",
+    "slug": "mountblue",
+    "count": 2
+  },
+  {
+    "name": "Moveworks",
+    "slug": "moveworks",
+    "count": 6
+  },
+  {
+    "name": "MSCI",
+    "slug": "msci",
+    "count": 1
+  },
+  {
+    "name": "Myntra",
+    "slug": "myntra",
+    "count": 22
+  },
+  {
+    "name": "Nagarro",
+    "slug": "nagarro",
+    "count": 9
+  },
+  {
+    "name": "National Instruments",
+    "slug": "national-instruments",
+    "count": 4
+  },
+  {
+    "name": "National Payments Corporation of India",
+    "slug": "national-payments-corporation-of-india",
+    "count": 2
+  },
+  {
+    "name": "Navan",
+    "slug": "navan",
+    "count": 4
+  },
+  {
+    "name": "Navi",
+    "slug": "navi",
+    "count": 4
+  },
+  {
+    "name": "NCR",
+    "slug": "ncr",
+    "count": 2
+  },
+  {
+    "name": "NetApp",
+    "slug": "netapp",
+    "count": 10
+  },
+  {
+    "name": "NetEase",
+    "slug": "netease",
+    "count": 2
+  },
+  {
+    "name": "Netflix",
+    "slug": "netflix",
+    "count": 38
+  },
+  {
+    "name": "Netskope",
+    "slug": "netskope",
+    "count": 3
+  },
+  {
+    "name": "Netsuite",
+    "slug": "netsuite",
+    "count": 2
+  },
+  {
+    "name": "Nextdoor",
+    "slug": "nextdoor",
+    "count": 8
+  },
+  {
+    "name": "Niantic",
+    "slug": "niantic",
+    "count": 5
+  },
+  {
+    "name": "Nielsen",
+    "slug": "nielsen",
+    "count": 6
+  },
+  {
+    "name": "Nike",
+    "slug": "nike",
+    "count": 10
+  },
+  {
+    "name": "NinjaCart",
+    "slug": "ninjacart",
+    "count": 1
+  },
+  {
+    "name": "Nokia",
+    "slug": "nokia",
+    "count": 6
+  },
+  {
+    "name": "Nordstrom",
+    "slug": "nordstrom",
+    "count": 10
+  },
+  {
+    "name": "Notion",
+    "slug": "notion",
+    "count": 3
+  },
+  {
+    "name": "Nuro",
+    "slug": "nuro",
+    "count": 9
+  },
+  {
+    "name": "Nutanix",
+    "slug": "nutanix",
+    "count": 60
+  },
+  {
+    "name": "Nvidia",
+    "slug": "nvidia",
+    "count": 100
+  },
+  {
+    "name": "Nykaa",
+    "slug": "nykaa",
+    "count": 5
+  },
+  {
+    "name": "Odoo",
+    "slug": "odoo",
+    "count": 5
+  },
+  {
+    "name": "Okta",
+    "slug": "okta",
+    "count": 7
+  },
+  {
+    "name": "OKX",
+    "slug": "okx",
+    "count": 3
+  },
+  {
+    "name": "Ola Cabs",
+    "slug": "ola-cabs",
+    "count": 2
+  },
+  {
+    "name": "OpenAI",
+    "slug": "openai",
+    "count": 11
+  },
+  {
+    "name": "Opendoor",
+    "slug": "opendoor",
+    "count": 1
+  },
+  {
+    "name": "opentext",
+    "slug": "opentext",
+    "count": 4
+  },
+  {
+    "name": "Optiver",
+    "slug": "optiver",
+    "count": 3
+  },
+  {
+    "name": "Optum",
+    "slug": "optum",
+    "count": 6
+  },
+  {
+    "name": "Oracle",
+    "slug": "oracle",
+    "count": 100
+  },
+  {
+    "name": "Otter.ai",
+    "slug": "otter-ai",
+    "count": 5
+  },
+  {
+    "name": "oyo",
+    "slug": "oyo",
+    "count": 9
+  },
+  {
+    "name": "Ozon",
+    "slug": "ozon",
+    "count": 14
+  },
+  {
+    "name": "Palantir Technologies",
+    "slug": "palantir-technologies",
+    "count": 29
+  },
+  {
+    "name": "Palo Alto Networks",
+    "slug": "palo-alto-networks",
+    "count": 26
+  },
+  {
+    "name": "Patreon",
+    "slug": "patreon",
+    "count": 3
+  },
+  {
+    "name": "Paycom",
+    "slug": "paycom",
+    "count": 4
+  },
+  {
+    "name": "PayPal",
+    "slug": "paypal",
+    "count": 100
+  },
+  {
+    "name": "PayPay",
+    "slug": "paypay",
+    "count": 3
+  },
+  {
+    "name": "Paytm",
+    "slug": "paytm",
+    "count": 30
+  },
+  {
+    "name": "PayU",
+    "slug": "payu",
+    "count": 2
+  },
+  {
+    "name": "peak6",
+    "slug": "peak6",
+    "count": 2
+  },
+  {
+    "name": "Peloton",
+    "slug": "peloton",
+    "count": 3
+  },
+  {
+    "name": "persistent systems",
+    "slug": "persistent-systems",
+    "count": 10
+  },
+  {
+    "name": "PhonePe",
+    "slug": "phonepe",
+    "count": 93
+  },
+  {
+    "name": "Pinterest",
+    "slug": "pinterest",
+    "count": 49
+  },
+  {
+    "name": "Pocket Gems",
+    "slug": "pocket-gems",
+    "count": 15
+  },
+  {
+    "name": "Point72",
+    "slug": "point72",
+    "count": 8
+  },
+  {
+    "name": "Pony.ai",
+    "slug": "pony-ai",
+    "count": 4
+  },
+  {
+    "name": "PornHub",
+    "slug": "pornhub",
+    "count": 9
+  },
+  {
+    "name": "Poshmark",
+    "slug": "poshmark",
+    "count": 4
+  },
+  {
+    "name": "Postmates",
+    "slug": "postmates",
+    "count": 3
+  },
+  {
+    "name": "Publicis Sapient",
+    "slug": "publicis-sapient",
+    "count": 5
+  },
+  {
+    "name": "PubMatic",
+    "slug": "pubmatic",
+    "count": 3
+  },
+  {
+    "name": "Pure Storage",
+    "slug": "pure-storage",
+    "count": 7
+  },
+  {
+    "name": "Pwc",
+    "slug": "pwc",
+    "count": 7
+  },
+  {
+    "name": "QBurst",
+    "slug": "qburst",
+    "count": 3
+  },
+  {
+    "name": "Qualcomm",
+    "slug": "qualcomm",
+    "count": 48
+  },
+  {
+    "name": "Qualtrics",
+    "slug": "qualtrics",
+    "count": 3
+  },
+  {
+    "name": "Quora",
+    "slug": "quora",
+    "count": 18
+  },
+  {
+    "name": "Rakuten",
+    "slug": "rakuten",
+    "count": 6
+  },
+  {
+    "name": "razorpay",
+    "slug": "razorpay",
+    "count": 10
+  },
+  {
+    "name": "RBC",
+    "slug": "rbc",
+    "count": 5
+  },
+  {
+    "name": "redbus",
+    "slug": "redbus",
+    "count": 2
+  },
+  {
+    "name": "Reddit",
+    "slug": "reddit",
+    "count": 6
+  },
+  {
+    "name": "Remitly",
+    "slug": "remitly",
+    "count": 8
+  },
+  {
+    "name": "Revolut",
+    "slug": "revolut",
+    "count": 11
+  },
+  {
+    "name": "Riot Games",
+    "slug": "riot-games",
+    "count": 4
+  },
+  {
+    "name": "Ripple",
+    "slug": "ripple",
+    "count": 12
+  },
+  {
+    "name": "Rippling",
+    "slug": "rippling",
+    "count": 16
+  },
+  {
+    "name": "Rivian",
+    "slug": "rivian",
+    "count": 9
+  },
+  {
+    "name": "Robinhood",
+    "slug": "robinhood",
+    "count": 15
+  },
+  {
+    "name": "Roblox",
+    "slug": "roblox",
+    "count": 53
+  },
+  {
+    "name": "Roche",
+    "slug": "roche",
+    "count": 2
+  },
+  {
+    "name": "Rokt",
+    "slug": "rokt",
+    "count": 4
+  },
+  {
+    "name": "Roku",
+    "slug": "roku",
+    "count": 15
+  },
+  {
+    "name": "Rubrik",
+    "slug": "rubrik",
+    "count": 36
+  },
+  {
+    "name": "Salesforce",
+    "slug": "salesforce",
+    "count": 100
+  },
+  {
+    "name": "Samsara",
+    "slug": "samsara",
+    "count": 6
+  },
+  {
+    "name": "Samsung",
+    "slug": "samsung",
+    "count": 73
+  },
+  {
+    "name": "SAP",
+    "slug": "sap",
+    "count": 39
+  },
+  {
+    "name": "Scale AI",
+    "slug": "scale-ai",
+    "count": 2
+  },
+  {
+    "name": "Sentry",
+    "slug": "sentry",
+    "count": 2
+  },
+  {
+    "name": "ServiceNow",
+    "slug": "servicenow",
+    "count": 84
+  },
+  {
+    "name": "ShareChat",
+    "slug": "sharechat",
+    "count": 2
+  },
+  {
+    "name": "Shopee",
+    "slug": "shopee",
+    "count": 10
+  },
+  {
+    "name": "Shopify",
+    "slug": "shopify",
+    "count": 8
+  },
+  {
+    "name": "Siemens",
+    "slug": "siemens",
+    "count": 25
+  },
+  {
+    "name": "SIG",
+    "slug": "sig",
+    "count": 7
+  },
+  {
+    "name": "Sigmoid",
+    "slug": "sigmoid",
+    "count": 6
+  },
+  {
+    "name": "Slice",
+    "slug": "slice",
+    "count": 2
+  },
+  {
+    "name": "smartnews",
+    "slug": "smartnews",
+    "count": 5
+  },
+  {
+    "name": "Smartsheet",
+    "slug": "smartsheet",
+    "count": 4
+  },
+  {
+    "name": "Snap",
+    "slug": "snap",
+    "count": 100
+  },
+  {
+    "name": "Snapdeal",
+    "slug": "snapdeal",
+    "count": 3
+  },
+  {
+    "name": "Snowflake",
+    "slug": "snowflake",
+    "count": 90
+  },
+  {
+    "name": "Societe Generale",
+    "slug": "societe-generale",
+    "count": 2
+  },
+  {
+    "name": "SoFi",
+    "slug": "sofi",
+    "count": 18
+  },
+  {
+    "name": "Softwire",
+    "slug": "softwire",
+    "count": 3
+  },
+  {
+    "name": "Sony",
+    "slug": "sony",
+    "count": 4
+  },
+  {
+    "name": "SOTI",
+    "slug": "soti",
+    "count": 4
+  },
+  {
+    "name": "SoundHound",
+    "slug": "soundhound",
+    "count": 3
+  },
+  {
+    "name": "Splunk",
+    "slug": "splunk",
+    "count": 14
+  },
+  {
+    "name": "Spotify",
+    "slug": "spotify",
+    "count": 13
+  },
+  {
+    "name": "Sprinklr",
+    "slug": "sprinklr",
+    "count": 41
+  },
+  {
+    "name": "Squarepoint Capital",
+    "slug": "squarepoint-capital",
+    "count": 0
+  },
+  {
+    "name": "Squarespace",
+    "slug": "squarespace",
+    "count": 3
+  },
+  {
+    "name": "StackAdapt",
+    "slug": "stackadapt",
+    "count": 4
+  },
+  {
+    "name": "Stackline",
+    "slug": "stackline",
+    "count": 2
+  },
+  {
+    "name": "Stripe",
+    "slug": "stripe",
+    "count": 6
+  },
+  {
+    "name": "Sumo Logic",
+    "slug": "sumo-logic",
+    "count": 4
+  },
+  {
+    "name": "Swiggy",
+    "slug": "swiggy",
+    "count": 31
+  },
+  {
+    "name": "Synopsys",
+    "slug": "synopsys",
+    "count": 2
+  },
+  {
+    "name": "Tanium",
+    "slug": "tanium",
+    "count": 1
+  },
+  {
+    "name": "Target",
+    "slug": "target",
+    "count": 4
+  },
+  {
+    "name": "tcs",
+    "slug": "tcs",
+    "count": 100
+  },
+  {
+    "name": "Tech Mahindra",
+    "slug": "tech-mahindra",
+    "count": 5
+  },
+  {
+    "name": "Tejas Networks",
+    "slug": "tejas-networks",
+    "count": 0
+  },
+  {
+    "name": "Tekion",
+    "slug": "tekion",
+    "count": 20
+  },
+  {
+    "name": "Tencent",
+    "slug": "tencent",
+    "count": 15
+  },
+  {
+    "name": "Teradata",
+    "slug": "teradata",
+    "count": 3
+  },
+  {
+    "name": "Tesco",
+    "slug": "tesco",
+    "count": 4
+  },
+  {
+    "name": "Tesla",
+    "slug": "tesla",
+    "count": 46
+  },
+  {
+    "name": "Texas Instruments",
+    "slug": "texas-instruments",
+    "count": 4
+  },
+  {
+    "name": "The Trade Desk",
+    "slug": "the-trade-desk",
+    "count": 5
+  },
+  {
+    "name": "Thomson Reuters",
+    "slug": "thomson-reuters",
+    "count": 3
+  },
+  {
+    "name": "thoughtspot",
+    "slug": "thoughtspot",
+    "count": 12
+  },
+  {
+    "name": "ThoughtWorks",
+    "slug": "thoughtworks",
+    "count": 8
+  },
+  {
+    "name": "ThousandEyes",
+    "slug": "thousandeyes",
+    "count": 5
+  },
+  {
+    "name": "Tiger Analytics",
+    "slug": "tiger-analytics",
+    "count": 4
+  },
+  {
+    "name": "TikTok",
+    "slug": "tiktok",
+    "count": 100
+  },
+  {
+    "name": "Tinder",
+    "slug": "tinder",
+    "count": 2
+  },
+  {
+    "name": "Tinkoff",
+    "slug": "tinkoff",
+    "count": 32
+  },
+  {
+    "name": "Toast",
+    "slug": "toast",
+    "count": 3
+  },
+  {
+    "name": "Toptal",
+    "slug": "toptal",
+    "count": 3
+  },
+  {
+    "name": "Tower Research Capital",
+    "slug": "tower-research-capital",
+    "count": 2
+  },
+  {
+    "name": "Trexquant",
+    "slug": "trexquant",
+    "count": 5
+  },
+  {
+    "name": "Trilogy",
+    "slug": "trilogy",
+    "count": 5
+  },
+  {
+    "name": "Tripadvisor",
+    "slug": "tripadvisor",
+    "count": 4
+  },
+  {
+    "name": "Turing",
+    "slug": "turing",
+    "count": 41
+  },
+  {
+    "name": "Turo",
+    "slug": "turo",
+    "count": 5
+  },
+  {
+    "name": "Turvo",
+    "slug": "turvo",
+    "count": 3
+  },
+  {
+    "name": "TuSimple",
+    "slug": "tusimple",
+    "count": 4
+  },
+  {
+    "name": "Twilio",
+    "slug": "twilio",
+    "count": 13
+  },
+  {
+    "name": "Twitch",
+    "slug": "twitch",
+    "count": 8
+  },
+  {
+    "name": "Two Sigma",
+    "slug": "two-sigma",
+    "count": 23
+  },
+  {
+    "name": "Uber",
+    "slug": "uber",
+    "count": 100
+  },
+  {
+    "name": "UBS",
+    "slug": "ubs",
+    "count": 5
+  },
+  {
+    "name": "UiPath",
+    "slug": "uipath",
+    "count": 10
+  },
+  {
+    "name": "UKG",
+    "slug": "ukg",
+    "count": 11
+  },
+  {
+    "name": "Unity",
+    "slug": "unity",
+    "count": 4
+  },
+  {
+    "name": "Upstart",
+    "slug": "upstart",
+    "count": 4
+  },
+  {
+    "name": "Urban Company",
+    "slug": "urban-company",
+    "count": 5
+  },
+  {
+    "name": "USAA",
+    "slug": "usaa",
+    "count": 1
+  },
+  {
+    "name": "Valve",
+    "slug": "valve",
+    "count": 4
+  },
+  {
+    "name": "Vanguard",
+    "slug": "vanguard",
+    "count": 2
+  },
+  {
+    "name": "Veeva Systems",
+    "slug": "veeva-systems",
+    "count": 5
+  },
+  {
+    "name": "Verily",
+    "slug": "verily",
+    "count": 12
+  },
+  {
+    "name": "Veritas",
+    "slug": "veritas",
+    "count": 2
+  },
+  {
+    "name": "Verkada",
+    "slug": "verkada",
+    "count": 15
+  },
+  {
+    "name": "Vimeo",
+    "slug": "vimeo",
+    "count": 6
+  },
+  {
+    "name": "Virtu Financial",
+    "slug": "virtu-financial",
+    "count": 5
+  },
+  {
+    "name": "Virtusa",
+    "slug": "virtusa",
+    "count": 4
+  },
+  {
+    "name": "Visa",
+    "slug": "visa",
+    "count": 84
+  },
+  {
+    "name": "VK",
+    "slug": "vk",
+    "count": 7
+  },
+  {
+    "name": "VMware",
+    "slug": "vmware",
+    "count": 20
+  },
+  {
+    "name": "Walmart Labs",
+    "slug": "walmart-labs",
+    "count": 100
+  },
+  {
+    "name": "Warnermedia",
+    "slug": "warnermedia",
+    "count": 10
+  },
+  {
+    "name": "WatchGuard",
+    "slug": "watchguard",
+    "count": 2
+  },
+  {
+    "name": "Wayfair",
+    "slug": "wayfair",
+    "count": 24
+  },
+  {
+    "name": "Waymo",
+    "slug": "waymo",
+    "count": 10
+  },
+  {
+    "name": "Wealthfront",
+    "slug": "wealthfront",
+    "count": 1
+  },
+  {
+    "name": "Wells Fargo",
+    "slug": "wells-fargo",
+    "count": 15
+  },
+  {
+    "name": "WeRide",
+    "slug": "weride",
+    "count": 6
+  },
+  {
+    "name": "Western Digital",
+    "slug": "western-digital",
+    "count": 1
+  },
+  {
+    "name": "Whatnot",
+    "slug": "whatnot",
+    "count": 7
+  },
+  {
+    "name": "WinZO",
+    "slug": "winzo",
+    "count": 4
+  },
+  {
+    "name": "Wipro",
+    "slug": "wipro",
+    "count": 25
+  },
+  {
+    "name": "Wise",
+    "slug": "wise",
+    "count": 5
+  },
+  {
+    "name": "Wish",
+    "slug": "wish",
+    "count": 4
+  },
+  {
+    "name": "Wissen Technology",
+    "slug": "wissen-technology",
+    "count": 3
+  },
+  {
+    "name": "Wix",
+    "slug": "wix",
+    "count": 57
+  },
+  {
+    "name": "Workday",
+    "slug": "workday",
+    "count": 8
+  },
+  {
+    "name": "Works Applications",
+    "slug": "works-applications",
+    "count": 4
+  },
+  {
+    "name": "WorldQuant",
+    "slug": "worldquant",
+    "count": 4
+  },
+  {
+    "name": "X",
+    "slug": "x",
+    "count": 52
+  },
+  {
+    "name": "Yahoo",
+    "slug": "yahoo",
+    "count": 100
+  },
+  {
+    "name": "Yandex",
+    "slug": "yandex",
+    "count": 100
+  },
+  {
+    "name": "Yelp",
+    "slug": "yelp",
+    "count": 29
+  },
+  {
+    "name": "Yext",
+    "slug": "yext",
+    "count": 4
+  },
+  {
+    "name": "Zalando",
+    "slug": "zalando",
+    "count": 6
+  },
+  {
+    "name": "Zendesk",
+    "slug": "zendesk",
+    "count": 3
+  },
+  {
+    "name": "Zenefits",
+    "slug": "zenefits",
+    "count": 21
+  },
+  {
+    "name": "Zepto",
+    "slug": "zepto",
+    "count": 31
+  },
+  {
+    "name": "Zeta",
+    "slug": "zeta",
+    "count": 21
+  },
+  {
+    "name": "zeta suite",
+    "slug": "zeta-suite",
+    "count": 3
+  },
+  {
+    "name": "Zillow",
+    "slug": "zillow",
+    "count": 3
+  },
+  {
+    "name": "ZipRecruiter",
+    "slug": "ziprecruiter",
+    "count": 4
+  },
+  {
+    "name": "Zluri",
+    "slug": "zluri",
+    "count": 2
+  },
+  {
+    "name": "Zoho",
+    "slug": "zoho",
+    "count": 100
+  },
+  {
+    "name": "Zomato",
+    "slug": "zomato",
+    "count": 24
+  },
+  {
+    "name": "Zoom",
+    "slug": "zoom",
+    "count": 3
+  },
+  {
+    "name": "Zoox",
+    "slug": "zoox",
+    "count": 9
+  },
+  {
+    "name": "Zopsmart",
+    "slug": "zopsmart",
+    "count": 18
+  },
+  {
+    "name": "ZS Associates",
+    "slug": "zs-associates",
+    "count": 9
+  },
+  {
+    "name": "ZScaler",
+    "slug": "zscaler",
+    "count": 24
+  },
+  {
+    "name": "Zynga",
+    "slug": "zynga",
+    "count": 4
+  }
+]

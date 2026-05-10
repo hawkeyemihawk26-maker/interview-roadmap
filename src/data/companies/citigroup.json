@@ -1,0 +1,30 @@
+{
+  "name": "Citigroup",
+  "slug": "citigroup",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Find Pivot Index",
+      "frequency": "100.0",
+      "acceptance": "0.6057051050431013",
+      "link": "https://leetcode.com/problems/find-pivot-index",
+      "topics": "Array, Prefix Sum"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Number of Visible People in a Queue",
+      "frequency": "100.0",
+      "acceptance": "0.7129705142972448",
+      "link": "https://leetcode.com/problems/number-of-visible-people-in-a-queue",
+      "topics": "Array, Stack, Monotonic Stack"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "100.0",
+      "acceptance": "0.5525969178647564",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    }
+  ]
+}

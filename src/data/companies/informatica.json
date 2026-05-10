@@ -1,0 +1,30 @@
+{
+  "name": "Informatica",
+  "slug": "informatica",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Rotting Oranges",
+      "frequency": "100.0",
+      "acceptance": "0.5661871540163392",
+      "link": "https://leetcode.com/problems/rotting-oranges",
+      "topics": "Array, Breadth-First Search, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Min Stack",
+      "frequency": "88.8",
+      "acceptance": "0.5644516360179425",
+      "link": "https://leetcode.com/problems/min-stack",
+      "topics": "Stack, Design"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Jump Game",
+      "frequency": "88.8",
+      "acceptance": "0.39479219817692013",
+      "link": "https://leetcode.com/problems/jump-game",
+      "topics": "Array, Dynamic Programming, Greedy"
+    }
+  ]
+}

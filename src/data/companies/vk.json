@@ -1,0 +1,62 @@
+{
+  "name": "VK",
+  "slug": "vk",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximize Distance to Closest Person",
+      "frequency": "100.0",
+      "acceptance": "0.4898931447175697",
+      "link": "https://leetcode.com/problems/maximize-distance-to-closest-person",
+      "topics": "Array"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Move Zeroes",
+      "frequency": "95.6",
+      "acceptance": "0.6280482534248885",
+      "link": "https://leetcode.com/problems/move-zeroes",
+      "topics": "Array, Two Pointers"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "90.2",
+      "acceptance": "0.42328396016340586",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Merge Sorted Array",
+      "frequency": "83.2",
+      "acceptance": "0.5292466143644876",
+      "link": "https://leetcode.com/problems/merge-sorted-array",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Summary Ranges",
+      "frequency": "83.2",
+      "acceptance": "0.5302431124795074",
+      "link": "https://leetcode.com/problems/summary-ranges",
+      "topics": "Array"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Palindrome",
+      "frequency": "73.3",
+      "acceptance": "0.5096809657578885",
+      "link": "https://leetcode.com/problems/valid-palindrome",
+      "topics": "Two Pointers, String"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Longest Subarray of 1's After Deleting One Element",
+      "frequency": "73.3",
+      "acceptance": "0.6923692019165307",
+      "link": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element",
+      "topics": "Array, Dynamic Programming, Sliding Window"
+    }
+  ]
+}

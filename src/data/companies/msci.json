@@ -1,0 +1,14 @@
+{
+  "name": "MSCI",
+  "slug": "msci",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "100.0",
+      "acceptance": "0.709318302799095",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    }
+  ]
+}

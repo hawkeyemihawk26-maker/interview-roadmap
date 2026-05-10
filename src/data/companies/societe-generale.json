@@ -1,0 +1,22 @@
+{
+  "name": "Societe Generale",
+  "slug": "societe-generale",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Number of Swaps to Make the Binary String Alternating",
+      "frequency": "100.0",
+      "acceptance": "0.43463278052982984",
+      "link": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating",
+      "topics": "String, Greedy"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "66.3",
+      "acceptance": "0.5525974690146599",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    }
+  ]
+}

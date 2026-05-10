@@ -1,0 +1,22 @@
+{
+  "name": "Highspot",
+  "slug": "highspot",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "LRU Cache",
+      "frequency": "100.0",
+      "acceptance": "0.45220184943913055",
+      "link": "https://leetcode.com/problems/lru-cache",
+      "topics": "Hash Table, Linked List, Design, Doubly-Linked List"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Basic Calculator II",
+      "frequency": "100.0",
+      "acceptance": "0.4581453412363736",
+      "link": "https://leetcode.com/problems/basic-calculator-ii",
+      "topics": "Math, String, Stack"
+    }
+  ]
+}

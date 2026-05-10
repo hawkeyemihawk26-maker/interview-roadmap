@@ -1,0 +1,22 @@
+{
+  "name": "Hertz",
+  "slug": "hertz",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Decode String",
+      "frequency": "100.0",
+      "acceptance": "0.6115583433240551",
+      "link": "https://leetcode.com/problems/decode-string",
+      "topics": "String, Stack, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Brightest Position on Street",
+      "frequency": "90.3",
+      "acceptance": "0.6059444605148974",
+      "link": "https://leetcode.com/problems/brightest-position-on-street",
+      "topics": "Array, Sorting, Prefix Sum, Ordered Set"
+    }
+  ]
+}

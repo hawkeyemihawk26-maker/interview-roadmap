@@ -1,0 +1,14 @@
+{
+  "name": "Airwallex",
+  "slug": "airwallex",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Daily Temperatures",
+      "frequency": "100.0",
+      "acceptance": "0.6736477797033374",
+      "link": "https://leetcode.com/problems/daily-temperatures",
+      "topics": "Array, Stack, Monotonic Stack"
+    }
+  ]
+}

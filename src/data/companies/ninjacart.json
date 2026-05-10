@@ -1,0 +1,14 @@
+{
+  "name": "NinjaCart",
+  "slug": "ninjacart",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Integer to Roman",
+      "frequency": "100.0",
+      "acceptance": "0.686256076714286",
+      "link": "https://leetcode.com/problems/integer-to-roman",
+      "topics": "Hash Table, Math, String"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "IIT Bombay",
+  "slug": "iit-bombay",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Score After Flipping Matrix",
+      "frequency": "100.0",
+      "acceptance": "0.8024347383165669",
+      "link": "https://leetcode.com/problems/score-after-flipping-matrix",
+      "topics": "Array, Greedy, Bit Manipulation, Matrix"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Find the Index of the First Occurrence in a String",
+      "frequency": "68.4",
+      "acceptance": "0.44976766787135175",
+      "link": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string",
+      "topics": "Two Pointers, String, String Matching"
+    }
+  ]
+}

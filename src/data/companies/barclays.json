@@ -1,0 +1,150 @@
+{
+  "name": "Barclays",
+  "slug": "barclays",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Mark Elements on Array by Performing Queries",
+      "frequency": "100.0",
+      "acceptance": "0.4769432539403733",
+      "link": "https://leetcode.com/problems/mark-elements-on-array-by-performing-queries",
+      "topics": "Array, Hash Table, Sorting, Heap (Priority Queue), Simulation"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Furthest Point From Origin",
+      "frequency": "100.0",
+      "acceptance": "0.6444120731849435",
+      "link": "https://leetcode.com/problems/furthest-point-from-origin",
+      "topics": "String, Counting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Count Submatrices with Top-Left Element and Sum Less Than k",
+      "frequency": "100.0",
+      "acceptance": "0.5723915766867506",
+      "link": "https://leetcode.com/problems/count-submatrices-with-top-left-element-and-sum-less-than-k",
+      "topics": "Array, Matrix, Prefix Sum"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Double Modular Exponentiation",
+      "frequency": "100.0",
+      "acceptance": "0.4710246360582307",
+      "link": "https://leetcode.com/problems/double-modular-exponentiation",
+      "topics": "Array, Math, Simulation"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Lexicographically Smallest Generated String",
+      "frequency": "77.9",
+      "acceptance": "0.29634433006403504",
+      "link": "https://leetcode.com/problems/lexicographically-smallest-generated-string",
+      "topics": "String, Greedy, String Matching"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Maximum Employees to Be Invited to a Meeting",
+      "frequency": "71.0",
+      "acceptance": "0.6210808912817661",
+      "link": "https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting",
+      "topics": "Depth-First Search, Graph, Topological Sort"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Islands",
+      "frequency": "71.0",
+      "acceptance": "0.6232012377009197",
+      "link": "https://leetcode.com/problems/number-of-islands",
+      "topics": "Array, Depth-First Search, Breadth-First Search, Union Find, Matrix"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "71.0",
+      "acceptance": "0.4232289742372698",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "71.0",
+      "acceptance": "0.5577701178825513",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Minimum Number of Refueling Stops",
+      "frequency": "71.0",
+      "acceptance": "0.405574587771098",
+      "link": "https://leetcode.com/problems/minimum-number-of-refueling-stops",
+      "topics": "Array, Dynamic Programming, Greedy, Heap (Priority Queue)"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "3Sum",
+      "frequency": "71.0",
+      "acceptance": "0.37071061122609317",
+      "link": "https://leetcode.com/problems/3sum",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Isomorphic Strings",
+      "frequency": "71.0",
+      "acceptance": "0.4685800275723814",
+      "link": "https://leetcode.com/problems/isomorphic-strings",
+      "topics": "Hash Table, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Merge Sorted Array",
+      "frequency": "61.2",
+      "acceptance": "0.5291962968191866",
+      "link": "https://leetcode.com/problems/merge-sorted-array",
+      "topics": "Array, Two Pointers, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Subarray",
+      "frequency": "61.2",
+      "acceptance": "0.5209982621027541",
+      "link": "https://leetcode.com/problems/maximum-subarray",
+      "topics": "Array, Divide and Conquer, Dynamic Programming"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Palindrome Linked List",
+      "frequency": "61.2",
+      "acceptance": "0.5585939012301956",
+      "link": "https://leetcode.com/problems/palindrome-linked-list",
+      "topics": "Linked List, Two Pointers, Stack, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Lexicographical Numbers",
+      "frequency": "61.2",
+      "acceptance": "0.7597714941239238",
+      "link": "https://leetcode.com/problems/lexicographical-numbers",
+      "topics": "Depth-First Search, Trie"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Permutations",
+      "frequency": "61.2",
+      "acceptance": "0.8066019584580677",
+      "link": "https://leetcode.com/problems/permutations",
+      "topics": "Array, Backtracking"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Climbing Stairs",
+      "frequency": "61.2",
+      "acceptance": "0.5354078816907156",
+      "link": "https://leetcode.com/problems/climbing-stairs",
+      "topics": "Math, Dynamic Programming, Memoization"
+    }
+  ]
+}

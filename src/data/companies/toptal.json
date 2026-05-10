@@ -1,0 +1,30 @@
+{
+  "name": "Toptal",
+  "slug": "toptal",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "String Compression II",
+      "frequency": "100.0",
+      "acceptance": "0.5197862858300415",
+      "link": "https://leetcode.com/problems/string-compression-ii",
+      "topics": "String, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Airplane Seat Assignment Probability",
+      "frequency": "68.7",
+      "acceptance": "0.6665048936342312",
+      "link": "https://leetcode.com/problems/airplane-seat-assignment-probability",
+      "topics": "Math, Dynamic Programming, Brainteaser, Probability and Statistics"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Image Smoother",
+      "frequency": "68.7",
+      "acceptance": "0.6837229689163258",
+      "link": "https://leetcode.com/problems/image-smoother",
+      "topics": "Array, Matrix"
+    }
+  ]
+}

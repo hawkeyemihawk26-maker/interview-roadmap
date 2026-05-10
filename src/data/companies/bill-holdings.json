@@ -1,0 +1,14 @@
+{
+  "name": "BILL Holdings",
+  "slug": "bill-holdings",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Islands",
+      "frequency": "100.0",
+      "acceptance": "0.6232478097342165",
+      "link": "https://leetcode.com/problems/number-of-islands",
+      "topics": "Array, Depth-First Search, Breadth-First Search, Union Find, Matrix"
+    }
+  ]
+}

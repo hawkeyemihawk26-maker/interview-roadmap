@@ -1,0 +1,30 @@
+{
+  "name": "Peloton",
+  "slug": "peloton",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+      "frequency": "100.0",
+      "acceptance": "0.3577140509982381",
+      "link": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed",
+      "topics": "Array, Hash Table, Math, Design, Randomized"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Insert Delete GetRandom O(1)",
+      "frequency": "95.0",
+      "acceptance": "0.5499185337366445",
+      "link": "https://leetcode.com/problems/insert-delete-getrandom-o1",
+      "topics": "Array, Hash Table, Math, Design, Randomized"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Subdomain Visit Count",
+      "frequency": "79.6",
+      "acceptance": "0.7683456932210888",
+      "link": "https://leetcode.com/problems/subdomain-visit-count",
+      "topics": "Array, Hash Table, String, Counting"
+    }
+  ]
+}

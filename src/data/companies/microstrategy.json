@@ -1,0 +1,78 @@
+{
+  "name": "Microstrategy",
+  "slug": "microstrategy",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Airplane Seat Assignment Probability",
+      "frequency": "100.0",
+      "acceptance": "0.6665048936342312",
+      "link": "https://leetcode.com/problems/airplane-seat-assignment-probability",
+      "topics": "Math, Dynamic Programming, Brainteaser, Probability and Statistics"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Zigzag Conversion",
+      "frequency": "85.2",
+      "acceptance": "0.5160684284381445",
+      "link": "https://leetcode.com/problems/zigzag-conversion",
+      "topics": "String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Backspace String Compare",
+      "frequency": "80.4",
+      "acceptance": "0.49481803728999",
+      "link": "https://leetcode.com/problems/backspace-string-compare",
+      "topics": "Two Pointers, String, Stack, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Top K Frequent Elements",
+      "frequency": "65.6",
+      "acceptance": "0.6456605377303972",
+      "link": "https://leetcode.com/problems/top-k-frequent-elements",
+      "topics": "Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "65.6",
+      "acceptance": "0.5525969471064145",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Battleships in a Board",
+      "frequency": "65.6",
+      "acceptance": "0.7655996014075296",
+      "link": "https://leetcode.com/problems/battleships-in-a-board",
+      "topics": "Array, Depth-First Search, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Ways to Build Sturdy Brick Wall",
+      "frequency": "65.6",
+      "acceptance": "0.494820388599701",
+      "link": "https://leetcode.com/problems/number-of-ways-to-build-sturdy-brick-wall",
+      "topics": "Array, Dynamic Programming, Bit Manipulation, Bitmask"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Permutations",
+      "frequency": "65.6",
+      "acceptance": "0.8066027210491278",
+      "link": "https://leetcode.com/problems/permutations",
+      "topics": "Array, Backtracking"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Number of Swaps to Make the String Balanced",
+      "frequency": "65.6",
+      "acceptance": "0.7796899362639167",
+      "link": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced",
+      "topics": "Two Pointers, String, Stack, Greedy"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Western Digital",
+  "slug": "western-digital",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5577709841748584",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    }
+  ]
+}

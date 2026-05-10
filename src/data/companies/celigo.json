@@ -1,0 +1,22 @@
+{
+  "name": "Celigo",
+  "slug": "celigo",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Reformat Date",
+      "frequency": "100.0",
+      "acceptance": "0.6733924354457822",
+      "link": "https://leetcode.com/problems/reformat-date",
+      "topics": "String"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "First Missing Positive",
+      "frequency": "100.0",
+      "acceptance": "0.41088293225619493",
+      "link": "https://leetcode.com/problems/first-missing-positive",
+      "topics": "Array, Hash Table"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import React from 'react';
+import Link from 'next/link';
 import roadmapData from '@/data/roadmap-data.json';
 import TopicCard from '@/components/TopicCard';
 import { DomainData } from '@/types/roadmap';
+import { Building, ArrowRight } from 'lucide-react';
 
 export default function Home() {
   const domains = roadmapData as DomainData[];
@@ -50,6 +52,32 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Company Questions Card */}
+          <Link href="/company-interview-questions" className="block group">
+            <div className="glass-card p-6 rounded-3xl h-full flex flex-col relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-neonCyan/5 blur-3xl group-hover:bg-neonCyan/20 transition-all" />
+              
+              <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-neonCyan/10 transition-all duration-500">
+                <Building size={32} className="text-gray-400 group-hover:text-neonCyan transition-colors" />
+              </div>
+
+              <h3 className="text-2xl font-bold mb-2 group-hover:text-neonCyan transition-colors">
+                Company Questions
+              </h3>
+              <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
+                Practice questions asked by top tech companies like Google, Amazon, and more.
+              </p>
+
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neonCyan opacity-0 group-hover:opacity-100 translate-x-[-10px] group-hover:translate-x-0 transition-all duration-300">
+                Explore Questions <ArrowRight size={14} />
+              </div>
+
+              <div className="absolute top-6 right-6 text-[10px] font-bold bg-white/5 px-2 py-1 rounded-md border border-white/10 text-gray-500">
+                100+ COMPANIES
+              </div>
+            </div>
+          </Link>
+
           {domains.map((domain, index) => {
             const simplifiedDomain = {
               id: domain.id,

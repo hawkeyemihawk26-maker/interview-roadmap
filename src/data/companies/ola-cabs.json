@@ -1,0 +1,22 @@
+{
+  "name": "Ola Cabs",
+  "slug": "ola-cabs",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "100.0",
+      "acceptance": "0.5525974554760431",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Decode String",
+      "frequency": "100.0",
+      "acceptance": "0.6115271417370257",
+      "link": "https://leetcode.com/problems/decode-string",
+      "topics": "String, Stack, Recursion"
+    }
+  ]
+}

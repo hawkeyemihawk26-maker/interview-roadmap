@@ -1,0 +1,22 @@
+{
+  "name": "CRED",
+  "slug": "cred",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Count Elements With Maximum Frequency",
+      "frequency": "100.0",
+      "acceptance": "0.7792370150792628",
+      "link": "https://leetcode.com/problems/count-elements-with-maximum-frequency",
+      "topics": "Array, Hash Table, Counting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Frequency of the Most Frequent Element",
+      "frequency": "89.4",
+      "acceptance": "0.4410334035974388",
+      "link": "https://leetcode.com/problems/frequency-of-the-most-frequent-element",
+      "topics": "Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum"
+    }
+  ]
+}

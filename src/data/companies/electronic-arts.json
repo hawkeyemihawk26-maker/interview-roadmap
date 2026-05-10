@@ -1,0 +1,30 @@
+{
+  "name": "Electronic Arts",
+  "slug": "electronic-arts",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Wiggle Subsequence",
+      "frequency": "100.0",
+      "acceptance": "0.4884717077094553",
+      "link": "https://leetcode.com/problems/wiggle-subsequence",
+      "topics": "Array, Dynamic Programming, Greedy"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Relative Ranks",
+      "frequency": "100.0",
+      "acceptance": "0.7330859773227",
+      "link": "https://leetcode.com/problems/relative-ranks",
+      "topics": "Array, Sorting, Heap (Priority Queue)"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Is Subsequence",
+      "frequency": "100.0",
+      "acceptance": "0.4838256140732861",
+      "link": "https://leetcode.com/problems/is-subsequence",
+      "topics": "Two Pointers, String, Dynamic Programming"
+    }
+  ]
+}

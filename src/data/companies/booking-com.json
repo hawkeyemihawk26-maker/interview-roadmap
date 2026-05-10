@@ -1,0 +1,134 @@
+{
+  "name": "Booking.com",
+  "slug": "booking-com",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reward Top K Students",
+      "frequency": "100.0",
+      "acceptance": "0.45985596634461123",
+      "link": "https://leetcode.com/problems/reward-top-k-students",
+      "topics": "Array, Hash Table, String, Sorting, Heap (Priority Queue)"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Delete Duplicate Folders in System",
+      "frequency": "87.5",
+      "acceptance": "0.5378519731628718",
+      "link": "https://leetcode.com/problems/delete-duplicate-folders-in-system",
+      "topics": "Array, Hash Table, String, Trie, Hash Function"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Sliding Window Maximum",
+      "frequency": "87.5",
+      "acceptance": "0.47604235966374814",
+      "link": "https://leetcode.com/problems/sliding-window-maximum",
+      "topics": "Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Coloring A Border",
+      "frequency": "85.5",
+      "acceptance": "0.49821511358368104",
+      "link": "https://leetcode.com/problems/coloring-a-border",
+      "topics": "Array, Depth-First Search, Breadth-First Search, Matrix"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Out of Three",
+      "frequency": "85.5",
+      "acceptance": "0.7658462504348121",
+      "link": "https://leetcode.com/problems/two-out-of-three",
+      "topics": "Array, Hash Table, Bit Manipulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "K Highest Ranked Items Within a Price Range",
+      "frequency": "85.5",
+      "acceptance": "0.4482546298489083",
+      "link": "https://leetcode.com/problems/k-highest-ranked-items-within-a-price-range",
+      "topics": "Array, Breadth-First Search, Sorting, Heap (Priority Queue), Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Order Two Columns Independently",
+      "frequency": "85.5",
+      "acceptance": "0.6097405900305188",
+      "link": "https://leetcode.com/problems/order-two-columns-independently",
+      "topics": "Database"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Reconstruct Itinerary",
+      "frequency": "74.9",
+      "acceptance": "0.4360560656471098",
+      "link": "https://leetcode.com/problems/reconstruct-itinerary",
+      "topics": "Depth-First Search, Graph, Eulerian Circuit"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximal Square",
+      "frequency": "66.4",
+      "acceptance": "0.48761160727552844",
+      "link": "https://leetcode.com/problems/maximal-square",
+      "topics": "Array, Dynamic Programming, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Integer to Roman",
+      "frequency": "66.4",
+      "acceptance": "0.6861926427887565",
+      "link": "https://leetcode.com/problems/integer-to-roman",
+      "topics": "Hash Table, Math, String"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Backspace String Compare",
+      "frequency": "60.5",
+      "acceptance": "0.49481750190006574",
+      "link": "https://leetcode.com/problems/backspace-string-compare",
+      "topics": "Two Pointers, String, Stack, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Permutations",
+      "frequency": "60.5",
+      "acceptance": "0.8066016018077352",
+      "link": "https://leetcode.com/problems/permutations",
+      "topics": "Array, Backtracking"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Number of Islands",
+      "frequency": "52.0",
+      "acceptance": "0.6232011443676149",
+      "link": "https://leetcode.com/problems/number-of-islands",
+      "topics": "Array, Depth-First Search, Breadth-First Search, Union Find, Matrix"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "52.0",
+      "acceptance": "0.423228571633331",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "LRU Cache",
+      "frequency": "52.0",
+      "acceptance": "0.4521475035659106",
+      "link": "https://leetcode.com/problems/lru-cache",
+      "topics": "Hash Table, Linked List, Design, Doubly-Linked List"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Roman to Integer",
+      "frequency": "52.0",
+      "acceptance": "0.6486634253801707",
+      "link": "https://leetcode.com/problems/roman-to-integer",
+      "topics": "Hash Table, Math, String"
+    }
+  ]
+}

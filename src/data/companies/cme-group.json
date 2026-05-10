@@ -1,0 +1,22 @@
+{
+  "name": "CME Group",
+  "slug": "cme-group",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Longest Common Prefix",
+      "frequency": "100.0",
+      "acceptance": "0.4548729586850227",
+      "link": "https://leetcode.com/problems/longest-common-prefix",
+      "topics": "String, Trie"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "83.9",
+      "acceptance": "0.5526335502330503",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    }
+  ]
+}

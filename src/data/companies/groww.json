@@ -1,0 +1,70 @@
+{
+  "name": "Groww",
+  "slug": "groww",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Minimum Number of Operations to Make X and Y Equal",
+      "frequency": "100.0",
+      "acceptance": "0.47386300742408916",
+      "link": "https://leetcode.com/problems/minimum-number-of-operations-to-make-x-and-y-equal",
+      "topics": "Dynamic Programming, Breadth-First Search, Memoization"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "73.6",
+      "acceptance": "0.5525969246907348",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "LRU Cache",
+      "frequency": "64.8",
+      "acceptance": "0.45214965058615664",
+      "link": "https://leetcode.com/problems/lru-cache",
+      "topics": "Hash Table, Linked List, Design, Doubly-Linked List"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Trapping Rain Water",
+      "frequency": "64.8",
+      "acceptance": "0.6510220235706903",
+      "link": "https://leetcode.com/problems/trapping-rain-water",
+      "topics": "Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Maximum Good Subarray Sum",
+      "frequency": "64.8",
+      "acceptance": "0.20281964321019574",
+      "link": "https://leetcode.com/problems/maximum-good-subarray-sum",
+      "topics": "Array, Hash Table, Prefix Sum"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Best Time to Buy and Sell Stock II",
+      "frequency": "64.8",
+      "acceptance": "0.6950034022729801",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii",
+      "topics": "Array, Dynamic Programming, Greedy"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Best Time to Buy and Sell Stock III",
+      "frequency": "64.8",
+      "acceptance": "0.5112112229150665",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Sort Colors",
+      "frequency": "64.8",
+      "acceptance": "0.6758309146279143",
+      "link": "https://leetcode.com/problems/sort-colors",
+      "topics": "Array, Two Pointers, Sorting"
+    }
+  ]
+}

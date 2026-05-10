@@ -1,0 +1,30 @@
+{
+  "name": "Zendesk",
+  "slug": "zendesk",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Categorize Box According to Criteria",
+      "frequency": "100.0",
+      "acceptance": "0.3766858163729989",
+      "link": "https://leetcode.com/problems/categorize-box-according-to-criteria",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Distribute Money to Maximum Children",
+      "frequency": "100.0",
+      "acceptance": "0.19451696488486803",
+      "link": "https://leetcode.com/problems/distribute-money-to-maximum-children",
+      "topics": "Math, Greedy"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Evaluate Reverse Polish Notation",
+      "frequency": "67.3",
+      "acceptance": "0.5495723545430139",
+      "link": "https://leetcode.com/problems/evaluate-reverse-polish-notation",
+      "topics": "Array, Math, Stack"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Tech Mahindra",
+  "slug": "tech-mahindra",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Best Time to Buy and Sell Stock",
+      "frequency": "100.0",
+      "acceptance": "0.5526336199113497",
+      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+      "topics": "Array, Dynamic Programming"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Reverse Integer",
+      "frequency": "88.9",
+      "acceptance": "0.30311015397550334",
+      "link": "https://leetcode.com/problems/reverse-integer",
+      "topics": "Math"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "88.9",
+      "acceptance": "0.5578039816096513",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Valid Anagram",
+      "frequency": "88.9",
+      "acceptance": "0.6666408548009657",
+      "link": "https://leetcode.com/problems/valid-anagram",
+      "topics": "Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Count Primes",
+      "frequency": "88.9",
+      "acceptance": "0.34793817548089095",
+      "link": "https://leetcode.com/problems/count-primes",
+      "topics": "Array, Math, Enumeration, Number Theory"
+    }
+  ]
+}

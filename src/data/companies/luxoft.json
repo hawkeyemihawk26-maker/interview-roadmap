@@ -1,0 +1,22 @@
+{
+  "name": "Luxoft",
+  "slug": "luxoft",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5577707966055659",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Reverse Linked List",
+      "frequency": "89.2",
+      "acceptance": "0.7920671085582424",
+      "link": "https://leetcode.com/problems/reverse-linked-list",
+      "topics": "Linked List, Recursion"
+    }
+  ]
+}

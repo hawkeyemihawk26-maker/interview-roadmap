@@ -1,0 +1,30 @@
+{
+  "name": "Delhivery",
+  "slug": "delhivery",
+  "questions": [
+    {
+      "difficulty": "HARD",
+      "title": "Integer to English Words",
+      "frequency": "100.0",
+      "acceptance": "0.34355110873263656",
+      "link": "https://leetcode.com/problems/integer-to-english-words",
+      "topics": "Math, String, Recursion"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Min Stack",
+      "frequency": "100.0",
+      "acceptance": "0.5644523506962699",
+      "link": "https://leetcode.com/problems/min-stack",
+      "topics": "Stack, Design"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Consecutive Numbers",
+      "frequency": "100.0",
+      "acceptance": "0.4609716905528051",
+      "link": "https://leetcode.com/problems/consecutive-numbers",
+      "topics": "Database"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Texas Instruments",
+  "slug": "texas-instruments",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "100.0",
+      "acceptance": "0.7092900327250541",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Generate Parentheses",
+      "frequency": "100.0",
+      "acceptance": "0.7713298544494309",
+      "link": "https://leetcode.com/problems/generate-parentheses",
+      "topics": "String, Dynamic Programming, Backtracking"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+      "frequency": "88.4",
+      "acceptance": "0.21752726600529915",
+      "link": "https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference",
+      "topics": "Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation, Ordered Set, Bitmask"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Merge Two Sorted Lists",
+      "frequency": "88.4",
+      "acceptance": "0.6684113392189636",
+      "link": "https://leetcode.com/problems/merge-two-sorted-lists",
+      "topics": "Linked List, Recursion"
+    }
+  ]
+}

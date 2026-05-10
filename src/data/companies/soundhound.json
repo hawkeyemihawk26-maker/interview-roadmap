@@ -1,0 +1,30 @@
+{
+  "name": "SoundHound",
+  "slug": "soundhound",
+  "questions": [
+    {
+      "difficulty": "MEDIUM",
+      "title": "Linked List in Binary Tree",
+      "frequency": "100.0",
+      "acceptance": "0.5190438740859565",
+      "link": "https://leetcode.com/problems/linked-list-in-binary-tree",
+      "topics": "Linked List, Tree, Depth-First Search, Binary Tree"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Check if Array Is Sorted and Rotated",
+      "frequency": "100.0",
+      "acceptance": "0.5507514881863992",
+      "link": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated",
+      "topics": "Array"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "First Missing Positive",
+      "frequency": "67.1",
+      "acceptance": "0.4108472697598495",
+      "link": "https://leetcode.com/problems/first-missing-positive",
+      "topics": "Array, Hash Table"
+    }
+  ]
+}

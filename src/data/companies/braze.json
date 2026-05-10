@@ -1,0 +1,30 @@
+{
+  "name": "Braze",
+  "slug": "braze",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Valid Parentheses",
+      "frequency": "100.0",
+      "acceptance": "0.42328399877451117",
+      "link": "https://leetcode.com/problems/valid-parentheses",
+      "topics": "String, Stack"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "90.3",
+      "acceptance": "0.5578039438654574",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Candy Crush",
+      "frequency": "90.3",
+      "acceptance": "0.7737140091942899",
+      "link": "https://leetcode.com/problems/candy-crush",
+      "topics": "Array, Two Pointers, Matrix, Simulation"
+    }
+  ]
+}

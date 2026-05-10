@@ -1,0 +1,38 @@
+{
+  "name": "Riot Games",
+  "slug": "riot-games",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Teemo Attacking",
+      "frequency": "100.0",
+      "acceptance": "0.5693015321819124",
+      "link": "https://leetcode.com/problems/teemo-attacking",
+      "topics": "Array, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Valid Sudoku",
+      "frequency": "91.8",
+      "acceptance": "0.6227686766247266",
+      "link": "https://leetcode.com/problems/valid-sudoku",
+      "topics": "Array, Hash Table, Matrix"
+    },
+    {
+      "difficulty": "HARD",
+      "title": "Sudoku Solver",
+      "frequency": "82.4",
+      "acceptance": "0.6390835734397189",
+      "link": "https://leetcode.com/problems/sudoku-solver",
+      "topics": "Array, Hash Table, Backtracking, Matrix"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Better Compression of String",
+      "frequency": "72.1",
+      "acceptance": "0.758406942507361",
+      "link": "https://leetcode.com/problems/better-compression-of-string",
+      "topics": "Hash Table, String, Sorting, Counting"
+    }
+  ]
+}

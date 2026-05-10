@@ -1,0 +1,22 @@
+{
+  "name": "BlackStone",
+  "slug": "blackstone",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Two Sum",
+      "frequency": "100.0",
+      "acceptance": "0.5577710476241219",
+      "link": "https://leetcode.com/problems/two-sum",
+      "topics": "Array, Hash Table"
+    },
+    {
+      "difficulty": "EASY",
+      "title": "Make The String Great",
+      "frequency": "100.0",
+      "acceptance": "0.6827712026770142",
+      "link": "https://leetcode.com/problems/make-the-string-great",
+      "topics": "String, Stack"
+    }
+  ]
+}

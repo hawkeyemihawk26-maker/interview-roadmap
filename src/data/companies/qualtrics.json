@@ -1,0 +1,30 @@
+{
+  "name": "Qualtrics",
+  "slug": "qualtrics",
+  "questions": [
+    {
+      "difficulty": "EASY",
+      "title": "Count Square Sum Triples",
+      "frequency": "100.0",
+      "acceptance": "0.6901666114160129",
+      "link": "https://leetcode.com/problems/count-square-sum-triples",
+      "topics": "Math, Enumeration"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Asteroid Collision",
+      "frequency": "95.2",
+      "acceptance": "0.4550053440282632",
+      "link": "https://leetcode.com/problems/asteroid-collision",
+      "topics": "Array, Stack, Simulation"
+    },
+    {
+      "difficulty": "MEDIUM",
+      "title": "Group Anagrams",
+      "frequency": "65.5",
+      "acceptance": "0.7092889662302778",
+      "link": "https://leetcode.com/problems/group-anagrams",
+      "topics": "Array, Hash Table, String, Sorting"
+    }
+  ]
+}
