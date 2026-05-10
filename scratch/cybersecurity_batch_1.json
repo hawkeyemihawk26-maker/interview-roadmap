@@ -1,0 +1,48 @@
+[
+  {
+    "id": "cybersecurity-1",
+    "question": "What is Threat Modeling, and how do you use the STRIDE methodology to identify security threats?",
+    "tags": [
+      "Cybersecurity",
+      "Threat Modeling"
+    ],
+    "answer": "**Threat Modeling** is a structured approach to identifying, quantifying, and addressing security risks in a system. It involves understanding the system's architecture, identifying potential threats, and implementing countermeasures.\n\n### The STRIDE Methodology\nSTRIDE is a mnemonic developed by Microsoft for categorizing security threats:\n\n| Threat | Security Property | Description | Example |\n|---|---|---|---|\n| **S**poofing | Authenticity | Pretending to be someone or something else. | Using stolen credentials. |\n| **T**ampering | Integrity | Modifying data or code. | Modifying a database record. |\n| **R**epudiation | Non-repudiability | Claiming not to have performed an action. | Denying a transaction occurred. |\n| **I**nformation Disclosure | Confidentiality | Exposing data to unauthorized users. | Reading a private file. |\n| **D**enial of Service | Availability | Making a system unavailable. | Flooding a server with traffic. |\n| **E**levation of Privilege | Authorization | Gaining unauthorized access levels. | Becoming an admin from a guest account. |\n\n### Threat Modeling Process\n\n```mermaid\ngraph TD\n    A[Identify Assets] --> B[Diagram System Architecture]\n    B --> C[Apply STRIDE to Components]\n    C --> D[Identify Potential Threats]\n    D --> E[Develop Mitigation Strategies]\n    E --> F[Validate Mitigations]\n    \n    style A fill:#60a5fa,color:#fff\n    style B fill:#60a5fa,color:#fff\n    style C fill:#f87171,color:#fff\n    style D fill:#f87171,color:#fff\n    style E fill:#34d399,color:#fff\n    style F fill:#34d399,color:#fff\n```\n\n### Practical Tip\nPro Tip: Use automated threat modeling tools like OWASP Threat Dragon or Microsoft Threat Modeling Tool to speed up the process and maintain consistency."
+  },
+  {
+    "id": "cybersecurity-2",
+    "question": "Explain SQL Injection (SQLi) and how to prevent it in modern applications.",
+    "tags": [
+      "Cybersecurity",
+      "Web Security"
+    ],
+    "answer": "**SQL Injection (SQLi)** is a vulnerability where an attacker manipulates a database query by injecting malicious SQL code through user input. This can allow the attacker to view, modify, or delete sensitive data.\n\n### How it Works\nWhen an application concatenates user input directly into a SQL query string without sanitization, the input is interpreted as code.\n\n### Attack Vector Diagram\n\n```mermaid\nsequenceDiagram\n    participant Attacker\n    participant App as Application\n    participant DB as Database\n    \n    Attacker->>App: Input: ' OR '1'='1\n    App->>DB: Query: SELECT * FROM users WHERE user = '' OR '1'='1'\n    DB-->>App: Returns all user records (True condition)\n    App-->>Attacker: Displays sensitive data\n```\n\n### Prevention Strategies\n1. **Parameterized Queries (Prepared Statements)**: This is the most effective defense. It treats input as data, not executable code.\n2. **Object-Relational Mapping (ORM)**: Using ORMs like Hibernate or Entity Framework often prevents SQLi by default.\n3. **Input Validation**: Allow-list valid input and reject everything else.\n\n### Practical Tip\nPro Tip: Always use parameterized queries even for internal or non-user-facing database interactions to maintain a defense-in-depth posture."
+  },
+  {
+    "id": "cybersecurity-3",
+    "question": "Describe how to integrate security into a CI/CD pipeline (DevSecOps).",
+    "tags": [
+      "DevSecOps",
+      "CI/CD"
+    ],
+    "answer": "**DevSecOps** is the practice of integrating security checks at every stage of the software development lifecycle, particularly within the automated CI/CD pipeline. This shifts security \"left\" (earlier in the process).\n\n### Key Security Gates in CI/CD\n\n| Stage | Tool Type | Description |\n|---|---|---|\n| **Code** | Pre-commit hooks | Checks for hardcoded secrets before code is committed. |\n| **Build** | SAST (Static Application Security Testing) | Analyzes source code for vulnerabilities without running it. |\n| **Package** | SCA (Software Composition Analysis) | Checks open-source dependencies for known vulnerabilities. |\n| **Deploy** | DAST (Dynamic Application Security Testing) | Tests the running application for vulnerabilities from the outside. |\n\n### DevSecOps Pipeline Diagram\n\n```mermaid\ngraph LR\n    Dev[Developer] -->|Commit| Git[Git Repo]\n    Git -->|Trigger| CI[CI/CD Pipeline]\n    \n    subgraph CI Pipeline\n        Build[Build] --> SAST[SAST Scan]\n        SAST --> SCA[Dependency Scan]\n        SCA --> Test[Unit/Integration Tests]\n        Test --> Deploy[Deploy to Staging]\n        Deploy --> DAST[DAST Scan]\n    end\n    \n    DAST -->|Pass| Prod[Deploy to Production]\n    \n    style CI fill:#f8fafc\n    style SAST fill:#f87171,color:#fff\n    style SCA fill:#f87171,color:#fff\n    style DAST fill:#f87171,color:#fff\n    style Prod fill:#34d399,color:#fff\n```\n\n### Practical Tip\nPro Tip: Automate the breaking of the build if a critical vulnerability is found by SAST or SCA tools to prevent insecure code from moving forward."
+  },
+  {
+    "id": "cybersecurity-4",
+    "question": "What is Zero Trust Architecture, and what are its core principles?",
+    "tags": [
+      "Cybersecurity",
+      "Architecture"
+    ],
+    "answer": "**Zero Trust** is a security model based on the principle of \"never trust, always verify.\" It assumes that threats can exist both outside and inside the network, and therefore, no user or device should be trusted by default.\n\n### Core Principles\n1. **Verify Explicitly**: Always authenticate and authorize based on all available data points (user identity, location, device health, service, etc.).\n2. **Use Least Privilege Access**: Limit user access with Just-In-Time (JIT) and Just-Enough-Access (JEA) policies.\n3. **Assume Breach**: Minimize blast radius by segmenting networks and using end-to-end encryption.\n\n### Zero Trust vs Traditional Model\n\n```mermaid\ngraph TD\n    subgraph Traditional Perimeter Model\n        Ext[External Network] -->|Firewall| Int[Trusted Internal Network]\n        Int --> App1[App]\n        Int --> App2[App]\n    end\n    \n    subgraph Zero Trust Model\n        User[User/Device] -->|Continuous Verification| Proxy[Access Proxy]\n        Proxy -->|Micro-segmentation| App3[App 1]\n        Proxy -->|Micro-segmentation| App4[App 2]\n    end\n    \n    style Int fill:#bbf7d0\n    style Proxy fill:#fecaca\n```\n\n### Practical Tip\nPro Tip: Implement micro-segmentation in your cloud environments to ensure that if one service is compromised, the attacker cannot easily move laterally to other services."
+  },
+  {
+    "id": "cybersecurity-5",
+    "question": "Compare OAuth 2.0 and OpenID Connect (OIDC). When should you use which?",
+    "tags": [
+      "Cybersecurity",
+      "Authentication",
+      "Authorization"
+    ],
+    "answer": "While often used together, **OAuth 2.0** and **OpenID Connect (OIDC)** serve different purposes. OAuth 2.0 is for **authorization**, while OIDC is for **authentication**.\n\n### Key Differences\n\n| Feature | OAuth 2.0 | OpenID Connect (OIDC) |\n|---|---|---|\n| **Primary Purpose** | Authorization (Access delegation) | Authentication (Identity verification) |\n| **Analogy** | Hotel Key Card (Access to room) | Passport (Proof of identity) |\n| **Token Type** | Access Token (opaque or JWT) | ID Token (Always JWT) |\n| **Information** | Grants access to resources | Provides user profile information |\n\n### OIDC Flow Diagram (Abstract)\n\n```mermaid\nsequenceDiagram\n    participant User\n    participant App as Client App\n    participant OP as OpenID Provider (e.g., Google)\n    \n    User->>App: Clicks \"Login with Google\"\n    App->>OP: Redirects to OP with request\n    User->>OP: Authenticates (Username/Password)\n    OP->>App: Returns ID Token and Access Token\n    App->>App: Validates ID Token to verify identity\n    App-->>User: Logged in successfully\n```\n\n### Practical Tip\nPro Tip: Always use OpenID Connect (OIDC) when you need to authenticate a user and know who they are, and use OAuth 2.0 when you need to authorize an application to access resources on behalf of a user."
+  }
+]

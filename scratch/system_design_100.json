@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "system-design-1",
+    "question": "How do you design a URL shortening service like Bitly?",
+    "answer": "**URL Shortening Service** involves mapping a long URL to a short, unique alias. When a user accesses the short URL, the system redirects them to the original long URL.\n\n### Requirements\n- **Functional**: Shorten URL, Redirect URL, Custom alias (optional), Expiry (optional).\n- **Non-Functional**: High availability, Low latency, Scalability, Uniqueness.\n\n### Architecture\n\n```mermaid\ngraph TD\n    U[User] --> LB[Load Balancer]\n    LB --> AS[API Servers]\n    AS --> C[Cache - Redis]\n    AS --> DB[Database - NoSQL/RDBMS]\n    DB --> BG[ID Generator]\n    style LB fill:#6366f1,color:#fff\n    style C fill:#f59e0b,color:#fff\n    style DB fill:#10b981,color:#fff\n```\n\n### Key Components\n1. **API Servers**: Handle shortening and redirection requests.\n2. **ID Generator**: Generates unique IDs (e.g., using Snowflake or base62 encoding of auto-incrementing IDs).\n3. **Database**: Stores the mapping of `short_id` to `long_url`. A NoSQL database like MongoDB or a RDBMS like PostgreSQL can be used.\n4. **Cache**: Stores frequently accessed mappings to reduce DB load.\n\n### URL Shortening Logic\n- Take the long URL.\n- Generate a unique ID (e.g., 64-bit integer).\n- Encode the ID to base62 (a-z, A-Z, 0-9) to get a short string (e.g., `68412` -> `abcDE`).\n- Store the mapping in DB and Cache.\n\n### Redirection Logic\n- User requests `short_url/abcDE`.\n- API server checks Cache for `abcDE`.\n- If found, redirect (301/302).\n- If not found, check DB, update Cache, and redirect.",
+    "difficulty": "Medium",
+    "tags": [
+      "URL Shortener",
+      "NoSQL"
+    ]
+  },
+  {
+    "id": "system-design-2",
+    "question": "How do you design a Rate Limiter?",
+    "answer": "A **Rate Limiter** restricts the number of requests a user or service can make within a specific time window. It prevents abuse, DoS attacks, and resource exhaustion.\n\n### Algorithms\n1. **Token Bucket**: Tokens added at a fixed rate. Requests consume tokens. (Most common)\n2. **Leaky Bucket**: Requests enter a queue and are processed at a fixed rate.\n3. **Fixed Window Counter**: Divides time into windows. Counts requests per window.\n4. **Sliding Window Log**: Tracks exact timestamps of requests.\n5. **Sliding Window Counter**: Combines fixed window and sliding window log.\n\n### Architecture\n\n```mermaid\ngraph LR\n    C[Client] --> API[API Gateway]\n    API --> RL[Rate Limiter]\n    RL --> RD[(Redis)]\n    RL -->|Allowed| S[Backend Service]\n    RL -->|Dropped| E[429 Too Many Requests]\n    style RL fill:#6366f1,color:#fff\n    style RD fill:#ff4444,color:#fff\n```\n\n### Implementation with Redis (Token Bucket)\n- For each user/IP, store a key in Redis with the token count and last updated timestamp.\n- When a request arrives:\n  - Fetch the key.\n  - Calculate new tokens based on time passed since last update.\n  - If tokens > 0, decrement and allow request.\n  - Else, reject request (HTTP 429).\n\n### Distributed Environment Challenges\n- **Race Conditions**: Use Redis Lua scripts or locks to ensure atomicity.\n- **Synchronization**: Use a centralized store like Redis or a mesh like Hazelcast.",
+    "difficulty": "Hard",
+    "tags": [
+      "Rate Limiter",
+      "Redis"
+    ]
+  },
+  {
+    "id": "system-design-3",
+    "question": "How do you design a Distributed ID Generator (like Snowflake)?",
+    "answer": "A **Distributed ID Generator** generates unique, sortable IDs across a distributed system without relying on a central database auto-increment feature, which is a bottleneck.\n\n### Twitter Snowflake Approach\nSnowflake generates 64-bit IDs composed of:\n- **1 bit**: Unused (sign bit)\n- **41 bits**: Timestamp (milliseconds since custom epoch) -> gives ~69 years.\n- **10 bits**: Machine ID (supports up to 1024 machines).\n- **12 bits**: Sequence number (rolls over at 4096, resets every millisecond).\n\n### ID Structure\n\n```mermaid\ngraph LR\n    S[Sign Bit 1b] --- T[Timestamp 41b] --- M[Machine ID 10b] --- Seq[Sequence 12b]\n    style T fill:#6366f1,color:#fff\n    style M fill:#f59e0b,color:#fff\n    style Seq fill:#10b981,color:#fff\n```\n\n### Pros\n- **Scalable**: No coordination needed between machines for ID generation.\n- **Sortable**: IDs are roughly ordered by time.\n- **High Performance**: Can generate millions of IDs per second.\n\n### Cons\n- **Clock Drift**: If a machine's clock drifts backward, it might generate duplicate IDs. Solutions include NTP synchronization or refusing to generate IDs until the clock catches up.",
+    "difficulty": "Hard",
+    "tags": [
+      "ID Generator",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-4",
+    "question": "How do you design a Distributed Cache (like Redis cluster)?",
+    "answer": "A **Distributed Cache** stores frequently accessed data in memory across multiple machines to reduce database load and improve application performance.\n\n### Key Concepts\n- **Data Partitioning**: Distributing data across nodes (e.g., using Consistent Hashing or Sharding).\n- **Replication**: Copying data to backup nodes for fault tolerance.\n- **Cache Eviction**: Removing data when full (LRU, LFU, FIFO).\n\n### Architecture (Redis Cluster style)\n\n```mermaid\ngraph TB\n    Client --> Proxy[Cache Proxy / Client Library]\n    Proxy --> Node1[Master Node 1]\n    Proxy --> Node2[Master Node 2]\n    Proxy --> Node3[Master Node 3]\n    Node1 --> Replica1[Replica 1]\n    Node2 --> Replica2[Replica 2]\n    Node3 --> Replica3[Replica 3]\n    style Proxy fill:#6366f1,color:#fff\n    style Node1 fill:#10b981,color:#fff\n    style Node2 fill:#10b981,color:#fff\n    style Node3 fill:#10b981,color:#fff\n```\n\n### Consistent Hashing\n- Maps both data keys and cache nodes to a circular hash ring.\n- A key is stored on the first node found in the clockwise direction.\n- Minimizes data movement when nodes are added or removed.\n\n### Cache Invalidation Strategies\n1. **Write-through**: Data written to cache and DB simultaneously.\n2. **Write-around**: Data written directly to DB, bypassing cache.\n3. **Write-back (Write-behind)**: Data written to cache first, DB updated asynchronously.",
+    "difficulty": "Hard",
+    "tags": [
+      "Cache",
+      "Redis",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-5",
+    "question": "How do you design a Notification System?",
+    "answer": "A **Notification System** sends alerts (Push, SMS, Email) to users based on events triggered by various services.\n\n### Requirements\n- **Types**: Push (iOS/Android), SMS, Email.\n- **Scale**: Millions of notifications per day.\n- **Reliability**: No notifications should be lost.\n\n### Architecture\n\n```mermaid\ngraph TD\n    S[Services] --> API[Notification API]\n    API --> DB[(User Prefs DB)]\n    API --> Q[Message Queue - Kafka]\n    Q --> W1[Push Worker] --> PNS[APNS/FCM]\n    Q --> W2[SMS Worker] --> Twilio[Twilio/AWS SNS]\n    Q --> W3[Email Worker] --> SendGrid[SendGrid/SES]\n    style Q fill:#f59e0b,color:#fff\n    style W1 fill:#10b981,color:#fff\n    style W2 fill:#10b981,color:#fff\n    style W3 fill:#10b981,color:#fff\n```\n\n### Key Components\n1. **Notification API**: Receives send requests from services. Validates input and authenticates.\n2. **Message Queue**: Decouples API from workers. Handles spikes in traffic and ensures reliability.\n3. **Workers**: Pull messages from queue and call third-party services (FCM, Twilio, etc.).\n4. **Database**: Stores user contact info and notification preferences (opt-in/opt-out).\n\n### Handling Failures\n- **Retry Mechanism**: If a third-party service is down, retry with exponential backoff.\n- **Dead Letter Queue (DLQ)**: If a message fails after multiple retries, move it to a DLQ for investigation.",
+    "difficulty": "Medium",
+    "tags": [
+      "Notification System",
+      "Queue",
+      "Kafka"
+    ]
+  },
+  {
+    "id": "system-design-6",
+    "question": "How do you design a Web Crawler?",
+    "answer": "A **Web Crawler** (or spider) browses the World Wide Web in a methodical, automated manner to index content for search engines.\n\n### Requirements\n- **Scale**: Must handle billions of pages.\n- **Politeness**: Must not overwhelm target servers (respect `robots.txt`).\n- **Extensibility**: Support new content types (images, videos) easily.\n\n### Architecture\n\n```mermaid\ngraph TD\n    S[Seeds] --> UF[URL Frontier]\n    UF --> H[HTML Downloader]\n    H --> P[Parser]\n    P --> DU[Duplicate Eliminator]\n    DU -->|New URL| UF\n    P --> DS[Data Storage]\n    style UF fill:#6366f1,color:#fff\n    style H fill:#f59e0b,color:#fff\n    style P fill:#10b981,color:#fff\n```\n\n### Key Components\n1. **URL Frontier**: Stores URLs to be downloaded. Prioritizes and ensures politeness.\n2. **HTML Downloader**: Downloads web pages from the internet.\n3. **Parser**: Parses HTML pages to extract links and content.\n4. **Duplicate Eliminator**: Uses MinHash or Bloom filters to avoid crawling the same content twice.\n\n### Politeness and Freshness\n- **Politeness**: Maintain a queue per host and add a delay between requests to the same host.\n- **Freshness**: Recrawl pages based on their update frequency history.",
+    "difficulty": "Hard",
+    "tags": [
+      "Web Crawler",
+      "Search"
+    ]
+  },
+  {
+    "id": "system-design-7",
+    "question": "How do you design a Chat System (like WhatsApp)?",
+    "answer": "A **Chat System** allows users to send and receive real-time messages. It supports 1-on-1 and group chats, and online status indicators.\n\n### Requirements\n- **Latency**: Real-time messaging (< 100ms).\n- **Scale**: Support millions of concurrent users.\n- **Persistence**: Messages must be saved for offline users.\n\n### Architecture\n\n```mermaid\ngraph LR\n    C1[Client 1] <--> WS1[WebSocket Server 1]\n    C2[Client 2] <--> WS2[WebSocket Server 2]\n    WS1 --> MB[Message Broker - Kafka]\n    WS2 --> MB\n    MB --> CS[Chat Service]\n    CS --> DB[(Message DB - NoSQL)]\n    CS --> PS[Presence Service]\n    style WS1 fill:#6366f1,color:#fff\n    style WS2 fill:#6366f1,color:#fff\n    style MB fill:#f59e0b,color:#fff\n```\n\n### Key Components\n1. **WebSocket Servers**: Maintain persistent, bidirectional connections with clients for real-time delivery.\n2. **Message Broker**: Routes messages between WebSocket servers and backend services.\n3. **Message DB**: Stores message history. NoSQL databases like Cassandra or HBase are preferred for high write throughput and scalability.\n4. **Presence Service**: Tracks user online/offline status using a heartbeat mechanism in Redis.\n\n### Message Flow\n- User A sends a message to User B via WebSocket connection.\n- Server receives message, writes to DB, and forwards to User B's WebSocket server (if online).\n- If User B is offline, message is stored, and a push notification is sent.",
+    "difficulty": "Hard",
+    "tags": [
+      "Chat System",
+      "WebSockets",
+      "NoSQL"
+    ]
+  },
+  {
+    "id": "system-design-8",
+    "question": "How do you design a Video Streaming Service (like Netflix)?",
+    "answer": "A **Video Streaming Service** allows users to watch videos on demand. It requires processing large video files and delivering them with low latency.\n\n### Requirements\n- **Streaming**: High quality, no buffering (Adaptive Bitrate Streaming).\n- **Scale**: Support millions of concurrent viewers.\n- **Ingestion**: Efficient upload and transcoding of videos.\n\n### Architecture\n\n```mermaid\ngraph TD\n    U[User] --> CDN[CDN]\n    CDN --> LB[Load Balancer]\n    LB --> AS[API Servers]\n    AS --> MDB[(Metadata DB)]\n    V[Video Upload] --> TS[Transcoding Servers]\n    TS --> S3[Object Storage - S3]\n    S3 --> CDN\n    style CDN fill:#6366f1,color:#fff\n    style TS fill:#f59e0b,color:#fff\n    style S3 fill:#10b981,color:#fff\n```\n\n### Key Components\n1. **Transcoding Servers**: Convert uploaded videos into multiple resolutions (720p, 1080p, 4K) and formats (HLS, DASH) for adaptive bitrate streaming.\n2. **CDN (Content Delivery Network)**: Distributes video files globally close to users to reduce latency.\n3. **Metadata DB**: Stores video metadata (title, description, URL) and user data. A relational DB or NoSQL can be used.\n4. **Object Storage**: Stores the actual large video files (e.g., AWS S3).\n\n### Adaptive Bitrate Streaming (ABS)\n- Video is broken into small chunks (e.g., 4 seconds).\n- Client player automatically adjusts the quality of the next chunk based on current network speed.",
+    "difficulty": "Hard",
+    "tags": [
+      "Video Streaming",
+      "CDN",
+      "Transcoding"
+    ]
+  },
+  {
+    "id": "system-design-9",
+    "question": "How do you design a News Feed System (like Facebook)?",
+    "answer": "A **News Feed System** aggregates posts from friends and followed entities and displays them to the user in chronological or relevance order.\n\n### Requirements\n- **Feed Generation**: Fast retrieval of the feed.\n- **Updates**: Real-time or near real-time updates when friends post.\n- **Scale**: Support millions of posts and feed reads per day.\n\n### Architecture\n\n```mermaid\ngraph TD\n    User --> API[Feed API]\n    API --> FS[Feed Service]\n    FS --> C[Feed Cache - Redis]\n    Post[New Post] --> Fanout[Fanout Service]\n    Fanout --> C\n    style FS fill:#6366f1,color:#fff\n    style C fill:#f59e0b,color:#fff\n    style Fanout fill:#10b981,color:#fff\n```\n\n### Feed Generation Models\n1. **Pull Model (On-Demand)**: Feed is generated when the user loads the page. Good for users with many friends, but slow.\n2. **Push Model (Fan-out on Write)**: When a user creates a post, it is immediately pushed to the feed caches of all their friends. Fast reads, but heavy write load for celebrities.\n3. **Hybrid Model**: Push for normal users, Pull for celebrities (users with millions of followers).\n\n### Optimization\n- Pre-generate feeds for active users and store them in Redis.\n- Use a graph database or relational DB with efficient join logic to find friend lists.",
+    "difficulty": "Hard",
+    "tags": [
+      "News Feed",
+      "Redis",
+      "Fanout"
+    ]
+  },
+  {
+    "id": "system-design-10",
+    "question": "How do you design an API Gateway?",
+    "answer": "An **API Gateway** acts as a single entry point for all clients to the backend microservices. It handles routing, security, and cross-cutting concerns.\n\n### Responsibilities\n- **Routing**: Forward requests to the correct microservice.\n- **Security**: Authentication (JWT, OAuth) and Authorization.\n- **Resiliency**: Rate limiting, circuit breakers, and retries.\n- **Monitoring**: Logging, metrics, and tracing.\n\n### Architecture\n\n```mermaid\ngraph LR\n    C[Clients] --> AG[API Gateway]\n    AG --> Auth[Auth Service]\n    AG --> S1[Service A]\n    AG --> S2[Service B]\n    AG --> S3[Service C]\n    style AG fill:#6366f1,color:#fff\n    style Auth fill:#f59e0b,color:#fff\n```\n\n### Key Features\n1. **Reverse Proxy**: Hides the internal structure of the backend services.\n2. **Load Balancing**: Distributes traffic among multiple instances of a service.\n3. **Protocol Translation**: Can translate between different protocols (e.g., HTTP to gRPC).\n\n### Challenges\n- **Single Point of Failure**: Gateway must be highly available (use multiple instances behind a load balancer).\n- **Performance Bottleneck**: Must be extremely fast and lightweight (e.g., built with Netty, Go, or Node.js).",
+    "difficulty": "Medium",
+    "tags": [
+      "API Gateway",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "system-design-11",
+    "question": "How do you design a Proximity Service (like Yelp or Tinder swipe)?",
+    "answer": "**Proximity Service** involves finding nearby points of interest (restaurants, users) based on a given location (latitude, longitude).\n\n### Key Challenge\nQuerying a traditional database for \"points within X miles\" using standard indexes is slow because it requires a 2D range query.\n\n### Solutions\n1. **Geohash**: Divides the world into a grid. Each grid has a base32 string ID. Longer string = smaller area. You can find neighbors by looking at strings with common prefixes.\n2. **QuadTree**: A tree data structure where each node has exactly four children. Good for in-memory searching.\n3. **Google S2**: Projects the sphere onto a cube and uses Hilbert curves.\n\n### Architecture\n\n```mermaid\ngraph TD\n    U[User] --> API[Proximity API]\n    API --> G[Geohash Index / Redis]\n    API --> DB[(Location DB)]\n    style G fill:#f59e0b,color:#fff\n```\n\n### Database Choice\n- Use **PostGIS** (PostgreSQL extension) for specialized geographic objects.\n- Use **Redis** with `GEOADD` and `GEORADIUS` for high-speed, in-memory proximity searches.",
+    "difficulty": "Hard",
+    "tags": [
+      "Proximity Service",
+      "Geohash",
+      "PostGIS"
+    ]
+  },
+  {
+    "id": "system-design-12",
+    "question": "How do you design a Ride-Hailing Service (like Uber)?",
+    "answer": "**Ride-Hailing Service** matches riders with nearby drivers in real-time and tracks trip progress.\n\n### Requirements\n- Real-time location tracking of drivers.\n- Fast matching of rider to driver.\n- High availability and scalability.\n\n### Architecture\n\n```mermaid\ngraph LR\n    R[Rider] <--> WS1[WebSocket Server]\n    D[Driver] <--> WS2[WebSocket Server]\n    WS1 --> MS[Matching Service]\n    WS2 --> MS\n    MS --> Loc[Location Service]\n    Loc --> Redis[(Redis GEO)]\n    style MS fill:#6366f1,color:#fff\n    style Loc fill:#10b981,color:#fff\n```\n\n### Key Components\n1. **Location Service**: Receives driver location updates every few seconds and stores them in Redis using `GEOADD`.\n2. **Matching Service**: When a rider requests a trip, it queries Redis for nearby drivers and sends them requests.\n3. **Trip DB**: Stores trip history and billing info.\n\n### Optimization\n- Use **Geohashing** to partition the map and distribute load across servers.\n- Use **WebSockets** for real-time bidirectional communication for location updates and ride status.",
+    "difficulty": "Hard",
+    "tags": [
+      "Ride Hailing",
+      "Real-time",
+      "Geohash"
+    ]
+  },
+  {
+    "id": "system-design-13",
+    "question": "How do you design a Trending Topics System (like Twitter Trends)?",
+    "answer": "**Trending Topics System** identifies the most popular keywords or hashtags within a specific time window.\n\n### Requirements\n- Real-time or near real-time updates.\n- Handle high volume of tweets.\n- Accuracy and resistance to spam.\n\n### Architecture\n\n```mermaid\ngraph TD\n    T[Tweet Stream] --> K[Kafka]\n    K --> SS[Streaming System - Flink/Spark]\n    SS --> C[Count-Min Sketch / Redis]\n    SS --> DB[(Trends DB)]\n    style SS fill:#f59e0b,color:#fff\n    style C fill:#10b981,color:#fff\n```\n\n### Algorithms\n- **Count-Min Sketch**: A probabilistic data structure that serves as a frequency table. It uses hash functions to map events to frequencies, saving memory at the cost of potential overestimation.\n- **Sliding Window**: Count frequencies within the last hour, updated every minute.\n\n### Spam Prevention\n- Filter out common words (stop words).\n- Rate limit updates from single users or IPs to prevent manipulation.",
+    "difficulty": "Hard",
+    "tags": [
+      "Trending Topics",
+      "Streaming",
+      "Count-Min Sketch"
+    ]
+  },
+  {
+    "id": "system-design-14",
+    "question": "How do you design a Distributed File Storage System (like Dropbox)?",
+    "answer": "**Distributed File Storage System** allows users to upload, download, and sync files across devices.\n\n### Requirements\n- Reliability (no data loss).\n- Fast sync of large files.\n- Conflict resolution.\n\n### Architecture\n\n```mermaid\ngraph TD\n    C[Client] --> API[Storage API]\n    API --> MD[(Metadata DB)]\n    API --> OS[Object Storage - S3]\n    C --> Notifier[Notification Service]\n    Notifier --> C\n    style OS fill:#10b981,color:#fff\n    style MD fill:#6366f1,color:#fff\n```\n\n### Key Concepts\n1. **Chunking**: Split large files into smaller chunks (e.g., 4MB). Only upload modified chunks to save bandwidth (Delta sync).\n2. **Metadata DB**: Stores file names, sizes, chunk IDs, and user ownership. Cassandra or MySQL with sharding works well.\n3. **Notification Service**: Uses long polling or WebSockets to notify clients about file changes on other devices.\n\n### Conflict Resolution\n- If two devices modify the same file simultaneously, keep both versions and notify the user to resolve manually.",
+    "difficulty": "Hard",
+    "tags": [
+      "File Storage",
+      "Chunking",
+      "S3"
+    ]
+  },
+  {
+    "id": "system-design-15",
+    "question": "How do you design an Instagram-like Image Upload and Feed System?",
+    "answer": "**Image Upload and Feed System** handles uploading images, generating thumbnails, and displaying them in a feed.\n\n### Requirements\n- Fast image upload and viewing.\n- High availability.\n- Scale to billions of images.\n\n### Architecture\n\n```mermaid\ngraph TD\n    U[User] --> LB[Load Balancer]\n    LB --> Upload[Upload Service] --> S3[Object Storage]\n    Upload --> DB[(Metadata DB)]\n    LB --> Feed[Feed Service] --> Cache[Feed Cache]\n    style S3 fill:#10b981,color:#fff\n    style Cache fill:#f59e0b,color:#fff\n```\n\n### Image Processing\n- When an image is uploaded, an asynchronous worker generates multiple sizes (thumbnail, medium, large) and stores them in Object Storage (e.g., S3).\n- Use a **CDN** to serve images to users with low latency.\n\n### Feed Generation\n- Similar to the News Feed system, use a hybrid push/pull model.\n- Cache the user's feed (list of image IDs) in Redis for fast retrieval.",
+    "difficulty": "Medium",
+    "tags": [
+      "Image Upload",
+      "CDN",
+      "S3"
+    ]
+  },
+  {
+    "id": "system-design-16",
+    "question": "How do you design an E-commerce Flash Sale System?",
+    "answer": "**E-commerce Flash Sale System** handles a massive surge in traffic and orders for a limited time.\n\n### Requirements\n- Prevent overselling (strict inventory control).\n- Handle massive concurrent requests.\n- Low latency for order placement.\n\n### Architecture\n\n```mermaid\ngraph LR\n    U[User] --> AG[API Gateway]\n    AG --> C[Redis - Inventory]\n    C -->|Success| Q[Order Queue]\n    Q --> W[Order Workers] --> DB[(Order DB)]\n    style C fill:#ff4444,color:#fff\n    style Q fill:#f59e0b,color:#fff\n```\n\n### Key Strategies\n1. **Redis Lua Scripts**: Decrement inventory atomically in Redis. If inventory reaches 0, reject further requests immediately at the cache layer.\n2. **Asynchronous Order Processing**: Do not write to the database synchronously. Push successful requests to a message queue and let workers process them asynchronously.\n3. **Rate Limiting**: Aggressively rate limit users to prevent bot attacks.\n\n### DB Consistency\n- The source of truth for inventory during the sale is Redis. Sync it back to the database after the sale or periodically.",
+    "difficulty": "Hard",
+    "tags": [
+      "Flash Sale",
+      "Redis",
+      "Queue"
+    ]
+  },
+  {
+    "id": "system-design-17",
+    "question": "How do you design a Ticket Booking System (like Ticketmaster)?",
+    "answer": "**Ticket Booking System** allows users to search for events and book seats. It must prevent double booking.\n\n### Requirements\n- No double booking of seats.\n- Handle high traffic during on-sale times.\n- Hold tickets temporarily while user completes payment.\n\n### Architecture\n\n```mermaid\ngraph TD\n    U[User] --> BS[Booking Service]\n    BS --> DB[(Relational DB)]\n    BS --> C[Cache - Redis]\n    style DB fill:#10b981,color:#fff\n    style C fill:#f59e0b,color:#fff\n```\n\n### Double Booking Prevention\n- Use **Relational Database** transactions with pessimistic or optimistic locking.\n- **Pessimistic Locking**: `SELECT ... FOR UPDATE` locks the row until transaction completes.\n- **Optimistic Locking**: Use a version number. Update fails if version changed since read.\n\n### Ticket Hold\n- When a user selects a seat, set its status to \"Reserved\" with a TTL (Time-to-Live) of 10 minutes in Redis or DB.\n- If payment is not completed in time, release the seat.",
+    "difficulty": "Hard",
+    "tags": [
+      "Ticket Booking",
+      "Transactions",
+      "Locking"
+    ]
+  },
+  {
+    "id": "system-design-18",
+    "question": "How do you design a Metrics & Alerting System (like Prometheus)?",
+    "answer": "**Metrics & Alerting System** collects, stores, and analyzes time-series data from services and triggers alerts based on rules.\n\n### Requirements\n- Handle high write throughput.\n- Efficient storage for time-series data.\n- Real-time alerting.\n\n### Architecture\n\n```mermaid\ngraph LR\n    S[Services] -->|Pull/Push| C[Collector]\n    C --> TSDB[(Time-Series DB)]\n    TSDB --> Q[Query Engine]\n    Q --> A[Alert Manager] --> Notif[Email/Slack]\n    style TSDB fill:#10b981,color:#fff\n    style A fill:#ef4444,color:#fff\n```\n\n### Data Model\n- **Time-Series Data**: `(timestamp, metric_name, labels, value)`.\n- Example: `(1715280000, \"http_requests_total\", {method=\"GET\", status=\"200\"}, 45)`.\n\n### Storage\n- Use a specialized **Time-Series Database (TSDB)** like Prometheus, InfluxDB, or M3DB, optimized for sequential writes and time-range queries.\n\n### Pull vs Push\n- **Pull (Prometheus style)**: Collector scrapes metrics from targets. Easier to manage service discovery.\n- **Push (StatsD style)**: Services send metrics to collector. Better for short-lived jobs.",
+    "difficulty": "Hard",
+    "tags": [
+      "Metrics",
+      "TSDB",
+      "Prometheus"
+    ]
+  },
+  {
+    "id": "system-design-19",
+    "question": "How do you design a Log Aggregation System (like ELK)?",
+    "answer": "**Log Aggregation System** collects logs from all servers and containers, indexes them, and makes them searchable.\n\n### Requirements\n- High ingestion rate.\n- Full-text search capability.\n- Scalable storage.\n\n### Architecture\n\n```mermaid\ngraph LR\n    S[Servers] -->|Logs| F[Log Forwarder - Filebeat]\n    F --> C[Log Collector - Logstash]\n    C --> I[Search & Indexing - Elasticsearch]\n    I --> V[Visualization - Kibana]\n    style I fill:#6366f1,color:#fff\n    style V fill:#10b981,color:#fff\n```\n\n### Key Components\n1. **Forwarder**: Lightweight agent running on every server to ship logs.\n2. **Collector**: Parses and transforms logs (e.g., extracting fields from JSON).\n3. **Search & Indexing Engine**: Stores logs and builds inverted indexes for fast full-text search (e.g., Elasticsearch).\n\n### Challenges\n- **Volume**: Logs can grow extremely large. Use index rotation and move older logs to colder storage (S3) to save costs.",
+    "difficulty": "Hard",
+    "tags": [
+      "Log Aggregation",
+      "Elasticsearch",
+      "ELK"
+    ]
+  },
+  {
+    "id": "system-design-20",
+    "question": "How do you design a Distributed Lock Manager?",
+    "answer": "**Distributed Lock Manager** ensures that only one node in a distributed system can access a specific resource at a time.\n\n### Requirements\n- Mutual exclusion (only one holder).\n- Deadlock free (locks must expire).\n- Fault tolerance (survive node failures).\n\n### Solutions\n1. **Redis (Redlock algorithm)**: Uses multiple independent Redis instances to achieve consensus on lock acquisition.\n2. **Zookeeper**: Uses ephemeral nodes. If the client disconnects, the node is deleted and the lock is released.\n3. **Etcd**: Similar to Zookeeper, uses leases and keep-alive mechanisms.\n\n### Implementation with Redis (Simple)\n- To acquire: `SET resource_name my_random_value NX PX 30000` (Set if Not Exists, with 30s expiry).\n- To release: Use a Lua script to check if the value matches before deleting, to prevent releasing another client's lock.\n\n### Use Cases\n- Preventing double processing of payments.\n- Coordinating background cron jobs across instances.",
+    "difficulty": "Hard",
+    "tags": [
+      "Distributed Lock",
+      "Redis",
+      "Zookeeper"
+    ]
+  },
+  {
+    "id": "system-design-21",
+    "question": "Explain Eventual Consistency vs Strong Consistency in Distributed Systems.",
+    "answer": "**Consistency Models** define the rules for how data updates are visible to different nodes in a distributed system.\n\n### 1. Strong Consistency\nAfter an update completes, any subsequent access will return the updated value. It feels like operating on a single node.\n- **Pros**: Easy to reason about, no stale data.\n- **Cons**: High latency, reduced availability (violates CAP theorem if network partitions occur).\n- **Protocols**: Paxos, Raft, 2PC (Two-Phase Commit).\n\n### 2. Eventual Consistency\nIf no new updates are made to a given piece of data, eventually all accesses will return the last updated value.\n- **Pros**: Low latency, high availability.\n- **Cons**: Temporary stale data, complex conflict resolution.\n- **Examples**: DNS, Amazon DynamoDB, Cassandra.\n\n### Comparison\n\n| Feature | Strong Consistency | Eventual Consistency |\n| :--- | :--- | :--- |\n| **Consistency** | High | Low (Temporarily) |\n| **Availability** | Low | High |\n| **Latency** | High | Low |\n| **Use Case** | Financial transactions | Social media feeds, counts |\n\n### Visualizing Consistency\n\n```mermaid\nsequenceDiagram\n    participant C as Client\n    participant N1 as Node 1 (Leader)\n    participant N2 as Node 2 (Follower)\n    \n    C->>N1: Write(X=1)\n    Note over N1,N2: Replication Delay\n    C->>N2: Read(X)\n    Note over N2: Eventual: returns 0<br/>Strong: blocks or returns 1\n    N1->>N2: Replicate(X=1)\n    C->>N2: Read(X)\n    Note over N2: Now returns 1\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Consistency",
+      "CAP Theorem",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-22",
+    "question": "How does a Content Delivery Network (CDN) work and when to use it?",
+    "answer": "A **Content Delivery Network (CDN)** is a geographically distributed network of proxy servers and their data centers.\n\n### How it Works\nThe goal is to provide high availability and performance by distributing the service spatially relative to end-users.\n\n1. **User requests** content (e.g., an image or video).\n2. **DNS** routes the request to the closest CDN edge server.\n3. If the edge server has the content **cached** (Cache Hit), it serves it immediately.\n4. If not (Cache Miss), the edge server fetches it from the **Origin Server**, caches it, and serves it.\n\n### Architecture\n\n```mermaid\ngraph LR\n    U[User in Asia] -->|Request| E1[Edge Server Asia]\n    U2[User in US] -->|Request| E2[Edge Server US]\n    E1 -->|Cache Miss| O[Origin Server]\n    E2 -->|Cache Hit| E2\n    style O fill:#f59e0b,color:#fff\n    style E2 fill:#10b981,color:#fff\n```\n\n### Types of CDNs\n- **Push CDN**: Origin server pushes content to the CDN. Good for static content that changes infrequently.\n- **Pull CDN**: CDN pulls content from the origin when requested. Good for dynamic content or large catalogs.\n\n### Use Cases\n- Serving static assets (JS, CSS, Images).\n- Video streaming (Netflix, YouTube).\n- Reducing load on origin servers.",
+    "difficulty": "Easy",
+    "tags": [
+      "CDN",
+      "Caching",
+      "Edge Computing"
+    ]
+  },
+  {
+    "id": "system-design-23",
+    "question": "What are the common Database Sharding Strategies?",
+    "answer": "**Database Sharding** is a type of horizontal partitioning that splits a large database into smaller, faster, more easily managed parts called data shards.\n\n### Strategies\n\n#### 1. Algorithmic (Hash-Based) Sharding\nApplies a hash function to a key (e.g., `user_id`) to determine the shard.\n- **Pros**: Even distribution of data.\n- **Cons**: Adding or removing shards (resharding) is very hard.\n\n#### 2. Range-Based Sharding\nSplits data based on ranges of a value (e.g., names starting with A-M in Shard 1, N-Z in Shard 2).\n- **Pros**: Easy to implement.\n- **Cons**: Can lead to unbalanced shards (hotspots).\n\n#### 3. Directory-Based Sharding\nA lookup table tracks which shard holds which data.\n- **Pros**: Flexible, easy to add shards.\n- **Cons**: The lookup table becomes a single point of failure and a bottleneck.\n\n### Comparison\n\n| Strategy | Hotspot Risk | Resharding Difficulty |\n| :--- | :--- | :--- |\n| **Hash-Based** | Low | High |\n| **Range-Based** | High | Low |\n| **Directory** | Low | Low |\n\n### Sharding Visual\n\n```mermaid\ngraph TD\n    User -->|Hash(ID) % 3| Router\n    Router -->|0| S1[(Shard 1)]\n    Router -->|1| S2[(Shard 2)]\n    Router -->|2| S3[(Shard 3)]\n    style Router fill:#6366f1,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Sharding",
+      "Database Scale",
+      "Partitioning"
+    ]
+  },
+  {
+    "id": "system-design-24",
+    "question": "What is the API Gateway Pattern and why is it used?",
+    "answer": "An **API Gateway** is a server that acts as an API front-end, receives API requests, enforces throttling and security policies, passes requests to the back-end service, and then passes the response back to the requester.\n\n### Key Functions\n1. **Routing**: Maps external requests to internal microservices.\n2. **Aggregation**: Combines data from multiple services into a single response.\n3. **Cross-Cutting Concerns**: Handles authentication, authorization, rate limiting, and logging in one place.\n\n### Architecture\n\n```mermaid\ngraph TD\n    Client[Mobile/Web] -->|Request| AG[API Gateway]\n    AG -->|Route 1| S1[Auth Service]\n    AG -->|Route 2| S2[Product Service]\n    AG -->|Route 3| S3[Order Service]\n    style AG fill:#f59e0b,color:#fff\n```\n\n### Benefits\n- **Simplifies Client**: Client only needs to know one endpoint.\n- **Decoupling**: Internal services can change without affecting the client.\n- **Security**: Centralized point to protect against attacks.\n\n### Drawbacks\n- **Single Point of Failure**: If the gateway goes down, everything goes down.\n- **Bottleneck**: Can add latency if not scaled properly.",
+    "difficulty": "Medium",
+    "tags": [
+      "API Gateway",
+      "Microservices",
+      "Routing"
+    ]
+  },
+  {
+    "id": "system-design-25",
+    "question": "Explain the Circuit Breaker Pattern in Microservices.",
+    "answer": "The **Circuit Breaker Pattern** is used to detect failures and encapsulates the logic of preventing a failure from constantly recurring, during maintenance, temporary external system failure or unexpected system difficulties.\n\n### Why use it?\nIn a microservice architecture, one service might call another. If the downstream service is slow or down, the calling service might exhaust its resources (threads, memory) waiting for a response, leading to a cascading failure.\n\n### States\n1. **Closed**: Normal operation. Requests pass through. If failures exceed a threshold, it trips to *Open*.\n2. **Open**: Requests fail immediately without calling the downstream service. This gives the service time to recover. After a timeout, it moves to *Half-Open*.\n3. **Half-Open**: Allows a limited number of requests to pass. If they succeed, it closes. If they fail, it opens again.\n\n### State Diagram\n\n```mermaid\nstateDiagram-v2\n    [*] --> Closed\n    Closed --> Open : Failures > Threshold\n    Open --> HalfOpen : Timeout\n    HalfOpen --> Closed : Success\n    HalfOpen --> Open : Failure\n```\n\n### Implementation\nLibraries like **Resilience4j** (Java) or **Hystrix** (deprecated but conceptual base) provide this functionality.",
+    "difficulty": "Medium",
+    "tags": [
+      "Circuit Breaker",
+      "Fault Tolerance",
+      "Resilience"
+    ]
+  },
+  {
+    "id": "system-design-26",
+    "question": "What are the common Rate Limiting Algorithms?",
+    "answer": "**Rate Limiting** controls the rate of traffic sent or received by a network interface or a service.\n\n### Common Algorithms\n\n#### 1. Token Bucket\nTokens are added to a bucket at a fixed rate. Each request consumes a token. If the bucket is empty, the request is rejected.\n- **Pros**: Allows bursts of traffic up to the bucket size.\n- **Cons**: Hard to tune bucket size and refill rate.\n\n#### 2. Leaky Bucket\nRequests enter a bucket and are processed at a fixed rate. If the bucket overflows, requests are discarded.\n- **Pros**: Smooths out traffic spikes.\n- **Cons**: Bursts can fill the bucket and cause subsequent requests to fail even if the system could handle them later.\n\n#### 3. Fixed Window Counter\nCounts requests in fixed time windows (e.g., 1 minute).\n- **Pros**: Simple to implement.\n- **Cons**: Traffic spike at the edge of the window can allow double the allowed rate (Spike at 0:59 and 1:01).\n\n#### 4. Sliding Window Log / Counter\nTracks the exact timestamp of requests or uses a weighted average of previous windows.\n- **Pros**: Most accurate.\n- **Cons**: High memory usage for logs.\n\n### Summary Table\n\n| Algorithm | Allows Bursts | Smooths Traffic | Memory Usage |\n| :--- | :--- | :--- | :--- |\n| **Token Bucket** | Yes | No | Low |\n| **Leaky Bucket** | No | Yes | Low |\n| **Fixed Window** | No | No | Low |\n| **Sliding Window** | No | Yes | High |",
+    "difficulty": "Hard",
+    "tags": [
+      "Rate Limiting",
+      "Algorithms",
+      "Traffic Control"
+    ]
+  },
+  {
+    "id": "system-design-27",
+    "question": "How does Service Discovery work in a Microservices Architecture?",
+    "answer": "**Service Discovery** is the automatic detection of devices and services offered by these devices on a computer network.\n\n### Why is it needed?\nIn a microservices environment, service instances change dynamically due to autoscaling, failures, and updates. Hardcoding IP addresses is impossible.\n\n### Components\n1. **Service Registry**: A database containing the network locations of service instances (e.g., Consul, Eureka, ZooKeeper).\n2. **Service Provider**: Registers itself with the registry on startup and sends heartbeats.\n3. **Service Consumer**: Queries the registry to find the location of a provider.\n\n### Patterns\n\n#### 1. Client-Side Discovery\nThe client queries the registry, selects an instance (load balancing), and calls it.\n- **Pros**: Direct communication, no extra hop.\n- **Cons**: Client needs to implement discovery logic.\n\n#### 2. Server-Side Discovery\nThe client calls a Load Balancer, which queries the registry and routes the request.\n- **Pros**: Client is simple.\n- **Cons**: Extra network hop through the Load Balancer.\n\n### Workflow\n\n```mermaid\ngraph LR\n    P[Provider] -->|Register| R[Registry]\n    C[Client] -->|Query| R\n    R -->|IP Address| C\n    C -->|Call| P\n    style R fill:#10b981,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Service Discovery",
+      "Consul",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "system-design-28",
+    "question": "Explain Leader Election in Distributed Systems.",
+    "answer": "**Leader Election** is the process of designating a single node as the organizer or coordinator of some task distributed among several computers (nodes).\n\n### Why is it needed?\nTo avoid conflicts and ensure consistency, certain tasks (like managing locks or being the source of truth for writes) are best handled by a single leader.\n\n### Common Algorithms\n\n#### 1. Raft / Paxos\nNodes vote to elect a leader. Raft uses a randomized timeout to start elections, ensuring a leader is usually chosen quickly.\n- **Used in**: Etcd, Consul.\n\n#### 2. Bully Algorithm\nWhen a node notices the leader is down, it starts an election. The node with the highest ID wins.\n- **Pros**: Simple.\n- **Cons**: Can lead to many elections if high-ID nodes are unstable.\n\n#### 3. Ring Algorithm\nNodes are organized in a ring. Election messages pass around the ring to find the node with the highest ID.\n\n### Workflow (Raft Example)\n\n```mermaid\ngraph TD\n    F1[Follower] -->|Timeout| C[Candidate]\n    C -->|Request Vote| F2[Follower]\n    C -->|Request Vote| F3[Follower]\n    F2 -->|Vote Yes| C\n    F3 -->|Vote Yes| C\n    C -->|Becomes| L[Leader]\n    style L fill:#10b981,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Leader Election",
+      "Raft",
+      "Consensus"
+    ]
+  },
+  {
+    "id": "system-design-29",
+    "question": "What is the Gossip Protocol and where is it used?",
+    "answer": "The **Gossip Protocol** (or epidemic protocol) is a procedure or process of computer-to-computer communication that is based on the way epidemics spread.\n\n### How it Works\n1. A node chooses another node at random and shares data.\n2. The receiving node combines this data with its own.\n3. This process repeats, and the information spreads exponentially through the cluster.\n\n### Characteristics\n- **Decentralized**: No single point of failure.\n- **Scalable**: Works well with thousands of nodes.\n- **Fault Tolerant**: If a node fails, others still spread the info.\n- **Eventual Consistency**: It takes time for all nodes to get the update.\n\n### Use Cases\n- **Cluster Membership**: Tracking which nodes are alive (e.g., in Cassandra).\n- **Failure Detection**: Detecting if a node has stopped responding.\n- **Data Replication**: Spreading data updates.\n\n### Visualization\n\n```mermaid\ngraph TD\n    A((Node A)) --> B((Node B))\n    A --> C((Node C))\n    B --> D((Node D))\n    C --> E((Node E))\n    style A fill:#6366f1,color:#fff\n```\n*Information spreads from A to B and C, then from them to others, rapidly covering the network.*",
+    "difficulty": "Hard",
+    "tags": [
+      "Gossip Protocol",
+      "Cassandra",
+      "Peer-to-Peer"
+    ]
+  },
+  {
+    "id": "system-design-30",
+    "question": "What are Vector Databases and why are they important for AI?",
+    "answer": "**Vector Databases** are designed to store, index, and search high-dimensional vector embeddings efficiently.\n\n### What is a Vector Embedding?\nIt is a mathematical representation of data (text, images, audio) as a list of numbers (a vector). Similar data items are mapped to points that are close to each other in the vector space.\n\n### Why not traditional DBs?\nTraditional databases query by exact matches or keyword search. They cannot efficiently find \"similar\" items in high-dimensional space (e.g., finding images similar to a given image).\n\n### Key Features\n1. **Similarity Search**: Using distance metrics like Cosine Similarity or Euclidean Distance to find the nearest neighbors.\n2. **Approximate Nearest Neighbor (ANN)** algorithms: To search billions of vectors in milliseconds (e.g., HNSW, IVF).\n\n### Use Cases\n- **Retrieval-Augmented Generation (RAG)**: Providing relevant context to LLMs.\n- **Recommendation Systems**: Finding similar products or content.\n- **Semantic Search**: Searching by meaning rather than keywords.\n\n### Popular Vector Databases\n- **Pinecone** (Managed).\n- **Milvus** (Open Source).\n- **Qdrant**.\n- **pgvector** (Postgres extension).",
+    "difficulty": "Medium",
+    "tags": [
+      "Vector Database",
+      "AI",
+      "Embeddings"
+    ]
+  },
+  {
+    "id": "system-design-31",
+    "question": "What are the common Cache Eviction Policies?",
+    "answer": "**Cache Eviction Policies** determine which items to remove from the cache when it becomes full.\n\n### Common Policies\n\n#### 1. LRU (Least Recently Used)\nDiscards the least recently accessed items first. This is the most common policy as it assumes items accessed recently are likely to be accessed again soon.\n- **Implementation**: Usually with a doubly linked list and a hash map.\n\n#### 2. LFU (Least Frequently Used)\nCounts how often an item is needed. Those that are used least often are discarded first.\n- **Use Case**: Good for static content that is accessed consistently.\n\n#### 3. FIFO (First In, First Out)\nThe cache evicts the blocks in the order they were added, without regard to how often or how many times they were accessed before.\n\n#### 4. Random Eviction\nRandomly selects a candidate item and discards it to make space. Very low overhead.\n\n### Comparison\n\n| Policy | Complexity | Best For |\n| :--- | :--- | :--- |\n| **LRU** | Medium | General purpose, temporal locality |\n| **LFU** | High | Frequency-based access patterns |\n| **FIFO** | Low | Simple buffers |\n| **Random** | Very Low | High-throughput systems with low memory |",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching",
+      "Eviction Policies",
+      "LRU"
+    ]
+  },
+  {
+    "id": "system-design-32",
+    "question": "Explain Cache Writing Policies: Write-Through, Write-Around, and Write-Back.",
+    "answer": "**Cache Writing Policies** determine how data is written to the cache and the main memory (database).\n\n### 1. Write-Through Cache\nData is written to the cache and the database simultaneously.\n- **Pros**: Data is always consistent between cache and DB.\n- **Cons**: High latency for write operations because it must write to both.\n\n### 2. Write-Around Cache\nData is written directly to the database, bypassing the cache.\n- **Pros**: Prevents cache from being flooded with write data that might not be read soon.\n- **Cons**: A read for recently written data will result in a cache miss.\n\n### 3. Write-Back (Write-Behind) Cache\nData is written to the cache only. The write to the database is done asynchronously later.\n- **Pros**: Very fast writes.\n- **Cons**: Risk of data loss if the cache fails before data is written to the DB.\n\n### Summary\n\n| Policy | Write Speed | Consistency | Data Loss Risk |\n| :--- | :--- | :--- | :--- |\n| **Write-Through** | Slow | High | Low |\n| **Write-Around** | Medium | High | Low |\n| **Write-Back** | Fast | Low (Temp) | High |",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching",
+      "Write Policies",
+      "Database"
+    ]
+  },
+  {
+    "id": "system-design-33",
+    "question": "What is Database Replication and what are its types?",
+    "answer": "**Database Replication** is the process of sharing information so as to ensure consistency between redundant resources, such as software or hardware components, to improve reliability, fault-tolerance, or accessibility.\n\n### Types of Replication\n\n#### 1. Master-Slave (Leader-Follower) Replication\nAll writes go to the Master. Reads can go to the Master or any Slave. Slaves replicate data from the Master.\n- **Pros**: Good for read-heavy workloads.\n- **Cons**: If Master goes down, writes are blocked until a new Master is elected.\n\n#### 2. Multi-Master (Leader-Leader) Replication\nWrites can go to any Master node. Changes are propagated to other Masters.\n- **Pros**: High write availability.\n- **Cons**: Complex conflict resolution if the same data is modified on different masters.\n\n#### 3. Peer-to-Peer (Leaderless) Replication\nAny node can accept reads and writes. Nodes coordinate to ensure data consistency (e.g., Cassandra).\n\n### Architecture (Master-Slave)\n\n```mermaid\ngraph TD\n    Client[Client] -->|Write| M[Master DB]\n    Client -->|Read| S1[Slave 1]\n    Client -->|Read| S2[Slave 2]\n    M -->|Replicate| S1\n    M -->|Replicate| S2\n    style M fill:#f59e0b,color:#fff\n    style S1 fill:#10b981,color:#fff\n    style S2 fill:#10b981,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Database",
+      "Replication",
+      "High Availability"
+    ]
+  },
+  {
+    "id": "system-design-34",
+    "question": "Deep Dive into CAP Theorem.",
+    "answer": "The **CAP Theorem** states that a distributed computer system cannot simultaneously provide all three of the following guarantees:\n\n1. **C**onsistency: Every read receives the most recent write or an error.\n2. **A**vailability: Every request receives a (non-error) response, without the guarantee that it contains the most recent write.\n3. **P**artition Tolerance: The system continues to operate despite an arbitrary number of messages being dropped (or delayed) by the network between nodes.\n\n### The Trade-off\nIn the presence of a network partition, one must choose between Consistency and Availability.\n\n- **CP (Consistency + Partition Tolerance)**: Sacrifices availability. If a partition occurs, the system will return an error or time out to ensure consistency.\n- **AP (Availability + Partition Tolerance)**: Sacrifices consistency. If a partition occurs, the system will return the best available data, even if it's stale.\n\n### Visual\n\n```mermaid\ngraph TD\n    subgraph CAP\n    C[Consistency] --- A[Availability]\n    A --- P[Partition Tolerance]\n    P --- C\n    end\n    Note over C,A: Not possible in distributed systems with network risks\n```\n*Note: CA systems are only possible on a single node or a perfect network.*",
+    "difficulty": "Medium",
+    "tags": [
+      "CAP Theorem",
+      "Consistency",
+      "Availability"
+    ]
+  },
+  {
+    "id": "system-design-35",
+    "question": "What is the PACELC Theorem?",
+    "answer": "The **PACELC Theorem** is an extension to the CAP theorem. It states that in case of network partitioning (P), one must choose between availability (A) and consistency (C) (as per the CAP theorem).\n\n**E**lse (E), even when the system is running normally in the absence of partitions, one must choose between **L**atency (L) and **C**onsistency (C).\n\n### Breakdown\n- **P + A**: Availability over Consistency during partition.\n- **P + C**: Consistency over Availability during partition.\n- **E + L**: Latency over Consistency during normal operation (fast reads/writes, might be stale).\n- **E + C**: Consistency over Latency during normal operation (wait for replication).\n\n### Examples\n- **DynamoDB**: Can be configured as AP/EL (eventual consistency) or CP/EC (strong consistency).\n- **Cassandra**: AP/EL.\n- **BigTable**: CP/EC.",
+    "difficulty": "Hard",
+    "tags": [
+      "PACELC Theorem",
+      "Distributed Systems",
+      "Database"
+    ]
+  },
+  {
+    "id": "system-design-36",
+    "question": "What is a Bloom Filter and where is it used?",
+    "answer": "A **Bloom Filter** is a space-efficient probabilistic data structure that is used to test whether an element is a member of a set.\n\n### Characteristics\n- **No False Negatives**: If it says an item is not in the set, it definitely is not.\n- **Possible False Positives**: If it says an item is in the set, it might be.\n- **Space Efficient**: Uses much less memory than a hash set.\n- **No Deletion**: You cannot remove an item (unless using a Counting Bloom Filter).\n\n### How it Works\nIt uses a bit array and multiple hash functions. When an item is added, the hash functions calculate positions in the bit array and set them to 1. To query, check if all those positions are 1.\n\n### Use Cases\n- **Database Query Reduction**: Check if a row exists before doing a disk read (used in Cassandra, BigTable).\n- **Spam Filtering**: Check if an email sender is in a blocklist.\n- **Web Crawlers**: Avoid re-crawling URLs.",
+    "difficulty": "Hard",
+    "tags": [
+      "Bloom Filter",
+      "Probabilistic Data Structures",
+      "Cassandra"
+    ]
+  },
+  {
+    "id": "system-design-37",
+    "question": "What is HyperLogLog and what is its main use case?",
+    "answer": "**HyperLogLog (HLL)** is a probabilistic data structure used to estimate the cardinality of a set (the number of unique elements).\n\n### Why use it?\nCounting unique items (like daily active users or unique visitors) in a large dataset requires a lot of memory if you store every ID. HLL can estimate the count with 99% accuracy using a tiny, fixed amount of memory (e.g., 12KB).\n\n### How it Works\nIt is based on the observation that the cardinality of a multiset of uniformly distributed random numbers can be estimated by calculating the maximum number of leading zeros in the binary representation of the numbers in the set.\n\n### Use Cases\n- Counting unique users on a website (Google Analytics).\n- Counting unique queries in a search engine.\n- Redis has a built-in `PFADD` and `PFCOUNT` command for HLL.",
+    "difficulty": "Hard",
+    "tags": [
+      "HyperLogLog",
+      "Cardinality Estimation",
+      "Big Data"
+    ]
+  },
+  {
+    "id": "system-design-38",
+    "question": "What are Merkle Trees and how are they used in Distributed Systems?",
+    "answer": "A **Merkle Tree** (or hash tree) is a tree in which every leaf node is labelled with the cryptographic hash of a data block, and every non-leaf node is labelled with the cryptographic hash of the labels of its child nodes.\n\n### Benefits\n- **Efficient Verification**: Allows checking whether a specific data block is part of the tree without downloading the whole tree.\n- **Data Integrity**: Any change in the data blocks will propagate up and change the root hash.\n\n### Use Cases\n- **Blockchain (Bitcoin, Ethereum)**: To store transactions in blocks efficiently.\n- **Git**: To track file changes.\n- **Cassandra**: For anti-entropy (detecting inconsistencies between replicas).\n\n### Visual\n\n```mermaid\ngraph TD\n    Root[Root Hash: H(1+2)] --> H1[Hash 1: H(Data1)]\n    Root --> H2[Hash 2: H(Data2)]\n    H1 --> D1[Data Block 1]\n    H2 --> D2[Data Block 2]\n    style Root fill:#ef4444,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Merkle Tree",
+      "Hashing",
+      "Data Integrity"
+    ]
+  },
+  {
+    "id": "system-design-39",
+    "question": "Compare Distributed Message Queues: Kafka vs RabbitMQ.",
+    "answer": "Both are used to pass messages between systems, but they are designed for different use cases.\n\n### RabbitMQ (Message Broker)\n- **Model**: Push model (broker pushes to consumers).\n- **Persistence**: Messages are usually deleted after being consumed.\n- **Routing**: Complex routing capabilities with exchanges.\n- **Best For**: Real-time processing, complex routing, when messages must be processed exactly once and in order.\n\n### Kafka (Distributed Streaming Platform)\n- **Model**: Pull model (consumers pull from broker).\n- **Persistence**: Messages are stored on disk and can be replayed.\n- **Scalability**: High throughput, designed for big data.\n- **Best For**: Log aggregation, stream processing, event sourcing.\n\n### Comparison\n\n| Feature | RabbitMQ | Kafka |\n| :--- | :--- | :--- |\n| **Throughput** | Medium | Very High |\n| **Message Retention** | Deleted after ack | Retained for configured time |\n| **Smart Broker / Dumb Consumer** | Yes | No (Consumer tracks offset) |",
+    "difficulty": "Hard",
+    "tags": [
+      "Message Queues",
+      "Kafka",
+      "RabbitMQ"
+    ]
+  },
+  {
+    "id": "system-design-40",
+    "question": "Explain the MapReduce Concept.",
+    "answer": "**MapReduce** is a programming model and an associated implementation for processing and generating big data sets with a parallel, distributed algorithm on a cluster.\n\n### Two Main Functions\n\n#### 1. Map\nTakes a set of data and converts it into another set of data, where individual elements are broken down into tuples (key/value pairs).\n- *Example*: Counting words in a document. `(word, 1)`.\n\n#### 2. Reduce\nTakes the output from a map as an input and combines those data tuples into a smaller set of tuples.\n- *Example*: Summing up the counts for each word.\n\n### Workflow\n\n```mermaid\ngraph TD\n    Input[Large Dataset] --> Split[Split into Chunks]\n    Split --> Map[Map Function]\n    Map --> Shuffle[Shuffle & Sort by Key]\n    Shuffle --> Reduce[Reduce Function]\n    Reduce --> Output[Final Result]\n    style Map fill:#f59e0b,color:#fff\n    style Reduce fill:#10b981,color:#fff\n```\n\n### Use Case\nProcessing web logs, building search indexes, data analytics on massive datasets (Hadoop).",
+    "difficulty": "Medium",
+    "tags": [
+      "MapReduce",
+      "Big Data",
+      "Parallel Processing"
+    ]
+  },
+  {
+    "id": "system-design-41",
+    "question": "What is the Saga Pattern and how does it handle distributed transactions?",
+    "answer": "The **Saga Pattern** is a failure management pattern that helps establish consistency in distributed applications and coordinates transactions between multiple microservices to maintain data integrity.\n\n### The Problem\nIn a microservices architecture, a single business transaction can span multiple services. Traditional ACID transactions (like 2PC) are hard to scale and cause blocking.\n\n### How Saga Works\nA Saga is a sequence of local transactions. Each local transaction updates the database and publishes a message or event to trigger the next local transaction in the saga.\n\nIf a local transaction fails because it violates a business rule, the saga executes a series of **compensating transactions** that undo the changes that were made by the preceding local transactions.\n\n### Types of Sagas\n1. **Choreography**: Each service listens to events and decides what to do next. Decentralized.\n2. **Orchestration**: A centralized controller tells the services what to do.\n\n### Visual (Choreography)\n\n```mermaid\ngraph LR\n    O[Order Service] -->|Order Created| P[Payment Service]\n    P -->|Payment Success| I[Inventory Service]\n    I -->|Inventory Failed| P2[Payment Service - Refund]\n    P2 -->|Refunded| O2[Order Service - Cancel]\n    style I fill:#ef4444,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Saga Pattern",
+      "Distributed Transactions",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "system-design-42",
+    "question": "Explain CQRS (Command Query Responsibility Segregation).",
+    "answer": "**CQRS** stands for Command Query Responsibility Segregation, a pattern that separates read and update operations for a data store.\n\n### Why use it?\nIn traditional architectures, the same data model is used to query and update a database. This can lead to complex queries and performance issues.\n\n### How it Works\n- **Commands**: Change the state of the system (Create, Update, Delete). They do not return data.\n- **Queries**: Return data. They do not change the state of the system.\n\n### Benefits\n- **Independent Scaling**: Read and write workloads can be scaled independently.\n- **Optimized Schemas**: The read database can use a schema optimized for queries (e.g., denormalized), while the write database is optimized for updates.\n\n### Architecture\n\n```mermaid\ngraph TD\n    Client -->|Command| C[Command Service]\n    C -->|Write| DB1[(Write DB)]\n    DB1 -->|Sync/Events| DB2[(Read DB)]\n    Client -->|Query| Q[Query Service]\n    Q -->|Read| DB2\n    style DB1 fill:#f59e0b,color:#fff\n    style DB2 fill:#10b981,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "CQRS",
+      "Microservices",
+      "Data Modeling"
+    ]
+  },
+  {
+    "id": "system-design-43",
+    "question": "What is Event Sourcing and how does it relate to CQRS?",
+    "answer": "**Event Sourcing** ensures that all changes to application state are stored as a sequence of events.\n\n### How it Works\nInstead of storing just the current state of the data in a domain, use an append-only store to record the full series of actions taken on that data.\n\n- Current state is derived by replaying the events.\n- Events are immutable.\n\n### Relation to CQRS\nEvent Sourcing is often combined with CQRS. The event store acts as the write database (Commands), and events are used to update the read database (Queries).\n\n### Benefits\n- **Audit Trail**: Perfect history of everything that happened.\n- **Time Travel**: Can recreate the state of the system at any point in the past by replaying events up to that point.\n\n### Visual\n\n```mermaid\ngraph TD\n    E1[Account Created] --> E2[Deposited $100]\n    E2 --> E3[Withdrew $50]\n    E3 -->|Replay| S[Current State: $50]\n    style S fill:#10b981,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Event Sourcing",
+      "CQRS",
+      "Domain Driven Design"
+    ]
+  },
+  {
+    "id": "system-design-44",
+    "question": "Compare Database Indexing: B-Tree vs LSM Tree.",
+    "answer": "Database indexes are data structures that improve the speed of data retrieval operations.\n\n### 1. B-Tree (B+ Tree)\nThe most common indexing structure in relational databases (MySQL, PostgreSQL).\n- **Structure**: A balanced tree where all data is stored at the leaf nodes.\n- **Pros**: Fast reads ($O(\\log n)$), good for range queries.\n- **Cons**: Slower writes because it requires in-place updates and tree balancing.\n\n### 2. LSM Tree (Log-Structured Merge-Tree)\nUsed in NoSQL databases optimized for write throughput (Cassandra, LevelDB, RocksDB).\n- **Structure**: Writes are appended to an in-memory buffer (MemTable). When full, it is flushed to disk as an SSTable. Background processes merge and compact SSTables.\n- **Pros**: Very fast writes ($O(1)$ sequential I/O).\n- **Cons**: Slower reads (might need to check multiple SSTables).\n\n### Summary\n\n| Feature | B-Tree | LSM Tree |\n| :--- | :--- | :--- |\n| **Write Speed** | Slow (Random I/O) | Fast (Sequential I/O) |\n| **Read Speed** | Fast | Slower |\n| **Storage Overhead**| Less | More (due to compaction) |",
+    "difficulty": "Hard",
+    "tags": [
+      "Indexing",
+      "B-Tree",
+      "LSM Tree"
+    ]
+  },
+  {
+    "id": "system-design-45",
+    "question": "What is the N+1 Query Problem and how do you solve it?",
+    "answer": "The **N+1 Query Problem** happens when an application executes $1$ query to fetch a list of objects, and then executes $N$ additional queries to fetch related data for each object.\n\n### Example\nYou want to list 10 posts and their authors.\n1. `SELECT * FROM posts LIMIT 10;` (1 query).\n2. For each post: `SELECT * FROM authors WHERE id = post.author_id;` (10 queries).\nTotal = 11 queries ($N+1$).\n\n### Solutions\n\n#### 1. Eager Loading (JOINs)\nFetch all data in a single query using a JOIN.\n- `SELECT * FROM posts JOIN authors ON posts.author_id = authors.id LIMIT 10;`\n\n#### 2. Batch Loading (IN clause)\nFetch the posts, collect author IDs, and fetch authors in one query.\n1. `SELECT * FROM posts LIMIT 10;`\n2. `SELECT * FROM authors WHERE id IN (1, 2, 3, ...);`\n\n#### 3. GraphQL DataLoader\nIn GraphQL, use a library like DataLoader to batch and cache requests.\n\n### Impact\nSolving this significantly reduces database load and network latency.",
+    "difficulty": "Medium",
+    "tags": [
+      "N+1 Problem",
+      "Database Optimization",
+      "ORM"
+    ]
+  },
+  {
+    "id": "system-design-46",
+    "question": "Explain Database Isolation Levels.",
+    "answer": "**Database Isolation Levels** define the degree to which a transaction must be isolated from data modifications made by other transactions.\n\n### The 4 Levels (ANSI SQL Standard)\n\n#### 1. Read Uncommitted\nTransactions can read data that has been modified by other transactions but not yet committed.\n- **Issue**: Dirty Reads (reading data that might be rolled back).\n\n#### 2. Read Committed\nA transaction reads only committed data. This is the default in many databases (PostgreSQL).\n- **Issue**: Non-Repeatable Reads (reading the same row twice might yield different results if another transaction committed changes).\n\n#### 3. Repeatable Read\nEnsures that if a transaction reads data twice, it gets the same data. Default in MySQL InnoDB.\n- **Issue**: Phantom Reads (new rows added by another transaction might appear in a subsequent read).\n\n#### 4. Serializable\nThe highest isolation level. Transactions are executed in a way that yields the same result as if they were executed serially.\n- **Issue**: High contention and performance overhead.\n\n### Summary\n\n| Level | Dirty Read | Non-Repeatable Read | Phantom Read |\n| :--- | :--- | :--- | :--- |\n| **Read Uncommitted** | Yes | Yes | Yes |\n| **Read Committed** | No | Yes | Yes |\n| **Repeatable Read** | No | No | Yes |\n| **Serializable** | No | No | No |",
+    "difficulty": "Hard",
+    "tags": [
+      "Database",
+      "Transactions",
+      "Isolation Levels"
+    ]
+  },
+  {
+    "id": "system-design-47",
+    "question": "Compare Optimistic vs Pessimistic Locking.",
+    "answer": "Both are used to manage concurrent access to data and prevent conflicts.\n\n### 1. Pessimistic Locking\nAssumes conflicts will happen. It locks the record when it is read, preventing others from modifying it until the transaction completes.\n- **Implementation**: `SELECT ... FOR UPDATE` in SQL.\n- **Pros**: Safe, guarantees no conflicts.\n- **Cons**: Can cause deadlocks and reduces concurrency (other transactions must wait).\n- **Use Case**: High contention, short transactions (e.g., booking a seat).\n\n### 2. Optimistic Locking\nAssumes conflicts are rare. It does not lock the record. Instead, it checks if the record has been modified by another transaction before committing.\n- **Implementation**: Use a version number or timestamp. `UPDATE table SET value = X, version = version + 1 WHERE id = Y AND version = current_version;`\n- **Pros**: High concurrency, no deadlocks.\n- **Cons**: If a conflict occurs, the transaction must fail and be retried.\n- **Use Case**: Low contention, long-running processes.",
+    "difficulty": "Medium",
+    "tags": [
+      "Locking",
+      "Concurrency",
+      "Database"
+    ]
+  },
+  {
+    "id": "system-design-48",
+    "question": "What is a Write-Ahead Log (WAL)?",
+    "answer": "A **Write-Ahead Log (WAL)** is a family of techniques for providing atomicity and durability in database systems.\n\n### How it Works\nAll modifications are written to a log before they are applied to the actual database files.\n\n1. **Write to Log**: The transaction details are written to the WAL on disk (sequential write, which is fast).\n2. **Commit**: The transaction is considered committed once it's in the WAL.\n3. **Write to DB**: The actual database pages are updated in memory and lazily written to disk later.\n\n### Why use it?\n- **Crash Recovery**: If the database crashes, it can replay the WAL to restore committed transactions that hadn't been written to the database files yet.\n- **Performance**: Sequential writes to a log are much faster than random writes to a database file.\n\n### Used in\nMySQL (InnoDB Redo Log), PostgreSQL, SQLite, Cassandra.",
+    "difficulty": "Hard",
+    "tags": [
+      "WAL",
+      "Database Durability",
+      "Crash Recovery"
+    ]
+  },
+  {
+    "id": "system-design-49",
+    "question": "How do you generate unique IDs in a Distributed System?",
+    "answer": "Generating unique IDs across multiple servers without a central coordinator is a classic system design challenge.\n\n### Solutions\n\n#### 1. UUID (Universally Unique Identifier)\n128-bit numbers. Version 4 is random.\n- **Pros**: No coordination needed, highly likely to be unique.\n- **Cons**: 128 bits is large (hurts DB index performance), not sortable by time.\n\n#### 2. Database Auto-Increment with Step\nEach database server generates IDs with a specific step. (e.g., DB1 generates 1, 3, 5... DB2 generates 2, 4, 6...).\n- **Pros**: Simple.\n- **Cons**: Hard to scale or add new servers.\n\n#### 3. Twitter Snowflake (or similar)\nGenerates a 64-bit ID composed of:\n- **Timestamp** (e.g., 41 bits).\n- **Worker ID** (e.g., 10 bits).\n- **Sequence number** (e.g., 12 bits).\n- **Pros**: 64-bit (compact), sortable by time.\n- **Cons**: Requires a system to coordinate worker IDs (like ZooKeeper).\n\n### Summary\n\n| Method | Size | Time Sortable | Coordination |\n| :--- | :--- | :--- | :--- |\n| **UUID** | 128 bit | No | No |\n| **Snowflake** | 64 bit | Yes | Yes (Minimal) |",
+    "difficulty": "Medium",
+    "tags": [
+      "ID Generation",
+      "Distributed Systems",
+      "Snowflake"
+    ]
+  },
+  {
+    "id": "system-design-50",
+    "question": "Deep Dive into Consistent Hashing.",
+    "answer": "**Consistent Hashing** is a special kind of hashing such that when a hash table is resized, only $K/n$ keys need to be remapped on average, where $K$ is the number of keys, and $n$ is the number of slots.\n\n### The Problem with Modulo Hashing\nIn traditional hashing (`hash(key) % n`), if you add or remove a server ($n$ changes), almost all keys map to a different server. This causes a massive cache miss storm.\n\n### How Consistent Hashing Works\n1. **The Ring**: Imagine the hash output range is mapped to a circle (ring).\n2. **Server Placement**: Servers are hashed and placed on the ring.\n3. **Key Placement**: Keys are hashed and placed on the ring.\n4. **Lookup**: To find which server holds a key, go clockwise from the key until you find a server.\n\n### Virtual Nodes\nTo prevent uneven distribution (hotspots), each physical server is represented by multiple \"virtual nodes\" on the ring.\n\n### Use Cases\n- Distributed Caches (Memcached).\n- Distributed Databases (Cassandra, DynamoDB).\n\n### Visual\n\n```mermaid\ngraph TD\n    subgraph Hash Ring\n    K1((Key 1)) -->|Clockwise| S1((Server 1))\n    K2((Key 2)) -->|Clockwise| S2((Server 2))\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Consistent Hashing",
+      "Load Balancing",
+      "Distributed Cache"
+    ]
+  },
+  {
+    "id": "system-design-51",
+    "question": "Compare Monolithic vs Microservices Architecture.",
+    "answer": "**Monolithic Architecture** builds a software application as a single, indivisible unit. **Microservices Architecture** builds it as a collection of small, independent services.\n\n### Monolith\n- **Pros**: Simple to develop, test, and deploy initially. Low latency (in-memory calls).\n- **Cons**: Becomes a \"big ball of mud\" as it grows. Scaling is all-or-nothing. Hard to adopt new technologies.\n\n### Microservices\n- **Pros**: Independent deployment, scaling, and technology stack. High fault isolation.\n- **Cons**: Complex to manage, network latency, data consistency challenges (distributed transactions).\n\n### Comparison\n\n| Feature | Monolith | Microservices |\n| :--- | :--- | :--- |\n| **Development** | Simple | Complex |\n| **Deployment** | Single unit | Independent |\n| **Scaling** | Horizontal (Full app) | Horizontal (Targeted) |\n| **Data** | Single DB | DB per service |\n\n### Architecture\n\n```mermaid\ngraph LR\n    subgraph Monolith\n    M[App: Auth, Product, Order] --> DB[(Single DB)]\n    end\n    subgraph Microservices\n    A[Auth] --> DB1[(Auth DB)]\n    P[Product] --> DB2[(Product DB)]\n    O[Order] --> DB3[(Order DB)]\n    end\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture",
+      "Microservices",
+      "Monolith"
+    ]
+  },
+  {
+    "id": "system-design-52",
+    "question": "Explain Database Normalization vs Denormalization.",
+    "answer": "**Normalization** is the process of organizing data to reduce redundancy. **Denormalization** is the process of adding redundant data to speed up reads.\n\n### Normalization\n- **Goal**: Minimize redundancy, prevent anomalies.\n- **Pros**: Saves storage, data integrity is easy to maintain.\n- **Cons**: Requires complex queries with multiple JOINs, which can be slow.\n- **Rules**: 1NF, 2NF, 3NF (Boyce-Codd Normal Form).\n\n### Denormalization\n- **Goal**: Maximize read performance.\n- **Pros**: Queries are fast because data is in one place.\n- **Cons**: Redundant data takes more space, risk of data inconsistency on updates.\n\n### Comparison\n\n| Feature | Normalization | Denormalization |\n| :--- | :--- | :--- |\n| **Redundancy** | Low | High |\n| **Read Speed** | Slower (JOINs) | Faster |\n| **Write Speed** | Faster | Slower (Multiple updates) |\n| **Use Case** | OLTP (Transactional) | OLAP (Analytics), Caching |",
+    "difficulty": "Medium",
+    "tags": [
+      "Database Design",
+      "Normalization",
+      "Denormalization"
+    ]
+  },
+  {
+    "id": "system-design-53",
+    "question": "When to choose SQL vs NoSQL Databases?",
+    "answer": "The choice between SQL and NoSQL depends on the specific requirements of the application.\n\n### SQL (Relational)\n- **Data Model**: Structured (Tables with rows and columns).\n- **Schema**: Fixed.\n- **Scaling**: Vertical (more power to the server). Horizontal possible with sharding but complex.\n- **Properties**: ACID (Atomicity, Consistency, Isolation, Durability).\n- **Use Case**: Financial systems, complex queries with JOINs, structured data.\n- **Examples**: MySQL, PostgreSQL, Oracle.\n\n### NoSQL (Non-Relational)\n- **Data Model**: Document, Key-Value, Graph, Wide-Column.\n- **Schema**: Dynamic.\n- **Scaling**: Horizontal (add more servers).\n- **Properties**: BASE (Basically Available, Soft state, Eventual consistency).\n- **Use Case**: Real-time big data, flexible schema, high write loads.\n- **Examples**: MongoDB, Redis, Cassandra, Neo4j.\n\n### Decision Matrix\n\n| Requirement | Choose |\n| :--- | :--- |\n| **Complex transactions** | SQL |\n| **Rapidly changing schema** | NoSQL |\n| **Massive scale** | NoSQL |\n| **Strong consistency needed** | SQL |",
+    "difficulty": "Easy",
+    "tags": [
+      "SQL",
+      "NoSQL",
+      "Database Choice"
+    ]
+  },
+  {
+    "id": "system-design-54",
+    "question": "What is a Graph Database and when should you use it?",
+    "answer": "A **Graph Database** uses graph structures for semantic queries with nodes, edges, and properties to represent and store data.\n\n### Key Concepts\n- **Node**: An entity (e.g., User, Product).\n- **Edge**: The relationship between nodes (e.g., \"knows\", \"purchased\").\n- **Property**: Information about a node or edge.\n\n### Why use it?\nTraditional relational databases struggle with deep relationship queries (e.g., \"friends of friends of friends\"). They require recursive JOINs which are extremely slow. Graph databases can traverse relationships in constant time.\n\n### Use Cases\n- **Social Networks**: Finding connections and recommendations.\n- **Fraud Detection**: Identifying patterns of suspicious activity.\n- **Knowledge Graphs**: Storing complex, interconnected information.\n\n### Visual\n\n```mermaid\ngraph LR\n    User1((Alice)) -->|FRIEND| User2((Bob))\n    User1 -->|LIKES| Product1((Book))\n    User2 -->|LIKES| Product1\n    style User1 fill:#6366f1,color:#fff\n    style Product1 fill:#10b981,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Graph Database",
+      "Neo4j",
+      "Relationships"
+    ]
+  },
+  {
+    "id": "system-design-55",
+    "question": "What is a Time Series Database (TSDB)?",
+    "answer": "A **Time Series Database (TSDB)** is a software system that is optimized for storing and serving time series data through associated pairs of time and value.\n\n### Key Characteristics\n- **Timestamped Data**: Every record has a timestamp.\n- **High Ingestion Rate**: Optimized for handling continuous streams of data.\n- **Time-Range Queries**: Optimized for querying data over a specific time window.\n- **Data Retention**: Often includes automatic deletion of old data or downsampling.\n\n### Use Cases\n- **Monitoring**: CPU usage, memory usage over time (Prometheus).\n- **IoT**: Sensor readings (temperature, pressure).\n- **Financial Data**: Stock prices over time.\n\n### Examples\n- **InfluxDB**.\n- **Prometheus** (specifically for monitoring).\n- **TimescaleDB** (PostgreSQL extension).",
+    "difficulty": "Medium",
+    "tags": [
+      "TSDB",
+      "Time Series",
+      "Monitoring"
+    ]
+  },
+  {
+    "id": "system-design-56",
+    "question": "Explain common Load Balancing Algorithms.",
+    "answer": "**Load Balancing** distributes incoming network traffic across a group of backend servers.\n\n### Common Algorithms\n\n#### 1. Round Robin\nRequests are distributed sequentially to each server in the list.\n- **Pros**: Simple.\n- **Cons**: Assumes all servers have the same capacity and load.\n\n#### 2. Least Connections\nRoutes traffic to the server with the fewest active connections.\n- **Pros**: Good when connection lengths vary.\n\n#### 3. IP Hash\nThe client's IP address is hashed to determine which server receives the request.\n- **Pros**: Ensures a user consistently connects to the same server (session persistence).\n\n#### 4. Weighted Round Robin / Least Connections\nAssigns weights to servers based on their capacity. A server with double the weight gets double the traffic.\n\n### Summary\n\n| Algorithm | Best For | Session Stickiness |\n| :--- | :--- | :--- |\n| **Round Robin** | Equal server capacity | No |\n| **Least Conn** | Varying request times | No |\n| **IP Hash** | State-aware apps | Yes |",
+    "difficulty": "Easy",
+    "tags": [
+      "Load Balancing",
+      "Algorithms",
+      "Traffic Management"
+    ]
+  },
+  {
+    "id": "system-design-57",
+    "question": "Explain the DNS Resolution Process.",
+    "answer": "The **Domain Name System (DNS)** translates human-readable domain names (e.g., `google.com`) into IP addresses (e.g., `142.250.190.46`).\n\n### Steps in Resolution\nWhen you type a URL in your browser:\n\n1. **Browser Cache**: Checks if it knows the IP.\n2. **OS Cache**: Checks the OS hosts file.\n3. **Resolver (ISP)**: If not found, asks the ISP's recursive resolver.\n4. **Root Server**: Resolver asks the Root server for the TLD (Top-Level Domain) server.\n5. **TLD Server**: Resolver asks the TLD server (e.g., `.com`) for the Authoritative Name Server.\n6. **Authoritative Server**: Returns the IP address to the Resolver.\n7. **Cache & Return**: Resolver caches the IP and returns it to the browser.\n\n### Visual\n\n```mermaid\ngraph TD\n    B[Browser] -->|1| R[Resolver]\n    R -->|2| Root[Root Server]\n    R -->|3| TLD[TLD Server]\n    R -->|4| Auth[Authoritative Server]\n    style R fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "DNS",
+      "Networking",
+      "Caching"
+    ]
+  },
+  {
+    "id": "system-design-58",
+    "question": "Compare HTTP vs WebSockets for Real-Time Communication.",
+    "answer": "Choosing between HTTP and WebSockets depends on the nature of the application.\n\n### HTTP (Short-lived Connections)\n- **Model**: Request-Response.\n- **Nature**: Stateless, unidirectional (Client initiates).\n- **Overhead**: High (Headers sent with every request).\n- **Use Case**: Standard web pages, REST APIs.\n\n### WebSockets (Persistent Connections)\n- **Model**: Full-duplex bidirectional communication.\n- **Nature**: Stateful, connection established once.\n- **Overhead**: Low after initial handshake.\n- **Use Case**: Chat apps, live sports scores, real-time gaming.\n\n### Comparison\n\n| Feature | HTTP | WebSockets |\n| :--- | :--- | :--- |\n| **Connection** | Closed after response | Kept open |\n| **Initiator** | Always Client | Either Client or Server |\n| **Real-time** | Poor (Polling needed) | Excellent |",
+    "difficulty": "Medium",
+    "tags": [
+      "HTTP",
+      "WebSockets",
+      "Real-Time"
+    ]
+  },
+  {
+    "id": "system-design-59",
+    "question": "Compare Long Polling vs Short Polling.",
+    "answer": "Both are techniques used to simulate real-time communication over HTTP.\n\n### 1. Short Polling\nThe client repeatedly asks the server for new data at a fixed interval (e.g., every 5 seconds).\n- **Pros**: Simple to implement.\n- **Cons**: High network traffic, many empty responses (waste of resources).\n\n### 2. Long Polling\nThe client asks for data. If the server has no new data, it holds the request open until data becomes available or a timeout occurs.\n- **Pros**: More efficient than short polling, closer to real-time.\n- **Cons**: Holds server resources (threads) open.\n\n### Visual\n\n```mermaid\nsequenceDiagram\n    participant C as Client\n    participant S as Server\n    \n    Note over C,S: Short Polling\n    C->>S: Any new data?\n    S-->>C: No\n    C->>S: Any new data?\n    S-->>C: Yes: Data\n    \n    Note over C,S: Long Polling\n    C->>S: Any new data?\n    Note over S: Waits for data...\n    S-->>C: Yes: Data\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Polling",
+      "Real-Time",
+      "HTTP"
+    ]
+  },
+  {
+    "id": "system-design-60",
+    "question": "What are Server-Sent Events (SSE)?",
+    "answer": "**Server-Sent Events (SSE)** is a technology where a browser receives automatic updates from a server via an HTTP connection.\n\n### Characteristics\n- **Unidirectional**: Server to Client only.\n- **Protocol**: Standard HTTP.\n- **Reconnection**: Built-in automatic reconnection.\n- **Data Format**: Text/event-stream.\n\n### Why use it over WebSockets?\nIf you only need the server to push data to the client (e.g., live stock tickers, news feeds) and don't need the client to send data back over the same connection, SSE is simpler to implement and works over standard HTTP without firewall issues.\n\n### Comparison\n\n| Feature | SSE | WebSockets |\n| :--- | :--- | :--- |\n| **Direction** | Server -> Client | Bidirectional |\n| **Protocol** | HTTP | WebSocket |\n| **Complexity** | Low | High |",
+    "difficulty": "Medium",
+    "tags": [
+      "SSE",
+      "Real-Time",
+      "HTTP"
+    ]
+  },
+  {
+    "id": "system-design-61",
+    "question": "Compare Synchronous vs Asynchronous Communication in Microservices.",
+    "answer": "Microservices can communicate in two main ways: synchronously or asynchronously.\n\n### 1. Synchronous Communication\nThe client sends a request and waits for a response from the service.\n- **Protocol**: Usually HTTP/REST or gRPC.\n- **Pros**: Simple to understand, immediate response.\n- **Cons**: Tight coupling, can cause cascading failures (if one service is slow, all are slow).\n\n### 2. Asynchronous Communication\nThe client sends a message to a broker and does not wait for an immediate response.\n- **Protocol**: Message queues (RabbitMQ, Kafka).\n- **Pros**: Loose coupling, high resilience (services can fail without affecting others immediately).\n- **Cons**: Complex to implement, eventual consistency.\n\n### Summary\n\n| Feature | Synchronous | Asynchronous |\n| :--- | :--- | :--- |\n| **Coupling** | Tight | Loose |\n| **Performance** | Blocked | Non-blocked |\n| **Failure Handling** | Hard | Easier |",
+    "difficulty": "Easy",
+    "tags": [
+      "Microservices",
+      "Communication",
+      "Asynchronous"
+    ]
+  },
+  {
+    "id": "system-design-62",
+    "question": "What is a Service Mesh and why is it used?",
+    "answer": "A **Service Mesh** is a dedicated infrastructure layer for handling service-to-service communication, responsible for the reliable delivery of requests.\n\n### Why use it?\nIn a large microservices system, managing communication, security, and observability becomes complex. Hardcoding these in every service is a bad idea.\n\n### How it Works\nIt uses a **Sidecar Proxy** deployed alongside each service instance. All traffic goes through these proxies.\n\n### Key Features\n1. **Traffic Management**: Load balancing, dynamic routing, retries, circuit breaking.\n2. **Security**: Mutual TLS (mTLS) between services.\n3. **Observability**: Metrics, logs, and tracing.\n\n### Popular Implementations\n- **Istio**.\n- **Linkerd**.\n- **Consul Connect**.\n\n### Architecture\n\n```mermaid\ngraph LR\n    S1[Service A] --> P1[Proxy A]\n    P1 --> P2[Proxy B]\n    P2 --> S2[Service B]\n    subgraph Service Mesh\n    P1\n    P2\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Service Mesh",
+      "Istio",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "system-design-63",
+    "question": "What is Backpressure in Streaming Systems?",
+    "answer": "**Backpressure** is a resistance or force opposing the desired flow of data in a software system.\n\n### The Problem\nIn a streaming system, a fast producer might send data faster than a slow consumer can process it. Without backpressure, the consumer might run out of memory and crash.\n\n### How to handle it\n1. **Buffer**: Store excess data in a buffer. If the buffer fills up, we still need another strategy.\n2. **Drop**: Discard data that cannot be processed.\n3. **Control Producer**: Signal the producer to slow down. This is the ideal solution.\n\n### Analogy\nImagine a funnel. If you pour water too fast, it overflows. Backpressure is the signal to stop pouring until the funnel drains.",
+    "difficulty": "Medium",
+    "tags": [
+      "Backpressure",
+      "Streaming",
+      "System Resilience"
+    ]
+  },
+  {
+    "id": "system-design-64",
+    "question": "What is Database Federation?",
+    "answer": "**Database Federation** is a type of meta-database management system which transparently maps multiple autonomous database systems into a single federated database.\n\n### How it Works\nInstead of moving all data to a single central database, a federated system queries data where it lives. A central \"federator\" receives the query, splits it, sends parts to the respective databases, and combines the results.\n\n### Pros\n- No need to replicate or move data.\n- Leverages existing systems.\n\n### Cons\n- Complex queries can be very slow (cross-database JOINs).\n- Query optimization is hard.\n\n### Use Case\nIntegrating data from different departments that use different database systems without creating a massive central data warehouse immediately.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database Federation",
+      "Data Integration",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "system-design-65",
+    "question": "Sharding vs Partitioning: What is the difference?",
+    "answer": "Both terms refer to breaking a large database into smaller parts, but they are often used in slightly different contexts.\n\n### Partitioning\nUsually refers to splitting a table within the **same database server**.\n- **Vertical Partitioning**: Splitting columns (e.g., moving large text blobs to another table).\n- **Horizontal Partitioning**: Splitting rows based on a criteria (e.g., by date).\n\n### Sharding\nUsually refers to splitting data across **multiple database servers**.\n- Sharding is a form of horizontal partitioning where the partitions are placed on separate machines.\n\n### Summary\n- **Partitioning**: Same server.\n- **Sharding**: Different servers.",
+    "difficulty": "Medium",
+    "tags": [
+      "Sharding",
+      "Partitioning",
+      "Database"
+    ]
+  },
+  {
+    "id": "system-design-66",
+    "question": "What is the Hotspot Problem in Sharding and how do you mitigate it?",
+    "answer": "The **Hotspot Problem** (or celebrity problem) occurs when a specific shard receives a disproportionately high amount of traffic compared to others.\n\n### Example\nIf you shard by `user_id` and a celebrity with millions of followers is on Shard 1, Shard 1 will be overwhelmed while others are idle.\n\n### Mitigation Strategies\n1. **Compound Sharding Key**: Combine the key with another attribute (e.g., `user_id + date`).\n2. **Salting**: Append a random number to the key to distribute it across shards. (e.g., `user_id_1`, `user_id_2`).\n3. **Move Data**: Dynamically move busy keys to less busy shards (complex).",
+    "difficulty": "Hard",
+    "tags": [
+      "Sharding",
+      "Hotspot",
+      "Database Scale"
+    ]
+  },
+  {
+    "id": "system-design-67",
+    "question": "What are the core Redis Data Structures and their use cases?",
+    "answer": "Redis is not just a cache; it is a data structure store.\n\n### Core Structures\n1. **Strings**: Simple key-value. Good for caching HTML fragments, session data.\n2. **Hashes**: Maps between string fields and string values. Good for representing objects (e.g., User profiles).\n3. **Lists**: Lists of strings, sorted by insertion order. Good for message queues.\n4. **Sets**: Unordered collection of unique strings. Good for tracking unique items (e.g., unique IPs).\n5. **Sorted Sets (ZSET)**: Similar to Sets but every member is associated with a score. Good for leaderboards.\n\n### Summary Table\n\n| Structure | Best For |\n| :--- | :--- |\n| **Strings** | Simple caching |\n| **Hashes** | Object representation |\n| **Lists** | Queues |\n| **Sorted Sets**| Leaderboards |",
+    "difficulty": "Medium",
+    "tags": [
+      "Redis",
+      "Data Structures",
+      "Caching"
+    ]
+  },
+  {
+    "id": "system-design-68",
+    "question": "Explain Cache Penetration, Cache Breakdown, and Cache Avalanche.",
+    "answer": "These are three common problems in high-concurrency caching systems.\n\n### 1. Cache Penetration\nQueries for data that **does not exist** in the DB or cache. Since it's not in the cache, every query goes to the DB, potentially overloading it.\n- **Fix**: Cache the empty result (with short TTL) or use a **Bloom Filter**.\n\n### 2. Cache Breakdown (Hotspot Invalid)\nA **hot key** (very popular) expires. At that exact moment, many concurrent requests find it missing and all hit the DB to reload it.\n- **Fix**: Use mutex locks (only one request goes to DB, others wait) or set keys to never expire (update manually).\n\n### 3. Cache Avalanche\nA large number of keys **expire at the same time** or the cache goes down. All requests fall through to the DB.\n- **Fix**: Add random jitter to expiration times (TTL), or use a highly available cache cluster.",
+    "difficulty": "Hard",
+    "tags": [
+      "Caching",
+      "Cache Issues",
+      "Database Protection"
+    ]
+  },
+  {
+    "id": "system-design-69",
+    "question": "Read-Through Cache vs Write-Through Cache: What is the difference?",
+    "answer": "These are two different strategies for loading and writing data to a cache.\n\n### Read-Through Cache\nThe application asks the cache for data. If it's a miss, the **cache** loads data from the DB, caches it, and returns it to the app.\n- The application doesn't know about the DB.\n\n### Write-Through Cache\nThe application writes to the cache. The **cache** then writes to the DB immediately.\n- Ensures data consistency but adds latency to writes.\n\n### Summary\n- **Read-Through**: Cache loads on read miss.\n- **Write-Through**: Cache writes to DB on write.",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching Strategies",
+      "Read-Through",
+      "Write-Through"
+    ]
+  },
+  {
+    "id": "system-design-70",
+    "question": "What is Database Connection Pooling and why is it used?",
+    "answer": "**Database Connection Pooling** is a technique used to share server resources among requesting clients.\n\n### The Problem\nCreating a new database connection for every request is expensive (TCP handshake, auth, memory allocation). It can slow down the app and overwhelm the DB.\n\n### How it Works\nA pool of database connections is created and maintained. When the app needs to query, it \"borrows\" a connection from the pool, uses it, and returns it.\n\n### Benefits\n- **Performance**: Reusing connections is much faster.\n- **Resource Management**: Limits the maximum number of connections to the database, preventing it from crashing.\n\n### Analogy\nInstead of buying a new car every time you need to go to the store, you use a taxi or a car-sharing service.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database",
+      "Connection Pooling",
+      "Performance"
+    ]
+  },
+  {
+    "id": "system-design-71",
+    "question": "Database Sharding vs Database Replication: What is the difference?",
+    "answer": "Both are techniques to scale databases, but they solve different problems.\n\n### Database Replication\nCreates copies of the same data on multiple servers.\n- **Goal**: High Availability, Fault Tolerance, Scaling Reads.\n- **How**: Writes go to Master, reads can go to Slaves.\n- **Data**: Every node has the *same* data.\n\n### Database Sharding\nSplits data into smaller chunks (shards) and distributes them across multiple servers.\n- **Goal**: Scaling Writes, Handling massive datasets that don't fit on one machine.\n- **How**: Data is partitioned based on a key.\n- **Data**: Each node has a *different* subset of data.\n\n### Summary\n\n| Feature | Replication | Sharding |\n| :--- | :--- | :--- |\n| **Data on Node** | Identical | Different |\n| **Main Benefit** | Availability | Capacity / Write Scale |\n| **Complexity** | Low to Medium | High |\n\n### Visual\n\n```mermaid\ngraph TD\n    subgraph Replication\n    M[(Master)] -->|Replicates| S1[(Slave 1)]\n    M -->|Replicates| S2[(Slave 2)]\n    end\n    subgraph Sharding\n    U[User] -->|Key A-M| Shard1[(Shard 1)]\n    U -->|Key N-Z| Shard2[(Shard 2)]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Sharding",
+      "Replication",
+      "Database Scale"
+    ]
+  },
+  {
+    "id": "system-design-72",
+    "question": "Compare CAP Theorem vs ACID Properties.",
+    "answer": "These are two different concepts in database theory.\n\n### ACID (Single Node focus)\nFocuses on transaction integrity and data consistency in a single database.\n- **A**tomicity: All or nothing.\n- **C**onsistency: Moves from one valid state to another.\n- **I**solation: Transactions don't interfere.\n- **D**urability: Committed data is safe.\n\n### CAP (Distributed System focus)\nFocuses on trade-offs in distributed systems where network partitions are possible.\n- **C**onsistency: All nodes see the same data at the same time.\n- **A**vailability: Every request gets a response.\n- **P**artition Tolerance: Operates despite network failure.\n\n### The Confusion\nThe \"C\" in ACID is about database rules (integrity constraints), while the \"C\" in CAP is about all nodes having the same data at the same time (linearizability).\n\n### Summary\n- **ACID**: Transactional safety.\n- **CAP**: Distributed trade-offs.\n\n### Visual\n\n```mermaid\ngraph TD\n    subgraph CAP (Distributed)\n    C[Consistency] --- A[Availability]\n    A --- P[Partition Tolerance]\n    P --- C\n    end\n    subgraph ACID (Single DB)\n    Atomicity --- Consistency_ACID[Consistency]\n    Consistency_ACID --- Isolation\n    Isolation --- Durability\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "CAP Theorem",
+      "ACID",
+      "Database"
+    ]
+  },
+  {
+    "id": "system-design-73",
+    "question": "What is the Two-Phase Commit (2PC) protocol?",
+    "answer": "**Two-Phase Commit (2PC)** is a type of atomic commitment protocol used in distributed systems to ensure all nodes commit or abort a transaction together.\n\n### How it Works\nIt involves a **Coordinator** and multiple **Participants**.\n\n#### Phase 1: Prepare Phase\n1. Coordinator sends a `PREPARE` message to all participants.\n2. Participants execute the transaction locally (but don't commit) and reply `VOTE_COMMIT` or `VOTE_ABORT`.\n\n#### Phase 2: Commit Phase\n1. If all participants voted to commit, Coordinator sends `COMMIT`.\n2. If any participant voted to abort (or timed out), Coordinator sends `ROLLBACK`.\n\n### Drawbacks\n- **Blocking**: If the coordinator fails, participants are left in doubt and hold locks.\n- **Performance**: High latency due to multiple network round trips.\n\n### Visual\n\n```mermaid\nsequenceDiagram\n    participant C as Coordinator\n    participant P as Participant\n    \n    C->>P: 1. Prepare?\n    P-->>C: 1. Ready to Commit\n    C->>P: 2. Commit!\n    P-->>C: 2. Done\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "2PC",
+      "Distributed Transactions",
+      "Consensus"
+    ]
+  },
+  {
+    "id": "system-design-74",
+    "question": "What is the Three-Phase Commit (3PC) protocol and how does it improve on 2PC?",
+    "answer": "**Three-Phase Commit (3PC)** is an extension of 2PC designed to be non-blocking.\n\n### How it improves on 2PC\n2PC blocks if the coordinator fails after participants have agreed to commit. 3PC adds a third phase called **Pre-Commit** to remove this blocking behavior.\n\n### Phases\n1. **Can-Commit**: Coordinator asks if everyone can commit.\n2. **Pre-Commit**: Coordinator tells everyone to prepare to commit. At this point, if the coordinator fails, participants can still decide to commit because they know everyone else was ready.\n3. **Do-Commit**: Final commit.\n\n### Why it's rarely used\nWhile it solves the blocking problem of 2PC, it requires more network messages and is still vulnerable to network partitions. In practice, protocols like **Raft** or **Paxos** are preferred for consensus.\n\n### Visual\n\n```mermaid\nsequenceDiagram\n    participant C as Coordinator\n    participant P as Participant\n    \n    C->>P: 1. Can-Commit?\n    P-->>C: Yes\n    C->>P: 2. Pre-Commit!\n    P-->>C: Prepared\n    C->>P: 3. Do-Commit!\n    P-->>C: Done\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "3PC",
+      "Distributed Transactions",
+      "Consensus"
+    ]
+  },
+  {
+    "id": "system-design-75",
+    "question": "What is a Vector Clock and what problem does it solve?",
+    "answer": "A **Vector Clock** is a data structure used for determining the partial ordering of events in a distributed system and detecting causality violations.\n\n### The Problem\nIn a distributed system with no global clock, it's hard to tell which event happened first. Traditional timestamps don't work because server clocks drift.\n\n### How it Works\nEach node maintains a vector (list) of counters, one for each node in the system.\n- When a node does work, it increments its own counter.\n- When it sends a message, it includes its vector.\n- Receiving nodes update their vector by taking the maximum of each element.\n\n### Use Case\nDetecting conflicts in data replication (e.g., in Amazon Dynamo or Riak). If two updates have vector clocks that are not strictly greater than one another, a conflict has occurred and must be resolved.\n\n### Visual\n`[NodeA: 1, NodeB: 2]` vs `[NodeA: 2, NodeB: 1]` -> Conflict!\n\n### Visual\n\n```mermaid\ngraph LR\n    A[Node A: 1,0] -->|Send| B[Node B: 1,1]\n    B -->|Update| C[Node A: 2,1]\n    Note over A,C: Vector clocks track causal history\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Vector Clock",
+      "Time",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-76",
+    "question": "What are Lamport Timestamps?",
+    "answer": "**Lamport Timestamps** are a simple logical clock algorithm used to determine the order of events in a distributed computer system.\n\n### How it Works\n1. Each process maintains a single local counter.\n2. Before executing an event, increment the counter.\n3. When sending a message, include the counter value.\n4. On receiving a message, set the local counter to `max(local_counter, message_counter) + 1`.\n\n### Limitation\nLamport timestamps provide a total ordering of events, but they do not capture **causality**. If $A \rightarrow B$, then $L(A) < L(B)$. But $L(A) < L(B)$ does not mean $A$ caused $B$. Vector clocks are needed for causality.\n\n### Summary\nGood for creating a unique, ordered sequence of events across nodes, but not for conflict detection.\n\n### Visual\n\n```mermaid\ngraph LR\n    P1[Process 1: C=1] -->|Send C=1| P2[Process 2: C=0]\n    Note over P2: Receives 1. Updates C = max(0,1)+1 = 2\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Lamport Timestamps",
+      "Logical Clocks",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-77",
+    "question": "What is the Paxos Algorithm (High Level)?",
+    "answer": "**Paxos** is a family of protocols for solving consensus in a network of unreliable processors.\n\n### The Goal\nTo get a group of nodes to agree on a single value (e.g., who is the leader, or what is the next log entry).\n\n### Roles\n- **Proposers**: Suggest values.\n- **Acceptors**: Vote on values.\n- **Learners**: Learn the chosen value.\n\n### Steps\n1. **Prepare**: Proposer sends a proposal number to Acceptors.\n2. **Promise**: Acceptors promise not to accept lower proposal numbers.\n3. **Accept**: Proposer sends the value.\n4. **Accepted**: Acceptors accept the value if it meets conditions.\n\n### Reputation\nPaxos is notoriously difficult to understand and implement correctly. Raft was designed as a more understandable alternative.\n\n### Visual\n\n```mermaid\ngraph TD\n    P[Proposer] -->|1. Prepare| A[Acceptor]\n    A -->|2. Promise| P\n    P -->|3. Accept| A\n    A -->|4. Accepted| L[Learner]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Paxos",
+      "Consensus",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-78",
+    "question": "What is the Raft Consensus Algorithm (High Level)?",
+    "answer": "**Raft** is a consensus algorithm designed as an alternative to Paxos. It is meant to be more understandable than Paxos while being equivalent in security and performance.\n\n### Key Concepts\n1. **Leader Election**: Uses randomized timers to elect a leader.\n2. **Log Replication**: Leader accepts log entries from clients and replicates them across the cluster.\n3. **Safety**: Ensures that if any server has applied a particular log entry to its state machine, then no other server may apply a different command for the same log index.\n\n### States\n- **Leader**: Handles all client requests.\n- **Follower**: Passive, responds to requests from leaders and candidates.\n- **Candidate**: Used to elect a new leader.\n\n### Used in\nEtcd (Kubernetes), Consul.\n\n### Visual\n\n```mermaid\nstateDiagram-v2\n    [*] --> Follower\n    Follower --> Candidate: Timeout\n    Candidate --> Candidate: Timeout (New Term)\n    Candidate --> Leader: Votes Received\n    Leader --> Follower: Higher Term Seen\n    Candidate --> Follower: Higher Term Seen\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Raft",
+      "Consensus",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-79",
+    "question": "What is Apache ZooKeeper and what are its common use cases?",
+    "answer": "**Apache ZooKeeper** is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services.\n\n### Key Features\n- **Hierarchical Namespace**: Looks like a file system (ZNodes).\n- **Watches**: Clients can be notified of changes to a ZNode.\n- **Ephemeral Nodes**: Nodes that disappear when the client disconnects (great for heartbeat/liveness).\n\n### Use Cases\n1. **Leader Election**: Ephemeral nodes can be used to elect a leader.\n2. **Service Discovery**: Storing IP addresses of services.\n3. **Configuration Management**: Centralized config that services can watch for updates.\n4. **Distributed Locks**: Coordinating access to resources.\n\n### Used by\nKafka, Hadoop, HBase.\n\n### Visual\n\n```mermaid\ngraph TD\n    Root[/] --> App1[app1]\n    Root --> App2[app2]\n    App1 --> Config[config]\n    App1 --> Workers[workers]\n    Workers --> W1[worker-1]\n    Workers --> W2[worker-2]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "ZooKeeper",
+      "Coordination",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-80",
+    "question": "Redis Sentinel vs Redis Cluster: What is the difference?",
+    "answer": "Both provide high availability for Redis, but they work differently.\n\n### Redis Sentinel\nProvides high availability for a master-slave setup.\n- **Function**: Monitors master and slave instances, notifies, and handles automatic failover if the master goes down.\n- **Data**: All data fits on a single master.\n- **Best For**: Read-heavy workloads where data fits on one machine.\n\n### Redis Cluster\nProvides data sharding (partitioning) across multiple Redis nodes.\n- **Function**: Automatically splits data across multiple master nodes.\n- **Data**: Data is distributed across nodes (sharded).\n- **Best For**: Write-heavy workloads or when data exceeds the memory of a single machine.\n\n### Summary\n- **Sentinel**: Availability (No Sharding).\n- **Cluster**: Sharding + Availability.\n\n### Visual\n\n```mermaid\ngraph TD\n    subgraph Sentinel\n    Master[(Master)] --- Slave[(Slave)]\n    S[Sentinel] -.->|Monitors| Master\n    end\n    subgraph Cluster\n    Node1[(Node 1: Shard A)] --- Node2[(Node 2: Shard B)]\n    Node2 --- Node3[(Node 3: Shard C)]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Redis",
+      "Sentinel",
+      "Cluster"
+    ]
+  },
+  {
+    "id": "system-design-81",
+    "question": "What is the Gossip Protocol and where is it used?",
+    "answer": "The **Gossip Protocol** is a procedure or process of computer-to-computer communication that is based on the way epidemics spread.\n\n### How it Works\n1. A node periodically picks a random node and shares data with it.\n2. The receiving node merges this data with its own.\n3. This process continues, and data eventually spreads to all nodes in the cluster ($O(\\log n)$ time).\n\n### Why use it?\n- **Decentralized**: No single point of failure.\n- **Scalable**: Overhead is low even with thousands of nodes.\n- **Robust**: Nodes can fail without stopping the spread of information.\n\n### Use Cases\n- **Cluster Membership**: Detecting which nodes are alive (Cassandra, Consul).\n- **Data Replication**: Spreading updates in a distributed database.\n\n### Visual\n\n```mermaid\ngraph TD\n    A((Node A)) -->|Gossip| B((Node B))\n    B -->|Gossip| D((Node D))\n    A -->|Gossip| C((Node C))\n    C -->|Gossip| E((Node E))\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Gossip Protocol",
+      "Peer-to-Peer",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-82",
+    "question": "What is a Heartbeat Mechanism?",
+    "answer": "A **Heartbeat Mechanism** is a periodic signal generated by hardware or software to indicate normal operation or to synchronize other parts of a system.\n\n### How it Works\nA node (or service) sends a small message (the \"heartbeat\") to a monitoring service or master node at regular intervals (e.g., every 5 seconds).\n\nIf the master does not receive a heartbeat within a specified timeout, it assumes the node has failed and takes corrective action (e.g., stops sending traffic to it, promotes a backup).\n\n### Use Cases\n- **Failure Detection**: In cluster managers (Kubernetes, ZooKeeper).\n- **Session Maintenance**: Keeping a connection alive.\n- **Load Balancing**: Knowing which servers are available.\n\n### Visual\n\n```mermaid\ngraph LR\n    Worker1[Worker 1] -->|Heartbeat| Master[Master Node]\n    Worker2[Worker 2] -->|Heartbeat| Master\n    Worker3[Worker 3 (Down)] -.-x|No Heartbeat| Master\n    style Worker3 fill:#ef4444,color:#fff\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "Heartbeat",
+      "Failure Detection",
+      "System Health"
+    ]
+  },
+  {
+    "id": "system-design-83",
+    "question": "Explain the Leaky Bucket Algorithm for Rate Limiting.",
+    "answer": "The **Leaky Bucket Algorithm** is used for traffic shaping and rate limiting.\n\n### Analogy\nImagine a bucket with a small hole at the bottom.\n- Water (requests) enters the bucket at variable rates.\n- Water leaks out of the hole at a **constant rate**.\n- If the bucket is full, incoming water (requests) overflows and is discarded.\n\n### Characteristics\n- **Constant Output Rate**: Smoothes out bursts of traffic.\n- **Fixed Capacity**: Limits the number of requests that can be queued.\n\n### Use Case\nPerfect for systems that require a steady, predictable flow of data processing without sudden spikes.\n\n### Visual\n\n```mermaid\ngraph TD\n    In[Incoming Bursty Traffic] --> Bucket[Leaky Bucket]\n    Bucket -->|Constant Rate| Out[Processed Traffic]\n    Bucket -->|Overflow| Drop[Dropped Requests]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Rate Limiting",
+      "Algorithms",
+      "Leaky Bucket"
+    ]
+  },
+  {
+    "id": "system-design-84",
+    "question": "Explain the Token Bucket Algorithm for Rate Limiting.",
+    "answer": "The **Token Bucket Algorithm** is another popular method for rate limiting.\n\n### How it Works\n1. A bucket has a maximum capacity of tokens.\n2. Tokens are added to the bucket at a **fixed rate**.\n3. When a request arrives, it must consume a token to proceed.\n4. If there are no tokens, the request is rate-limited (dropped or delayed).\n\n### Comparison with Leaky Bucket\n- **Token Bucket** allows for **bursts** of traffic (as long as tokens are available).\n- **Leaky Bucket** enforces a strict, constant output rate regardless of bursts.\n\n### Use Case\nMost common rate limiting algorithm for APIs (e.g., AWS API Gateway) because it handles bursts well while enforcing an average rate limit.\n\n### Visual\n\n```mermaid\ngraph TD\n    Gen[Token Generator] -->|Fixed Rate| Bucket[Token Bucket]\n    Req[Incoming Request] -->|Consumes Token| Bucket\n    Bucket -->|Allowed| Process[Process Request]\n    Bucket -->|No Tokens| Drop[Rate Limited]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Rate Limiting",
+      "Algorithms",
+      "Token Bucket"
+    ]
+  },
+  {
+    "id": "system-design-85",
+    "question": "What is an API Gateway and what are its responsibilities?",
+    "answer": "An **API Gateway** is a server that is the single entry point into the system. It is similar to the Facade pattern from object-oriented design.\n\n### Responsibilities\n1. **Routing**: Directing requests to the appropriate microservice.\n2. **Authentication & Authorization**: Checking if the user is allowed to access the resource.\n3. **Rate Limiting**: Preventing abuse.\n4. **Load Balancing**: Distributing traffic.\n5. **Protocol Translation**: e.g., converting HTTP/JSON to gRPC.\n6. **Logging & Metrics**: Centralized monitoring.\n\n### Pros\n- Simplifies client code (only one URL to talk to).\n- Centralizes cross-cutting concerns.\n\n### Cons\n- Can become a single point of failure (if not scaled properly).\n- Adds network latency (extra hop).\n\n### Visual\n\n```mermaid\ngraph TD\n    Client --> AG[API Gateway]\n    AG --> S1[Service A]\n    AG --> S2[Service B]\n    AG --> S3[Service C]\n    style AG fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "API Gateway",
+      "Architecture",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "system-design-86",
+    "question": "Deep Dive into the Circuit Breaker Pattern.",
+    "answer": "The **Circuit Breaker Pattern** is used to detect failures and encapsulate the logic of preventing a failure from constantly recurring.\n\n### The Problem\nIf Service A calls Service B, and Service B is down, Service A will hang and eventually exhaust its own resources. This can cause a cascading failure.\n\n### States of a Circuit Breaker\n1. **Closed**: Normal state. Traffic flows through. Failures are counted.\n2. **Open**: Failure threshold exceeded. Requests fail fast immediately without calling the remote service.\n3. **Half-Open**: After a timeout, a limited number of requests are allowed through to see if the service has recovered.\n\n### Visual\n\n```mermaid\ngraph TD\n    Closed((Closed)) -->|Failures > Limit| Open((Open))\n    Open -->|Timeout| HalfOpen((Half-Open))\n    HalfOpen -->|Success| Closed\n    HalfOpen -->|Failure| Open\n    style Open fill:#ef4444,color:#fff\n    style Closed fill:#10b981,color:#fff\n```\n\n### Use Case\nPreventing failures in one service from bringing down the entire system.",
+    "difficulty": "Hard",
+    "tags": [
+      "Circuit Breaker",
+      "Resilience",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "system-design-87",
+    "question": "What is the Bulkhead Pattern?",
+    "answer": "The **Bulkhead Pattern** is a type of application design that is tolerant of failure.\n\n### Origin\nNamed after the sectioned partitions (bulkheads) of a ship's hull. If a hull is compromised, only the damaged section fills with water, preventing the ship from sinking.\n\n### In Software\nIsolate elements of an application into pools so that if one fails, the others will continue to function.\n\n- **Example**: Assigning a specific thread pool for database calls and a separate thread pool for external API calls. If the external API hangs, only that thread pool fills up, and database calls still work.\n\n### Benefits\n- Prevents a single failure from consuming all system resources.\n- Isolates consumer resources from each other.\n\n### Visual\n\n```mermaid\ngraph TD\n    subgraph App\n    Req1[Request A] --> Pool1[Thread Pool 1]\n    Req2[Request B] --> Pool2[Thread Pool 2]\n    Pool1 --> DB[(Database)]\n    Pool2 --> API[External API]\n    end\n    Note over Pool2: If API is slow, only Pool 2 is exhausted\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Bulkhead Pattern",
+      "Resilience",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "system-design-88",
+    "question": "What is Retry with Exponential Backoff?",
+    "answer": "**Retry with Exponential Backoff** is a strategy for handling failed requests by retrying them after a progressively longer wait time.\n\n### Why use it?\nIf a service fails due to overload, immediate retries from many clients will overload it further (thundering herd problem).\n\n### How it Works\n- Attempt 1: Wait 1s.\n- Attempt 2: Wait 2s.\n- Attempt 3: Wait 4s.\n- Attempt 4: Wait 8s.\n\n### Jitter\nTo prevent all clients from retrying at the exact same time (even with backoff), a random value (\"jitter\") is added to the wait time.\n- `wait_time = base * 2^attempt + random_jitter`.\n\n### Use Case\nHandling transient failures in network calls or distributed systems.\n\n### Visual\n\n```mermaid\ngraph LR\n    Try1[Try 1] -->|Wait 1s| Try2[Try 2]\n    Try2 -->|Wait 2s| Try3[Try 3]\n    Try3 -->|Wait 4s| Try4[Try 4]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Retry",
+      "Backoff",
+      "Resilience"
+    ]
+  },
+  {
+    "id": "system-design-89",
+    "question": "How does a Content Delivery Network (CDN) work?",
+    "answer": "A **Content Delivery Network (CDN)** is a system of distributed servers (network) that deliver web pages and other Web content to a user, based on the geographic locations of the user.\n\n### How it Works\n1. **Origin Server**: The main server where your website lives.\n2. **Edge Servers**: Servers distributed globally that cache content from the origin.\n3. **Routing**: When a user requests a file (e.g., an image), the DNS routes the request to the closest Edge server.\n4. **Cache Hit/Miss**: If the Edge server has the file, it serves it (fast). If not, it fetches it from the Origin, caches it, and serves it.\n\n### Benefits\n- **Reduced Latency**: Content is closer to the user.\n- **Reduced Origin Load**: Origin doesn't have to serve static files.\n- **Reliability**: If Origin goes down, Edge servers can still serve cached content.\n\n### Visual\n\n```mermaid\ngraph LR\n    User[User in Tokyo] -->|Requests| Edge[CDN Edge in Tokyo]\n    Edge -->|Miss| Origin[Origin Server in NY]\n    style Edge fill:#10b981,color:#fff\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "CDN",
+      "Caching",
+      "Static Assets"
+    ]
+  },
+  {
+    "id": "system-design-90",
+    "question": "What is Edge Computing?",
+    "answer": "**Edge Computing** is a distributed computing paradigm that brings computation and data storage closer to the sources of data.\n\n### Why use it?\nProcessing data in the cloud adds latency. For applications like autonomous vehicles, IoT, or real-time gaming, waiting for a response from a distant cloud server is too slow.\n\n### How it Works\nMove processing logic to the \"edge\" of the network, closer to the devices (e.g., on the CDN edge servers, or on the IoT gateway itself).\n\n### Benefits\n- **Low Latency**: Near-instantaneous response times.\n- **Bandwidth Savings**: Less data needs to be sent to the central cloud.\n- **Privacy**: Sensitive data can be processed locally without leaving the device area.\n\n### Contrast\n- **Cloud Computing**: Centralized.\n- **Edge Computing**: Decentralized, localized.\n\n### Visual\n\n```mermaid\ngraph TD\n    Cloud[Central Cloud] --> Edge[Edge Servers/CDNs]\n    Edge --> Devices[IoT / Users / Cars]\n    style Edge fill:#10b981,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Edge Computing",
+      "Cloud Computing",
+      "Latency"
+    ]
+  },
+  {
+    "id": "system-design-91",
+    "question": "Eventual Consistency vs Strong Consistency: What is the difference?",
+    "answer": "**Data Warehousing** is the process of collecting, storing, and managing data from varied sources to provide meaningful business insights. It is optimized for **OLAP (Online Analytical Processing)**.\n\n### Key Concepts\n- **OLTP vs OLAP**: OLTP is for day-to-day transactions (fast, small writes). OLAP is for analysis (complex, large reads).\n- **Star Schema**: A central fact table connected to multiple dimension tables.\n- **Snowflake Schema**: An extension of star schema where dimension tables are normalized.\n\n### Architecture\n\n```mermaid\ngraph LR\n    DB[(OLTP DBs)] -->|ETL| DW[Data Warehouse]\n    Logs[(App Logs)] -->|ETL| DW\n    SaaS[(SaaS Data)] -->|ETL| DW\n    DW --> BI[BI Tools / Analytics]\n    style DW fill:#f59e0b,color:#fff\n```\n\n### Use Case\n- Generating monthly sales reports.\n- Analyzing user behavior trends over years.",
+    "difficulty": "Easy",
+    "tags": [
+      "Consistency",
+      "Distributed Systems",
+      "CAP Theorem"
+    ]
+  },
+  {
+    "id": "system-design-92",
+    "question": "What is 'Read Your Own Writes' Consistency?",
+    "answer": "**ETL** stands for **Extract, Transform, and Load**. It is a process used to move data from multiple sources to a data warehouse.\n\n### The 3 Phases\n1. **Extract**: Read data from source systems (DBs, APIs, Logs).\n2. **Transform**: Clean, filter, aggregate, and normalize data. (e.g., converting currency, removing duplicates).\n3. **Load**: Write the transformed data into the target database (Data Warehouse).\n\n### Flow\n\n```mermaid\ngraph TD\n    A[Sources: MySQL, Logs, S3] -->|Extract| B(Staging Area)\n    B -->|Transform| C(Cleaned & Aggregated Data)\n    C -->|Load| D[(Data Warehouse)]\n    style B fill:#6366f1,color:#fff\n    style C fill:#10b981,color:#fff\n```\n\n### Modern Alternative: ELT\nWith powerful modern data warehouses (like Snowflake or BigQuery), data is loaded first and transformed inside the warehouse.",
+    "difficulty": "Medium",
+    "tags": [
+      "Consistency",
+      "Read Your Own Writes",
+      "User Experience"
+    ]
+  },
+  {
+    "id": "system-design-93",
+    "question": "What are Monotonic Reads?",
+    "answer": "Both are Big Data frameworks but they differ in processing speed and architecture.\n\n### 1. Apache Hadoop (MapReduce)\nA framework that allows for the distributed processing of large data sets across clusters of computers.\n- **Storage**: HDFS (Hadoop Distributed File System).\n- **Processing**: MapReduce (Disk-based).\n- **Pros**: Cost-effective for massive datasets, very reliable.\n- **Cons**: Slow (writes intermediate states to disk).\n\n### 2. Apache Spark\nA unified analytics engine for large-scale data processing.\n- **Processing**: In-Memory processing.\n- **Speed**: Up to 100x faster than Hadoop MapReduce.\n- **Pros**: Fast, supports streaming, machine learning, and SQL.\n- **Cons**: High memory consumption.\n\n### Comparison\n\n```mermaid\ngraph TD\n    subgraph Hadoop\n    H_In[Input] --> H_Map[Map] --> H_Disk[(Disk)] --> H_Reduce[Reduce] --> H_Out[Output]\n    end\n    subgraph Spark\n    S_In[Input] --> S_Mem[In-Memory RDD Operations] --> S_Out[Output]\n    end\n    style S_Mem fill:#10b981,color:#fff\n    style H_Disk fill:#ef4444,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Consistency",
+      "Monotonic Reads",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-94",
+    "question": "What is a Quorum in Distributed Systems?",
+    "answer": "**MapReduce** is a programming model and an associated implementation for processing and generating big data sets with a parallel, distributed algorithm on a cluster.\n\n### Phases\n1. **Map**: Filters and sorts data (e.g., grouping words by key).\n2. **Shuffle & Sort**: Orchestrates data movement between map and reduce tasks.\n3. **Reduce**: Aggregates data (e.g., summing counts).\n\n### Visualizing Word Count\n\n```mermaid\ngraph TD\n    Input[Deer, Bear, River, Car, Car, River] --> Map\n    Map -->|Key-Value| Intermediate[Deer:1, Bear:1, River:2, Car:2]\n    Intermediate --> Reduce\n    Reduce --> Output[Total Counts]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Quorum",
+      "Consistency",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "system-design-95",
+    "question": "Compare Leader-Follower vs Leaderless Replication.",
+    "answer": "A **Time Series Database (TSDB)** is optimized for handling time series data, which are sequences of data points indexed in time order.\n\n### Why use a TSDB?\n- **High Write Throughput**: Optimized for continuous streams of inserts.\n- **Time-based Queries**: Fast queries over time ranges (e.g., \"CPU usage in the last 5 mins\").\n- **Data Retention**: Automatic deletion of old data.\n- **Downsampling**: Aggregating old data to save space.\n\n### Architecture\n\n```mermaid\ngraph LR\n    M[Metrics/IoT] -->|Stream| TSDB[(TSDB)]\n    TSDB -->|Query| D[Grafana/Dashboards]\n    style TSDB fill:#06b6d4,color:#fff\n```\n\n### Examples\n- Prometheus (Metrics).\n- InfluxDB.\n- TimescaleDB (PostgreSQL extension).",
+    "difficulty": "Hard",
+    "tags": [
+      "Replication",
+      "Leader-Follower",
+      "Leaderless"
+    ]
+  },
+  {
+    "id": "system-design-96",
+    "question": "What is the Split-Brain Problem and how do you solve it?",
+    "answer": "A **Graph Database** uses graph structures for semantic queries with nodes, edges, and properties to represent and store data.\n\n### Concepts\n- **Nodes**: Entities (e.g., People, Products).\n- **Edges**: Relationships (e.g., \"Follows\", \"Bought\").\n- **Properties**: Information about nodes/edges.\n\n### Visual\n\n```mermaid\ngraph TD\n    Alice((Alice)) -->|FRIEND| Bob((Bob))\n    Alice -->|BOUGHT| P1[Laptop]\n    Bob -->|LIKES| P1\n    style Alice fill:#ec4899,color:#fff\n    style Bob fill:#a855f7,color:#fff\n```\n\n### Use Cases\n- Social Networks.\n- Fraud Detection.\n- Recommendation Engines (e.g., \"People you may know\").\n- Knowledge Graphs.",
+    "difficulty": "Hard",
+    "tags": [
+      "Split-Brain",
+      "Distributed Systems",
+      "Consensus"
+    ]
+  },
+  {
+    "id": "system-design-97",
+    "question": "Client-side vs Server-side Service Discovery: What is the difference?",
+    "answer": "**Spatial Data** represents information about the physical location and shape of geometric objects. **Spatial Indexing** is used to query this data efficiently.\n\n### Spatial Indexing Techniques\n1. **Geohash**: Divides the world into a grid. Each cell is represented by a base32 string. Longer strings = smaller areas.\n2. **Quadtree**: A tree data structure in which each internal node has exactly four children. Used to recursively subdivide space.\n3. **R-Tree**: Groups nearby objects and represents them with their minimum bounding rectangle in the next higher level of the tree.\n\n### Quadtree Visual\n\n```mermaid\ngraph TD\n    Root[World] --> Q1[NE]\n    Root --> Q2[NW]\n    Root --> Q3[SE]\n    Root --> Q4[SW]\n    Q1 --> Q1_1[City A]\n    style Root fill:#64748b,color:#fff\n```\n\n### Use Cases\n- Finding nearby drivers in Uber.\n- Finding restaurants in Google Maps.",
+    "difficulty": "Medium",
+    "tags": [
+      "Service Discovery",
+      "Microservices",
+      "Load Balancing"
+    ]
+  },
+  {
+    "id": "system-design-98",
+    "question": "What are common API Versioning Strategies?",
+    "answer": "**Full-Text Search** refers to techniques for searching a single computer-stored document or a collection in a full-text database. It is much faster than SQL `LIKE %query%`.\n\n### How it Works: The Inverted Index\nInstead of searching document by document for a word, it creates a map of words to the documents they appear in.\n\n### Visual\n\n```mermaid\ngraph LR\n    subgraph Inverted Index\n    T1[Apple] --> D1[Doc 1, Doc 3]\n    T2[Banana] --> D2[Doc 2, Doc 3]\n    end\n    style T1 fill:#ef4444,color:#fff\n    style T2 fill:#eab308,color:#fff\n```\n\n### Tech Stack\n- Elasticsearch.\n- Apache Solr.\n- Meilisearch.",
+    "difficulty": "Easy",
+    "tags": [
+      "API Design",
+      "Versioning",
+      "REST"
+    ]
+  },
+  {
+    "id": "system-design-99",
+    "question": "Compare OAuth 2.0 vs JWT.",
+    "answer": "**Fuzzy Search** or approximate string matching is the technique of finding strings that match a pattern approximately (rather than exactly).\n\n### Core Concepts\n- **Levenshtein Distance**: The number of single-character edits (insertions, deletions, or substitutions) required to change one word into another.\n- **N-Grams**: Breaking a word into smaller chunks of size $N$. E.g., \"apple\" with 2-grams: `ap, pp, pl, le`.\n\n### Use Case\n- Auto-correcting user typos in search bars (e.g., searching for \"appl\" still finds \"apple\").\n\n### Visual (Levenshtein)\n```text\nkitten -> sitten (substitution)\nsitten -> sittin (substitution)\nsittin -> sitting (insertion)\nDistance = 3\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "OAuth 2.0",
+      "JWT"
+    ]
+  },
+  {
+    "id": "system-design-100",
+    "question": "Compare Cross-Site Scripting (XSS) vs Cross-Site Request Forgery (CSRF).",
+    "answer": "Designing a system like **Google Maps** requires handling massive amounts of spatial data, routing algorithms, and high-throughput read requests.\n\n### Core Components\n1. **Spatial Indexing**: Using **Quadtree** or **Geohash** to find nearby points of interest (POIs) or drivers.\n2. **Routing Service**: Using algorithms like **Dijkstra** or **A*** on a graph of road segments to find the shortest/fastest path.\n3. **Tile Server**: Serving map images (tiles) based on zoom level and coordinates.\n4. **Data Aggregator**: Collecting real-time traffic data from active users.\n\n### High-Level Architecture\n\n```mermaid\ngraph TD\n    Client[User App] --> LB[Load Balancer]\n    LB --> TS[Tile Server]\n    LB --> RS[Routing Service]\n    LB --> POI[POI Service]\n    \n    RS --> RD[(Road Graph DB)]\n    POI --> SD[(Spatial DB/Quadtree)]\n    \n    TS --> CDN[CDN]\n    style LB fill:#6366f1,color:#fff\n```\n\n### Challenges\n- **Real-time traffic**: Processing streams of location data to update ETAs.\n- **Graph size**: The world road network is massive; must be partitioned geographically.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "XSS",
+      "CSRF"
+    ]
+  }
+]

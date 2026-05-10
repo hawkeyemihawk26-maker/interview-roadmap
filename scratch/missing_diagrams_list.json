@@ -1,0 +1,128 @@
+[
+  {
+    "index": 38,
+    "id": "dsa-39",
+    "question": "What is a Red-Black Tree?",
+    "answerLen": 745
+  },
+  {
+    "index": 57,
+    "id": "dsa-58",
+    "question": "What is Interpolation Search?",
+    "answerLen": 615
+  },
+  {
+    "index": 59,
+    "id": "dsa-60",
+    "question": "Explain Exponential Search.",
+    "answerLen": 505
+  },
+  {
+    "index": 62,
+    "id": "dsa-63",
+    "question": "Explain Strassen's Matrix Multiplication.",
+    "answerLen": 608
+  },
+  {
+    "index": 64,
+    "id": "dsa-65",
+    "question": "Explain the Longest Common Subsequence (LCS) problem.",
+    "answerLen": 517
+  },
+  {
+    "index": 66,
+    "id": "dsa-67",
+    "question": "Explain Edit Distance (Levenshtein Distance).",
+    "answerLen": 540
+  },
+  {
+    "index": 69,
+    "id": "dsa-70",
+    "question": "What is the Word Break Problem?",
+    "answerLen": 431
+  },
+  {
+    "index": 76,
+    "id": "dsa-77",
+    "question": "What is the Minimum Cost to Connect All Points?",
+    "answerLen": 616
+  },
+  {
+    "index": 78,
+    "id": "dsa-79",
+    "question": "What is the A* Search Algorithm?",
+    "answerLen": 604
+  },
+  {
+    "index": 79,
+    "id": "dsa-80",
+    "question": "What is Branch and Bound?",
+    "answerLen": 749
+  },
+  {
+    "index": 83,
+    "id": "dsa-84",
+    "question": "How is Binary Search a Divide and Conquer algorithm?",
+    "answerLen": 406
+  },
+  {
+    "index": 84,
+    "id": "dsa-85",
+    "question": "What is the Closest Pair of Points problem?",
+    "answerLen": 551
+  },
+  {
+    "index": 85,
+    "id": "dsa-86",
+    "question": "How to find the Median of two sorted arrays of different sizes?",
+    "answerLen": 453
+  },
+  {
+    "index": 87,
+    "id": "dsa-88",
+    "question": "How to solve Maximum Subarray Sum using Divide and Conquer?",
+    "answerLen": 434
+  },
+  {
+    "index": 89,
+    "id": "dsa-90",
+    "question": "How to find a Peak Element in an array?",
+    "answerLen": 459
+  },
+  {
+    "index": 92,
+    "id": "dsa-93",
+    "question": "How to solve a Sudoku puzzle using Backtracking?",
+    "answerLen": 484
+  },
+  {
+    "index": 94,
+    "id": "dsa-95",
+    "question": "Explain the Subset Sum Problem.",
+    "answerLen": 483
+  },
+  {
+    "index": 95,
+    "id": "dsa-96",
+    "question": "What is a Hamiltonian Cycle?",
+    "answerLen": 480
+  },
+  {
+    "index": 96,
+    "id": "dsa-97",
+    "question": "Explain the m-Coloring Problem.",
+    "answerLen": 516
+  },
+  {
+    "index": 97,
+    "id": "dsa-98",
+    "question": "What is the Knight's Tour Problem?",
+    "answerLen": 515
+  },
+  {
+    "index": 99,
+    "id": "dsa-100",
+    "question": "How does Graph Coloring relate to Map Coloring?",
+    "answerLen": 623
+  }
+]

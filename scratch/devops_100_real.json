@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "devops-1",
+    "question": "What is the difference between Continuous Integration, Continuous Delivery, and Continuous Deployment?",
+    "answer": "**Continuous Integration (CI)**, **Continuous Delivery (CD)**, and **Continuous Deployment** are practices that automate the software release process.\n\n### 1. Continuous Integration (CI)\nCI is the practice of frequently merging code changes into a central repository, where automated builds and tests are run.\n- **Pros**: Detects bugs early, reduces integration problems.\n- **Cons**: Requires robust automated tests.\n\n### 2. Continuous Delivery (CD)\nContinuous Delivery extends CI by automatically deploying all code changes to a testing and/or production environment after the build stage.\n- **Pros**: Code is always ready to be deployed.\n- **Cons**: Deployment to production requires manual approval.\n\n### 3. Continuous Deployment\nContinuous Deployment goes a step further than Continuous Delivery. Every change that passes all stages of your production pipeline is released to your customers.\n- **Pros**: Faster time to market.\n- **Cons**: Requires high confidence in automated tests.\n\n### Comparison Table\n| Practice | Automated Build/Test | Automated Release to Staging | Automated Release to Production |\n|---|---|---|---|\n| **CI** | Yes | No | No |\n| **Continuous Delivery** | Yes | Yes | No (Manual trigger) |\n| **Continuous Deployment** | Yes | Yes | Yes |\n\n### Workflow Diagram\n```mermaid\ngraph LR\n    Dev[Developer] -->|Commit| Git[Git Repo]\n    Git -->|Webhook| CI[CI Server]\n    CI -->|Build & Test| Test{Tests Pass?}\n    Test -->|No| Fail[Notify Dev]\n    Test -->|Yes| Artifact[Create Artifact]\n    Artifact -->|Continuous Delivery| Staging[Deploy to Staging]\n    Staging -->|Manual Approval| Prod[Deploy to Production]\n    Artifact -->|Continuous Deployment| Prod\n    style CI fill:#6366f1,color:#fff\n    style Test fill:#f59e0b,color:#fff\n    style Prod fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "devops-2",
+    "question": "How do you handle secrets in a CI/CD pipeline?",
+    "answer": "Handling secrets securely in a CI/CD pipeline is critical to prevent credential leaks.\n\n### Best Practices\n1. **Never hardcode secrets**: Use environment variables or secret management tools.\n2. **Use Secret Managers**: Tools like HashiCorp Vault, AWS Secrets Manager, or GitHub Secrets.\n3. **Mask Secrets in Logs**: Ensure that secrets are not printed in build logs.\n4. **Least Privilege**: Grant access to secrets only to the stages that need them.\n\n### Architecture with Vault\n```mermaid\ngraph TD\n    CI[CI/CD Runner] -->|1. Authenticate| Vault[HashiCorp Vault]\n    Vault -->|2. Return Token| CI\n    CI -->|3. Request Secret| Vault\n    Vault -->|4. Return Secret| CI\n    CI -->|5. Use Secret to Deploy| Cloud[Cloud Provider]\n    style Vault fill:#f59e0b,color:#fff\n    style Cloud fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "CI/CD",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-3",
+    "question": "What is a Canary Deployment?",
+    "answer": "A **Canary Deployment** is a strategy where a new version of an application is rolled out to a small subset of users before making it available to everyone.\n\n### How it Works\n1. Deploy the new version (canary) to a small percentage of instances.\n2. Route a small fraction of traffic to the canary.\n3. Monitor the canary for errors and performance issues.\n4. If successful, roll out to the rest of the infrastructure. If it fails, roll back.\n\n### Traffic Routing Diagram\n```mermaid\ngraph TD\n    LB[Load Balancer] -->|95% Traffic| V1[Version 1.0 Stable]\n    LB -->|5% Traffic| V2[Version 1.1 Canary]\n    V2 -->|Monitor| Prom[Prometheus/Metrics]\n    Prom -->|Alert if fails| Dev[DevOps Team]\n    style V2 fill:#f59e0b,color:#fff\n    style Prom fill:#6366f1,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "Deployment",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-4",
+    "question": "What is a Blue-Green Deployment?",
+    "answer": "A **Blue-Green Deployment** is a deployment strategy that utilizes two identical environments: Blue (current live version) and Green (new version).\n\n### How it Works\n1. The **Blue** environment handles all live traffic.\n2. Deploy the new version to the **Green** environment.\n3. Test the Green environment thoroughly.\n4. Switch the router/load balancer to point to Green.\n5. Keep Blue as a backup for instant rollback if needed.\n\n### Diagram\n```mermaid\ngraph TD\n    LB[Load Balancer] -->|Switch| Blue[Blue Environment V1.0]\n    LB -.->|New Target| Green[Green Environment V1.1]\n    style Blue fill:#3b82f6,color:#fff\n    style Green fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "Deployment",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-5",
+    "question": "What is a Rolling Update?",
+    "answer": "A **Rolling Update** is a deployment strategy that updates an application by replacing instances one by one or in small batches, ensuring zero downtime.\n\n### How it Works\n1. A new version of the application is deployed to a new instance.\n2. An old instance is removed.\n3. The process repeats until all instances are updated.\n\n### Diagram\n```mermaid\ngraph TD\n    subgraph Cluster\n        I1[Instance 1 V2] -->|Active| LB[Load Balancer]\n        I2[Instance 2 V1] -->|Active| LB\n        I3[Instance 3 V1] -->|Updating| LB\n    end\n    style I1 fill:#10b981,color:#fff\n    style I3 fill:#f59e0b,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Easy",
+    "tags": [
+      "Deployment",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "devops-6",
+    "question": "Explain the concept of 'Shift Left' in DevSecOps.",
+    "answer": "**Shift Left** is the practice of moving security checks, testing, and quality assurance to the earlier stages of the software development lifecycle (SDLC), rather than waiting until the end.\n\n### Benefits\n- **Early Detection**: Bugs and security flaws are found when they are easiest and cheapest to fix.\n- **Faster Feedback**: Developers get immediate feedback on their code.\n- **Better Collaboration**: Security is integrated into the development process.\n\n### SDLC Diagram\n```mermaid\ngraph LR\n    Plan --> Code\n    Code --> Build\n    Build --> Test\n    Test --> Release\n    Release --> Deploy\n    subgraph Shift Left\n        Code -->|SAST/Linter| Build\n        Build -->|SCA/Sec| Test\n    end\n    style Code fill:#f59e0b,color:#fff\n    style Build fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevSecOps",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-7",
+    "question": "What are GitHooks and how are they used in CI?",
+    "answer": "**GitHooks** are scripts that Git executes before or after events such as commit, push, and receive. They allow you to automate tasks and enforce standards locally before code reaches the remote repository.\n\n### Common Hooks\n1. **pre-commit**: Runs before a commit is created. Used for linting, running unit tests, or checking for exposed secrets.\n2. **pre-push**: Runs before code is pushed to a remote. Used to run integration tests.\n\n### Local vs Remote Diagram\n```mermaid\ngraph LR\n    Dev[Developer] -->|git commit| Hook[Pre-commit Hook]\n    Hook -->|Fail| Stop[Aborted]\n    Hook -->|Pass| LocalRepo[(Local Git)]\n    LocalRepo -->|git push| RemoteRepo[(Remote Git)]\n    RemoteRepo -->|Trigger| CI[CI Pipeline]\n    style Hook fill:#f59e0b,color:#fff\n    style CI fill:#6366f1,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "Git",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-8",
+    "question": "Difference between monolithic and distributed CI/CD pipelines.",
+    "answer": "A **Monolithic Pipeline** handles the entire application build and deployment in one sequence, while a **Distributed Pipeline** breaks the process into independent, parallelizable stages or services.\n\n### Comparison\n- **Monolithic**: Easier to set up initially, but slow for large projects and hard to scale.\n- **Distributed**: Complex to set up, but scales well for microservices and allows independent deployment of components.\n\n### Diagram\n```mermaid\ngraph TD\n    subgraph Monolithic\n        M_Code[Code] --> M_Build[Build All] --> M_Test[Test All] --> M_Deploy[Deploy All]\n    end\n    subgraph Distributed\n        D_Code[Code] --> D_S1[Build Service A] --> D_T1[Test A] --> D_Dep1[Deploy A]\n        D_Code --> D_S2[Build Service B] --> D_T2[Test B] --> D_Dep2[Deploy B]\n    end\n    style Distributed fill:#f9fafb\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "CI/CD",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "devops-9",
+    "question": "What is GitOps?",
+    "answer": "**GitOps** is an operational framework that takes DevOps best practices used for application development, such as version control, collaboration, compliance, and CI/CD, and applies them to infrastructure automation.\n\n### Key Principles\n1. **Declarative**: The entire system is described declaratively.\n2. **Version Controlled**: Git is the single source of truth.\n3. **Automated Delivery**: Changes in Git are automatically applied to the system.\n4. **Reconciliation**: Automated agents ensure the live state matches the desired state in Git.\n\n### GitOps Workflow\n```mermaid\ngraph LR\n    Dev[Developer] -->|Push| Git[Git Repo]\n    Git -->|Webhook| CI[CI Pipeline]\n    CI -->|Update Manifest| Git_Manifest[Git Manifest Repo]\n    Git_Manifest -->|Sync| Agent[GitOps Agent e.g. ArgoCD]\n    Agent -->|Reconcile| Cluster[K8s Cluster]\n    style Git fill:#f59e0b,color:#fff\n    style Agent fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "GitOps",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "devops-10",
+    "question": "How to optimize Docker builds in a CI pipeline?",
+    "answer": "Optimizing Docker builds in a CI pipeline is crucial for reducing build times and saving resources.\n\n### Strategies\n1. **Use Multi-stage Builds**: Keeps the final image small by separating build environment from runtime.\n2. **Leverage Build Cache**: Order commands in Dockerfile from least frequently changed to most frequently changed.\n3. **Use Smaller Base Images**: Prefer `alpine` or `distroless` over full OS images.\n4. **Minimize Layers**: Combine commands like `RUN apt-get update && apt-get install -y`.\n5. **Use .dockerignore**: Prevent copying unnecessary files to the build context.\n\n### Cache Optimization Diagram\n```mermaid\ngraph TD\n    A[FROM node:18] --> B[COPY package.json] --> C[RUN npm install] --> D[COPY . .] --> E[CMD node app.js]\n    style B fill:#10b981,color:#fff\n    style C fill:#10b981,color:#fff\n    style D fill:#f59e0b,color:#fff\n```\n*Green steps are cached unless package.json changes.*\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Hard",
+    "tags": [
+      "Docker",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-11",
+    "question": "What is the difference between a Docker image and a container?",
+    "answer": "A **Docker Image** is a read-only template, while a **Docker Container** is a running instance of that image.\n\n### Comparison\n- **Image**: Static, stored in a registry, contains app code, runtime, libraries, and environment variables.\n- **Container**: Dynamic, has a writable layer, has its own network and process space.\n\n### Diagram\n```mermaid\ngraph LR\n    DF[Dockerfile] -->|docker build| IMG[Image]\n    IMG -->|docker run| CNT[Container]\n    CNT -->|docker stop| STOP[Stopped Container]\n    style IMG fill:#6366f1,color:#fff\n    style CNT fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Easy",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-12",
+    "question": "How to reduce Docker image size?",
+    "answer": "Reducing Docker image size improves deployment speed and reduces storage costs.\n\n### Techniques\n1. **Use specific and small base images**: Use `python:3.9-slim` instead of `python:3.9`.\n2. **Clean up after package installation**: Run `rm -rf /var/lib/apt/lists/*` in the same layer as `apt-get install`.\n3. **Multi-stage builds**: Build the app in one stage and copy only the binary/compiled files to a smaller final stage.\n4. **Avoid installing debug tools**: Don't install `vim`, `curl` in the production image unless necessary.\n\n### Multi-stage Diagram\n```mermaid\ngraph TD\n    subgraph Build Stage\n        B_Base[Golang Base] --> B_Build[Build Binary 500MB]\n    end\n    subgraph Final Stage\n        F_Base[Alpine Base 5MB] --> F_Copy[Copy Binary]\n    end\n    B_Build -->|Copy| F_Copy\n    style F_Base fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Medium",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-13",
+    "question": "What is a multi-stage Docker build?",
+    "answer": "A **Multi-stage Build** allows you to use multiple `FROM` statements in a single Dockerfile. Each `FROM` instruction can use a different base, and each begins a new stage of the build.\n\n### Why use it?\nYou can copy artifacts from one stage to another, allowing you to leave behind everything you don't want in the final image (like compilers and build tools).\n\n### Example Structure\n```dockerfile\n# Stage 1: Build\nFROM golang:1.20 AS builder\nWORKDIR /app\nCOPY . .\nRUN go build -o myapp\n\n# Stage 2: Run\nFROM alpine:latest\nWORKDIR /app\nCOPY --from=builder /app/myapp .\nCMD [\"./myapp\"]\n```\n\n### Flow\n```mermaid\ngraph LR\n    Stage1[Stage 1: Build Image] -->|Copy Artifact| Stage2[Stage 2: Tiny Runtime Image]\n    style Stage2 fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Medium",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-14",
+    "question": "What is the difference between CMD and ENTRYPOINT in Dockerfile?",
+    "answer": "Both `CMD` and `ENTRYPOINT` specify the command that is executed when a container starts, but they behave differently when arguments are passed.\n\n### Key Differences\n- **ENTRYPOINT**: Sets the default command that cannot be easily overridden. Arguments passed to `docker run` are appended to it.\n- **CMD**: Sets default arguments that *can* be easily overridden by passing arguments to `docker run`.\n\n### Best Practice\nUse `ENTRYPOINT` for the executable and `CMD` for the default parameters.\n\n### Diagram\n```mermaid\ngraph TD\n    Sub1[ENTRYPOINT 'echo'] --> Sub2[CMD 'Hello']\n    Sub2 -->|docker run myimg| Res1[Output: Hello]\n    Sub2 -->|docker run myimg World| Res2[Output: World]\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Medium",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-15",
+    "question": "What are Docker volumes and why are they used?",
+    "answer": "**Docker Volumes** are the preferred mechanism for persisting data generated by and used by Docker containers. Since container filesystems are ephemeral, volumes allow data to survive container restarts and deletions.\n\n### Types of Mounts\n1. **Volumes**: Managed by Docker, stored in a part of the host filesystem (`/var/lib/docker/volumes/`).\n2. **Bind Mounts**: Stored anywhere on the host system. Can be modified by non-Docker processes.\n3. **tmpfs Mounts**: Stored in the host's memory only.\n\n### Diagram\n```mermaid\ngraph TD\n    Cont[Container] -->|Writes to| Vol[(Volume)]\n    Vol -->|Stored in| Host[Host OS: /var/lib/docker/...]\n    style Vol fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Easy",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-16",
+    "question": "How does Docker networking work?",
+    "answer": "Docker networking allows containers to communicate with each other, the host, and external networks.\n\n### Default Networks\n1. **Bridge**: The default network driver. If you don't specify a driver, this is the type of network you are creating.\n2. **Host**: Removes network isolation between the container and the Docker host.\n3. **None**: Disables all networking for the container.\n4. **Overlay**: Enables swarm mode routing and communication between containers on different hosts.\n\n### Bridge Network Diagram\n```mermaid\ngraph TD\n    Host[Host Machine] --> Bridge[docker0 Bridge]\n    Bridge --> C1[Container 1]\n    Bridge --> C2[Container 2]\n    C1 <-->|Communicate| C2\n    style Bridge fill:#f59e0b,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Hard",
+    "tags": [
+      "Docker",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-17",
+    "question": "What is the difference between docker run and docker exec?",
+    "answer": "The main difference is that `docker run` creates and starts a NEW container, while `docker exec` runs a command in an ALREADY RUNNING container.\n\n### Comparison\n- **docker run**: Used to start an application instance. (e.g., `docker run -d nginx`).\n- **docker exec**: Used for debugging or interacting with a running app. (e.g., `docker exec -it my_nginx bash`).\n\n### Diagram\n```mermaid\ngraph TD\n    Img[Image] -->|docker run| NewCont[New Running Container]\n    RunningCont[Running Container] -->|docker exec| Cmd[Execute Command inside]\n    style NewCont fill:#10b981,color:#fff\n    style Cmd fill:#f59e0b,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Easy",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-18",
+    "question": "Explain the Docker build cache.",
+    "answer": "The **Docker build cache** is a feature that speeds up image building by reusing layers from previous builds if the instructions and files haven't changed.\n\n### How it Works\n- Docker checks if it already has a layer generated by a specific instruction.\n- For `COPY` and `ADD`, it checks file checksums.\n- If a layer is modified, all subsequent layers are invalidated and rebuilt.\n\n### Optimization Tip\nPlace instructions that change frequently (like `COPY . .`) as late as possible in the Dockerfile.\n\n### Diagram\n```mermaid\ngraph TD\n    Step1[FROM alpine] -->|Cached| Step2[RUN apk add python3]\n    Step2 -->|Cached| Step3[COPY package.json .]\n    Step3 -->|File Changed!| Step4[RUN npm install]\n    Step4 -->|Rebuilt| Step5[COPY . .]\n    style Step4 fill:#ef4444,color:#fff\n    style Step5 fill:#ef4444,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Medium",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-19",
+    "question": "How to secure Docker containers in production?",
+    "answer": "Securing Docker containers requires a multi-layered approach across the image, runtime, and host.\n\n### Best Practices\n1. **Run as non-root**: Never run containers as root user in production.\n2. **Scan Images**: Use tools like Trivy or Snyk to find vulnerabilities in base images.\n3. **Limit Resources**: Use `--memory` and `--cpus` to prevent DoS attacks.\n4. **Read-Only Filesystem**: Run with `--read-only` flag if possible.\n5. **Disable inter-container communication**: On the default bridge network, all containers can talk to each other. Use custom networks.\n\n### Security Layers\n```mermaid\ngraph TD\n    Host[Secure Host OS] --> Runtime[Secure Runtime e.g. Seccomp, AppArmor]\n    Runtime --> Image[Secure Image e.g. No Root, Scanned]\n    style Image fill:#10b981,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Hard",
+    "tags": [
+      "Docker",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-20",
+    "question": "What is Docker Compose and when should it be used?",
+    "answer": "**Docker Compose** is a tool for defining and running multi-container Docker applications. It uses a YAML file to configure your application's services, networks, and volumes.\n\n### When to use it?\n- **Development environments**: Spin up a full stack (app, db, cache) with a single command (`docker-compose up`).\n- **Testing**: Isolate testing environments.\n- **Not recommended for production**: For production orchestration, use Kubernetes or Docker Swarm.\n\n### Architecture\n```mermaid\ngraph TD\n    YAML[docker-compose.yml] -->|Reads| Compose[Docker Compose CLI]\n    Compose -->|Creates| Web[Web Container]\n    Compose -->|Creates| DB[Database Container]\n    Compose -->|Creates| Net[Custom Network]\n    Web -->|Talks to| DB\n    style Compose fill:#6366f1,color:#fff\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Easy",
+    "tags": [
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-21",
+    "question": "What is the difference between a Pod and a Container in Kubernetes?",
+    "answer": "While they are related, a **Pod** and a **Container** are distinct concepts in Kubernetes.\\n\\n### 1. Container\\nA container is a lightweight, standalone, executable package that includes everything needed to run a piece of software (code, runtime, tools, libraries, settings).\\n\\n### 2. Pod\\nA Pod is the smallest deployable unit in Kubernetes. It represents a single instance of a running process in your cluster. A Pod can contain **one or more containers**.\\n\\n### Key Differences\\n- **Isolation**: Containers are isolated from each other. Containers inside a Pod share the same network namespace (IP and ports) and storage volumes.\\n- **Lifecycle**: Pods are ephemeral. If a Pod dies, it is replaced by a new one with a new IP. Containers inside the Pod share the Pod's lifecycle.\\n- **Communication**: Containers in the same Pod can communicate via `localhost`.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Pod [Pod IP: 10.244.1.5]\\n        C1[Container 1: Web App] -->|localhost:8080| C2[Container 2: Log Mutator]\\n        Vol[(Shared Volume)] -->C1\\n        Vol --> C2\\n    end\\n    style Pod fill:#e0f2fe,stroke:#0369a1\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Easy",
+    "tags": [
+      "Kubernetes",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "devops-22",
+    "question": "Explain Kubernetes Architecture (Control Plane vs Worker Nodes).",
+    "answer": "Kubernetes follows a master-worker architecture. It is divided into two main parts: the **Control Plane** and **Worker Nodes**.\\n\\n### 1. Control Plane (Master)\\nThe Control Plane makes global decisions about the cluster (e.g., scheduling), and detects and responds to cluster events.\\n- **API Server**: The front end for the control plane. It exposes the Kubernetes API.\\n- **etcd**: Consistent and highly-available key value store used as Kubernetes' backing store for all cluster data.\\n- **Scheduler**: Watches for newly created Pods with no assigned node, and selects a node for them to run on.\\n- **Controller Manager**: Runs controller processes (e.g., Node Controller, Job Controller).\\n\\n### 2. Worker Nodes\\nWorker nodes maintain running pods and provide the Kubernetes runtime environment.\\n- **Kubelet**: An agent that runs on each node in the cluster. It makes sure that containers are running in a Pod.\\n- **Kube-proxy**: A network proxy that runs on each node in your cluster, maintaining network rules.\\n- **Container Runtime**: The software responsible for running containers (e.g., Docker, containerd).\\n\\n### Architecture Diagram\\n```mermaid\\ngraph TD\\n    subgraph Control Plane\\n        API[API Server] --> etcd[(etcd)]\\n        API --> Sch[Scheduler]\\n        API --> CM[Controller Manager]\\n    end\\n    subgraph Worker Node\\n        Kub[Kubelet] --> API\\n        KP[Kube-proxy]\\n        CR[Container Runtime] --> Kub\\n    end\\n    UI[kubectl / Client] --> API\\n    style Control Plane fill:#fef3c7,stroke:#d97706\\n    style Worker Node fill:#e0f2fe,stroke:#0369a1\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "devops-23",
+    "question": "What are the different types of Services in Kubernetes?",
+    "answer": "A Kubernetes Service is an abstract way to expose an application running on a set of Pods as a network service.\\n\\n### Types of Services\\n1. **ClusterIP (Default)**: Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable from within the cluster.\\n2. **NodePort**: Exposes the Service on each Node's IP at a static port (the NodePort). You can contact the NodePort Service, from outside the cluster, by requesting `<NodeIP>:<NodePort>`.\\n3. **LoadBalancer**: Exposes the Service externally using a cloud provider's load balancer.\\n4. **ExternalName**: Maps the Service to the contents of the `externalName` field (e.g., `foo.bar.example.com`), by returning a CNAME record.\\n\\n### Comparison Table\\n| Type | Reachability | Use Case |\\n|---|---|---|\\n| **ClusterIP** | Internal Only | Internal microservices communication |\\n| **NodePort** | External | Development/Testing, simple external access |\\n| **LoadBalancer** | External | Production traffic on Cloud Providers |\\n| **ExternalName** | External | Mapping to external services (e.g., databases) |\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Client[External Client] -->|Traffic| LB[Load Balancer]\\n    LB -->|Port 80| NP[NodePort 30000]\\n    NP -->|TargetPort| CIP[ClusterIP]\\n    CIP -->|Port| Pod[Pods]\\n    style LB fill:#10b981,color:#fff\\n    style CIP fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-24",
+    "question": "How does Ingress differ from a NodePort Service?",
+    "answer": "While both allow external traffic into the cluster, they operate at different layers and scale differently.\\n\\n### NodePort\\n- **Layer**: L4 (Transport Layer).\\n- **Function**: Opens a specific port on all nodes. Traffic is forwarded to the service.\\n- **Limitation**: Hard to manage many services (requires many ports), no URL routing, no SSL termination at the service level.\\n\\n### Ingress\\n- **Layer**: L7 (Application Layer).\\n- **Function**: Sits in front of multiple services and acts as a 'smart router' or entry point.\\n- **Features**: URL-based routing (e.g., `/api` -> service A, `/web` -> service B), SSL/TLS termination, name-based virtual hosting.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Client[Client] -->|HTTP/HTTPS| Ing[Ingress Controller]\\n    Ing -->|/api| SvcA[Service A]\\n    Ing -->|/web| SvcB[Service B]\\n    SvcA --> PodA[Pods A]\\n    SvcB --> PodB[Pods B]\\n    style Ing fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-25",
+    "question": "Explain the difference between ConfigMaps and Secrets.",
+    "answer": "Both are used to inject configuration data into pods, but they handle sensitivity differently.\\n\\n### ConfigMap\\n- **Purpose**: Used to store non-confidential data in key-value pairs.\\n- **Use Case**: Application configuration files, environment variables, command-line arguments.\\n- **Security**: Stored in plain text.\\n\\n### Secret\\n- **Purpose**: Used to store sensitive data.\\n- **Use Case**: Passwords, OAuth tokens, SSH keys.\\n- **Security**: Stored as base64 encoded strings (not encrypted by default in etcd unless configured).\\n\\n### Consumption Methods\\nBoth can be consumed as: 1. Environment variables, 2. Files in a volume.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Cluster\\n        CM[ConfigMap: APP_COLOR=blue] -->|Inject| Pod[Pod]\\n        Sec[Secret: DB_PASS=base64] -->|Inject| Pod\\n    end\\n    style Sec fill:#ef4444,color:#fff\\n    style CM fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Easy",
+    "tags": [
+      "Kubernetes",
+      "Configuration"
+    ]
+  },
+  {
+    "id": "devops-26",
+    "question": "What is a PersistentVolume (PV) and PersistentVolumeClaim (PVC)?",
+    "answer": "Kubernetes separates storage administration from storage consumption using **PV** and **PVC**.\\n\\n### 1. PersistentVolume (PV)\\nA piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes. It is a resource in the cluster just like a node is a cluster resource.\\n\\n### 2. PersistentVolumeClaim (PVC)\\nA request for storage by a user. It is similar to a Pod. Pods consume node resources and PVCs consume PV resources.\\n\\n### Workflow\\n1. Admin creates a PV (or it's created dynamically).\\n2. Developer creates a PVC requesting a specific size and access mode.\\n3. Kubernetes binds the PVC to a suitable PV.\\n4. Pod uses the PVC as a volume.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Pod[Pod] -->|Uses| PVC[PVC]\\n    PVC -->|Binds to| PV[PV]\\n    PV -->|Points to| Disk[(Cloud Disk / NFS)]\\n    style PV fill:#10b981,color:#fff\\n    style PVC fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Storage"
+    ]
+  },
+  {
+    "id": "devops-27",
+    "question": "Difference between Deployment and StatefulSet.",
+    "answer": "Both manage pods based on a spec, but they are designed for different types of applications.\\n\\n### Deployment\\n- **Use Case**: Stateless applications (e.g., web servers).\\n- **Pod Identity**: Pods are interchangeable and have random names (e.g., `web-ab12cd`).\\n- **Storage**: Usually share the same volume or have no state.\\n\\n### StatefulSet\\n- **Use Case**: Stateful applications (e.g., databases like MySQL, MongoDB, Kafka).\\n- **Pod Identity**: Pods have unique, persistent IDs (e.g., `db-0`, `db-1`). They are created and deleted in order.\\n- **Storage**: Each pod gets its own dedicated volume that persists across pod rescheduling.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Deployment\\n        P1[app-random1] <--> P2[app-random2]\\n    end\\n    subgraph StatefulSet\\n        S1[db-0] --> S2[db-1] --> S3[db-2]\\n        S1 --> V1[(Vol 0)]\\n        S2 --> V2[(Vol 1)]\\n        S3 --> V3[(Vol 2)]\\n    end\\n    style StatefulSet fill:#fef3c7,stroke:#d97706\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Workloads"
+    ]
+  },
+  {
+    "id": "devops-28",
+    "question": "What is a DaemonSet and when would you use it?",
+    "answer": "A **DaemonSet** ensures that all (or some) Nodes run a copy of a Pod.\\n\\n### Use Cases\\n1. **Cluster Storage Daemons**: Running `ceph`, `glusterd` on each node.\\n2. **Logs Collection Daemons**: Running `fluentd` or `logstash` on every node to collect logs.\\n3. **Node Monitoring Daemons**: Running Prometheus Node Exporter, `collectd`, Datadog agent on every node.\\n\\n### Behavior\\nAs nodes are added to the cluster, Pods are added to them. As nodes are removed from the cluster, those Pods are garbage collected.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Node 1\\n        P1[App Pod] --X DS1[DaemonSet Pod: Logs]\\n    end\\n    subgraph Node 2\\n        P2[App Pod] --X DS2[DaemonSet Pod: Logs]\\n    end\\n    subgraph Node 3\\n        P3[App Pod] --X DS3[DaemonSet Pod: Logs]\\n    end\\n    style DS1 fill:#ef4444,color:#fff\\n    style DS2 fill:#ef4444,color:#fff\\n    style DS3 fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Workloads"
+    ]
+  },
+  {
+    "id": "devops-29",
+    "question": "How do Liveness, Readiness, and Startup probes work?",
+    "answer": "Probes are used to check the health of containers in a Pod.\\n\\n### 1. Liveness Probe\\n- **Purpose**: Checks if the container is alive. If it fails, Kubernetes kills the container and starts a new one (based on restart policy).\\n- **Use Case**: Catching deadlocks where the app is running but cannot make progress.\\n\\n### 2. Readiness Probe\\n- **Purpose**: Checks if the container is ready to respond to requests. If it fails, the endpoints controller removes the Pod's IP address from all Services.\\n- **Use Case**: App is loading large data or warming up cache and shouldn't receive traffic yet.\\n\\n### 3. Startup Probe\\n- **Purpose**: Checks if the application within the container is started. All other probes are disabled until it succeeds.\\n- **Use Case**: Slow-starting legacy applications.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Start[Container Start] --> SP{Startup Probe}\\n    SP -->|Fail| Kill[Kill Container]\\n    SP -->|Pass| Run[Running]\\n    Run --> LP{Liveness Probe}\\n    LP -->|Fail| Kill\\n    Run --> RP{Readiness Probe}\\n    RP -->|Fail| NoTraffic[Remove from Service]\\n    RP -->|Pass| Traffic[Receive Traffic]\\n    style SP fill:#f59e0b,color:#fff\\n    style LP fill:#ef4444,color:#fff\\n    style RP fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Health Checks"
+    ]
+  },
+  {
+    "id": "devops-30",
+    "question": "Explain Taints, Tolerations, and Node Affinity.",
+    "answer": "These features allow you to control which pods get scheduled on which nodes.\\n\\n### 1. Taints\\nApplied to **Nodes**. They repel pods. A node with a taint will not accept pods that do not tolerate that taint.\\n\\n### 2. Tolerations\\nApplied to **Pods**. They allow (but do not require) the pods to schedule on nodes with matching taints.\\n\\n### 3. Node Affinity\\nA property of **Pods** that attracts them to a set of nodes (either as a hard or soft preference). It is similar to `nodeSelector` but more expressive.\\n\\n### Summary\\n- **Taints/Tolerations**: Used to keep pods *away* from nodes.\\n- **Affinity**: Used to attract pods *to* nodes.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Pod1[Pod: No Toleration] -->|Rejected| Node1[Node: Tainted]\\n    Pod2[Pod: Has Toleration] -->|Allowed| Node1\\n    Pod3[Pod: Affinity=Blue] -->|Attracted| Node2[Node: Label=Blue]\\n    style Node1 fill:#ef4444,color:#fff\\n    style Node2 fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Scheduling"
+    ]
+  },
+  {
+    "id": "devops-31",
+    "question": "What is the role of etcd in Kubernetes?",
+    "answer": "**etcd** is a consistent and highly-available key-value store used as Kubernetes' backing store for all cluster data.\\n\\n### Key Functions\\n1. **Single Source of Truth**: It stores the entire state of the cluster (configs, secrets, running pods, etc.).\\n2. **Consistency**: Uses the Raft consensus algorithm to ensure all nodes agree on the state.\\n3. **Watch Mechanism**: Allows components like the API Server to watch for changes and react (e.g., schedule a pod when a deployment is created).\\n\\n### Crucial Note\\nIf etcd is lost, the cluster state is lost. Regular backups of etcd are critical for disaster recovery.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    API[API Server] <-->|Write/Read| etcd[(etcd)]\\n    Sch[Scheduler] --> API\\n    CM[Controller Manager] --> API\\n    style etcd fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "devops-32",
+    "question": "How does the Horizontal Pod Autoscaler (HPA) work?",
+    "answer": "The **HPA** automatically scales the number of Pods in a replication controller, deployment, replica set, or stateful set based on observed CPU utilization (or custom metrics).\\n\\n### How it Works\\n1. HPA queries the Metrics Server for resource usage.\\n2. It calculates the desired number of replicas using a formula: `desiredReplicas = ceil[currentReplicas * ( currentMetricValue / desiredMetricValue )]`.\\n3. It updates the replica count in the target resource (e.g., Deployment).\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    MS[Metrics Server] -->|1. Usage Data| HPA[HPA Controller]\\n    HPA -->|2. Scale Decision| Dep[Deployment]\\n    Dep -->|3. Create/Delete| Pods[Pods]\\n    style HPA fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Scaling"
+    ]
+  },
+  {
+    "id": "devops-33",
+    "question": "What are Network Policies in Kubernetes?",
+    "answer": "By default, pods are non-isolated; they accept traffic from any source. **Network Policies** allow you to control traffic flow at the IP address or port level, similar to a firewall.\\n\\n### Key Concepts\\n- **Isolation**: Pods become isolated when a NetworkPolicy selects them.\\n- **Selectors**: Use label selectors to identify source/destination pods.\\n- **Policy Types**: Ingress (incoming) and Egress (outgoing).\\n\\n### Requirement\\nYou must use a networking solution (CNI) that supports NetworkPolicy (e.g., Calico, Cilium). Flannel does NOT support NetworkPolicy.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Allowed\\n        PodA[Web Pod] -->|Allowed| PodB[DB Pod]\\n    end\\n    subgraph Denied\\n        PodC[Stranger Pod] -.-X|Blocked by Policy| PodB\\n    end\\n    style PodB fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Security",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-34",
+    "question": "Explain RBAC (Role-Based Access Control) in Kubernetes.",
+    "answer": "**RBAC** is a method of regulating access to computer or network resources based on the roles of individual users within an enterprise.\\n\\n### Key Resources\\n1. **Role**: Rules that represent a set of permissions within a namespace.\\n2. **ClusterRole**: Same as Role, but cluster-wide.\\n3. **RoleBinding**: Grants the permissions defined in a role to a user or set of users within a namespace.\\n4. **ClusterRoleBinding**: Grants access cluster-wide.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    User[User / ServiceAccount] -->|Bound by| RB[RoleBinding]\\n    RB -->|Grants| Role[Role: read pods]\\n    style Role fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-35",
+    "question": "What is Helm and how does it help in Kubernetes?",
+    "answer": "**Helm** is a package manager for Kubernetes. It helps you manage Kubernetes applications through **Charts**.\\n\\n### Why use Helm?\\n- **Manage Complexity**: Charts define, install, and upgrade even the most complex K8s apps.\\n- **Easy Updates**: Take the pain out of updates with in-place upgrades and custom hooks.\\n- **Sharing**: Charts are easy to version, share, and host on public or private servers.\\n- **Rollbacks**: Use `helm rollback` to easily roll back to a previous release.\\n\\n### Components\\n- **Chart**: A bundle of information necessary to create an instance of a Kubernetes application.\\n- **Release**: A running instance of a chart with a specific config.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    HelmCLI[Helm CLI] -->|helm install| Cluster[K8s Cluster]\\n    HelmCLI -->|Fetches| Repo[Helm Chart Repository]\\n    style HelmCLI fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Tools"
+    ]
+  },
+  {
+    "id": "devops-36",
+    "question": "Difference between a Job and a CronJob in Kubernetes.",
+    "answer": "Both are used for running short-lived tasks to completion, but they differ in execution timing.\\n\\n### Job\\n- **Purpose**: Creates one or more Pods and ensures that a specified number of them successfully terminate.\\n- **Use Case**: Database migrations, batch processing, backups (one-off).\\n\\n### CronJob\\n- **Purpose**: Manages Jobs on a time-based schedule.\\n- **Use Case**: Nightly backups, sending automated emails, cleanup tasks.\\n- **Format**: Uses standard cron format (e.g., `0 * * * *`).\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    CJ[CronJob] -->|Creates at schedule| J[Job]\\n    J -->|Creates| P[Pod]\\n    P -->|Completes| Success[Succeeded]\\n    style CJ fill:#f59e0b,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Easy",
+    "tags": [
+      "Kubernetes",
+      "Workloads"
+    ]
+  },
+  {
+    "id": "devops-37",
+    "question": "What is the difference between Resource Requests and Limits?",
+    "answer": "Kubernetes allows you to specify how much CPU and memory a container needs and can use.\\n\\n### Requests\\n- **Definition**: The minimum amount of resources guaranteed to the container.\\n- **Use**: The scheduler uses requests to decide which node to place the Pod on.\\n\\n### Limits\\n- **Definition**: The maximum amount of resources a container can use.\\n- **Behavior**: If a container exceeds its memory limit, it is OOM (Out of Memory) killed. If it exceeds CPU limit, it is throttled.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Node Resources\\n        direction TB\\n        L[Limit: 1GB] --- R[Request: 500MB] --- G[Guaranteed]\\n    end\\n    style L fill:#ef4444,color:#fff\\n    style R fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Resource Management"
+    ]
+  },
+  {
+    "id": "devops-38",
+    "question": "How does Kube-proxy work?",
+    "answer": "**Kube-proxy** is a network proxy that runs on each node in your cluster. It maintains network rules on nodes. These network rules allow network communication to your Pods from network sessions inside or outside of your cluster.\\n\\n### Modes\\n1. **iptables mode**: Default mode. It installs iptables rules to trap traffic to Service IPs and redirect it to Pods.\\n2. **IPVS mode**: Better performance for large clusters. Uses Linux Virtual Server.\\n3. **Userspace mode**: Legacy mode, slow.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Client[Client] -->|To Service IP| Node[Node]\\n    Node -->|Iptables Rules| Pod[Target Pod]\\n    style Node fill:#fef3c7,stroke:#d97706\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-39",
+    "question": "What is a CNI (Container Network Interface) in Kubernetes?",
+    "answer": "Kubernetes does not provide a default network implementation. Instead, it defines a specification called **CNI** that networking plugins must implement.\\n\\n### Role of CNI\\n1. Assigns IP addresses to Pods.\\n2. Enables communication between Pods on the same node and across different nodes.\\n3. (Optionally) Implements Network Policies.\\n\\n### Common CNI Plugins\\n- **Flannel**: Simple, easy to set up, no network policy support.\\n- **Calico**: High performance, supports network policies.\\n- **Cilium**: Uses eBPF, high performance, security focused.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    PodA[Pod A on Node 1] -->|Overlay Network| CNI[CNI Plugin] --> PodB[Pod B on Node 2]\\n    style CNI fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kubernetes",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-40",
+    "question": "Explain the Pod Lifecycle in Kubernetes.",
+    "answer": "Pods follow a defined lifecycle, starting in the `Pending` phase, moving through `Running` if at least one primary container starts OK, and then either `Succeeded` or `Failed` depending on how the containers in the Pod terminated.\\n\\n### Phases\\n1. **Pending**: The Pod has been accepted by the cluster, but one or more of the containers has not been set up and made ready to run.\\n2. **Running**: The Pod has been bound to a node, and all of the containers have been created. At least one container is still running, or is in the process of starting or restarting.\\n3. **Succeeded**: All containers in the Pod have terminated in success, and will not be restarted.\\n4. **Failed**: All containers in the Pod have terminated, and at least one container has terminated in failure.\\n5. **Unknown**: For some reason the state of the Pod cannot be obtained.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Pending[Pending] --> Running[Running]\\n    Running --> Succeeded[Succeeded]\\n    Running --> Failed[Failed]\\n    style Pending fill:#f59e0b,color:#fff\\n    style Running fill:#10b981,color:#fff\\n    style Succeeded fill:#3b82f6,color:#fff\\n    style Failed fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kubernetes",
+      "Lifecycle"
+    ]
+  },
+  {
+    "id": "devops-41",
+    "question": "What is CI/CD and why is it important?",
+    "answer": "**CI/CD** stands for Continuous Integration and Continuous Delivery (or Deployment). It is a method to frequently deliver apps to customers by introducing automation into the stages of app development.\\n\\n### 1. Continuous Integration (CI)\\nDevelopers frequently merge their code changes into a central repository. Automated builds and tests are run to ensure the code is valid and doesn't break existing functionality.\\n\\n### 2. Continuous Delivery (CD)\\nAutomatically prepares the code for a release to production. It ensures that the code is always in a deployable state.\\n\\n### 3. Continuous Deployment (CD)\\nGoes a step further than Continuous Delivery. Every change that passes all stages of your production pipeline is released to your customers automatically.\\n\\n### Why it's Important\\n- **Faster Time to Market**: Features reach users quicker.\\n- **Reduced Risk**: Smaller changes are easier to test and debug.\\n- **Higher Quality**: Automated tests catch bugs early.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Code[Code] -->|Commit| CI[Continuous Integration]\\n    CI -->|Build & Test| CD1[Continuous Delivery]\\n    CD1 -->|Manual Approval| Prod1[Staging/Prod]\\n    CD1 -->|Auto Deploy| CD2[Continuous Deployment]\\n    CD2 -->|Auto| Prod2[Production]\\n    style CI fill:#10b981,color:#fff\\n    style CD1 fill:#3b82f6,color:#fff\\n    style CD2 fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD",
+      "DevOps Concepts"
+    ]
+  },
+  {
+    "id": "devops-42",
+    "question": "Difference between Continuous Delivery and Continuous Deployment.",
+    "answer": "While both share the acronym 'CD', they represent different levels of automation.\\n\\n### Continuous Delivery\\n- **Automation**: Automates the entire release process up to the deployment to production.\\n- **Human Intervention**: Requires a **manual approval** or trigger to actually deploy to production.\\n- **Goal**: Ensure the code is always *ready* to be deployed.\\n\\n### Continuous Deployment\\n- **Automation**: Automates the entire process, including the deployment to production.\\n- **Human Intervention**: **No manual intervention** is required after code commit (if tests pass).\\n- **Goal**: Get changes to users as fast as possible.\\n\\n### Comparison Table\\n| Feature | Continuous Delivery | Continuous Deployment |\\n|---|---|---|\\n| **Prod Deploy** | Manual Trigger | Automated |\\n| **Risk** | Lower (human check) | Higher (fully automated) |\\n| **Speed** | Fast | Fastest |\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Commit[Code Commit] --> Test[Automated Tests]\\n    Test --> Build[Build Artifact]\\n    Build --> Staging[Deploy to Staging]\\n    Staging -->|Manual Click| Prod1[Production: Delivery]\\n    Staging -->|Auto| Prod2[Production: Deployment]\\n    style Prod1 fill:#f59e0b,color:#fff\\n    style Prod2 fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "DevOps Concepts"
+    ]
+  },
+  {
+    "id": "devops-43",
+    "question": "What is a CI/CD Pipeline?",
+    "answer": "A **CI/CD Pipeline** is a series of automated steps that a software change goes through from source code to production.\\n\\n### Typical Stages\\n1. **Source**: Triggered by a code commit or pull request.\\n2. **Build**: Code is compiled, dependencies are fetched, and artifacts (like Docker images) are created.\\n3. **Test**: Unit tests, integration tests, and security scans are executed.\\n4. **Deploy**: The artifact is deployed to staging and then production environments.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Source[Source] --> Build[Build] --> Test[Test] --> Deploy[Deploy]\\n    style Source fill:#f59e0b,color:#fff\\n    style Build fill:#3b82f6,color:#fff\\n    style Test fill:#10b981,color:#fff\\n    style Deploy fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-44",
+    "question": "Jenkins vs GitLab CI vs GitHub Actions.",
+    "answer": "These are three of the most popular CI/CD tools, each with its own strengths.\\n\\n### 1. Jenkins\\n- **Type**: Self-hosted, open-source.\\n- **Pros**: Highly extensible with thousands of plugins, very mature.\\n- **Cons**: Requires management overhead, complex setup (Groovy pipelines).\\n\\n### 2. GitLab CI\\n- **Type**: Integrated with GitLab (Git repo + CI/CD).\\n- **Pros**: Built-in, YAML-based configuration, great auto-DevOps features.\\n- **Cons**: Tied to GitLab ecosystem.\\n\\n### 3. GitHub Actions\\n- **Type**: Integrated with GitHub.\\n- **Pros**: Huge marketplace of reusable actions, cloud-hosted runners, native GitHub integration.\\n- **Cons**: Can get expensive with high usage if not using self-hosted runners.\\n\\n### Comparison\\n| Feature | Jenkins | GitLab CI | GitHub Actions |\\n|---|---|---|---|\\n| **Hosting** | Self-hosted | Cloud / Self | Cloud / Self |\\n| **Config** | UI / Groovy | YAML | YAML |\\n| **Integration** | Plugin-based | Native | Native |\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Developer[Developer] -->|Pushes Code| Repo[Repository]\\n    Repo -->|Triggers| CI[CI/CD Tool]\\n    subgraph Tools\\n        CI --> J[Jenkins]\\n        CI --> GL[GitLab CI]\\n        CI --> GHA[GitHub Actions]\\n    end\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Tools"
+    ]
+  },
+  {
+    "id": "devops-45",
+    "question": "What are Artifacts in CI/CD?",
+    "answer": "An **Artifact** is a file or set of files produced during the build stage of a CI/CD pipeline that is used in subsequent stages or saved for later use.\\n\\n### Examples\\n- **Compiled Code**: `.jar`, `.dll`, `.exe` files.\\n- **Packages**: npm packages, Python wheels, Debian packages.\\n- **Images**: Docker images stored in a registry.\\n- **Reports**: Test results, coverage reports, security scan reports.\\n\\n### Why they are important\\nThey ensure that the **exact same code** that was tested is the one being deployed to production, preventing 'it works on my machine' or 'different build' issues.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Source[Source Code] -->|Build Stage| Artifact[(Artifact: Docker Image)]\\n    Artifact -->|Test Stage| Test[Run Tests on Image]\\n    Artifact -->|Deploy Stage| Deploy[Deploy Image to K8s]\\n    style Artifact fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-46",
+    "question": "Explain the concept of 'Build Once, Deploy Many'.",
+    "answer": "**'Build Once, Deploy Many'** is a core principle of CI/CD where you compile and package your application only once at the beginning of the pipeline and then promote that same artifact through various environments (Dev, QA, Staging, Prod).\\n\\n### Why do this?\\n- **Consistency**: Guarantees that what you tested in QA is exactly what runs in Prod.\\n- **Speed**: Saves time by not rebuilding the app for every environment.\\n- **Reliability**: Eliminates environmental differences during the build process.\\n\\n### How to handle environment differences?\\nUse **Environment Variables** or externalized configuration (like Kubernetes ConfigMaps) to inject environment-specific settings (e.g., database URLs) into the immutable artifact at runtime.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Build[Build Artifact] --> QA[Deploy to QA]\\n    QA --> Stage[Deploy to Staging]\\n    Stage --> Prod[Deploy to Prod]\\n    Config[(Env Config)] --> QA\\n    Config --> Stage\\n    Config --> Prod\\n    style Build fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Best Practices"
+    ]
+  },
+  {
+    "id": "devops-47",
+    "question": "What is GitOps?",
+    "answer": "**GitOps** is an operational framework that takes DevOps best practices used for application development, such as version control, collaboration, compliance, and CI/CD, and applies them to infrastructure automation.\\n\\n### Core Principles\\n1. **Declarative**: The entire system is described declaratively (e.g., Kubernetes manifests).\\n2. **Git as Single Source of Truth**: The desired state of the system is stored in Git.\\n3. **Automated Delivery**: Changes to Git are automatically applied to the system.\\n4. **Reconciliation**: Software agents (like ArgoCD or Flux) continuously ensure the actual state matches the desired state in Git.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Dev[Developer] -->|Git Push| Git[Git Repository]\\n    Git -->|Webhook| Argo[ArgoCD / Flux]\\n    Argo -->|Syncs| K8s[Kubernetes Cluster]\\n    Argo -->|Alerts if| Drift[State Drift]\\n    style Argo fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "CI/CD",
+      "GitOps",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "devops-48",
+    "question": "Blue-Green Deployment vs Canary Deployment.",
+    "answer": "These are two popular deployment strategies used to reduce downtime and risk when releasing new software.\\n\\n### Blue-Green Deployment\\n- **How it works**: You maintain two identical environments. One is active (Blue) and one is idle (Green). You deploy the new version to Green, test it, and then switch the router/load balancer to point to Green. Green becomes the new Blue.\\n- **Pros**: Zero downtime, instant rollback by switching back.\\n- **Cons**: Doubles the resource cost.\\n\\n### Canary Deployment\\n- **How it works**: You roll out the new version to a small subset of users or servers first (the 'canary'). If it performs well, you gradually roll it out to the rest of the infrastructure.\\n- **Pros**: Tests new code with real production traffic on a small scale. Low blast radius.\\n- **Cons**: Complex to manage traffic routing and monitoring.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Blue-Green\\n        Router1[Router] -->|100%| Blue[Blue: v1]\\n        Router1 -.-X|0%| Green[Green: v2]\\n    end\\n    subgraph Canary\\n        Router2[Router] -->|95%| V1[v1 Prod]\\n        Router2 -->|5%| V2[v2 Canary]\\n    end\\n    style Green fill:#10b981,color:#fff\\n    style V2 fill:#f59e0b,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "CI/CD",
+      "Deployment Strategies"
+    ]
+  },
+  {
+    "id": "devops-49",
+    "question": "What is a Webhook?",
+    "answer": "A **Webhook** is a way for an app to provide other applications with real-time information. It delivers data to other applications as it happens, meaning you get data immediately.\\n\\n### How it works in CI/CD\\n1. You make a git commit and push it to GitHub.\\n2. GitHub detects the event.\\n3. GitHub sends an HTTP POST request to a configured URL (e.g., your Jenkins server).\\n4. Jenkins receives the request and starts the CI/CD pipeline.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Git[GitHub] -->|HTTP POST: Push Event| CI[Jenkins / CI Tool]\\n    CI -->|Starts| Build[Build Pipeline]\\n    style Git fill:#333,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD",
+      "Networking"
+    ]
+  },
+  {
+    "id": "devops-50",
+    "question": "How do you handle secrets in CI/CD pipelines?",
+    "answer": "Handling secrets (passwords, API keys, certificates) securely in CI/CD is critical to prevent data leaks.\\n\\n### Best Practices\\n1. **Never Hardcode**: Never store secrets in plain text in your Git repository.\\n2. **Use CI/CD Variables**: Most tools (GitHub Actions, GitLab) allow you to define masked/protected variables that are injected at runtime.\\n3. **Use External Vaults**: For enterprise security, fetch secrets dynamically during the build from a tool like **HashiCorp Vault**, AWS Secrets Manager, or Azure Key Vault.\\n4. **Rotate Secrets**: Regularly change passwords and keys.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    CI[CI Pipeline] -->|Fetch at Runtime| Vault[HashiCorp Vault]\\n    Vault -->|Return Secret| CI\\n    CI -->|Use in| Deploy[Deployment]\\n    style Vault fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "CI/CD",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-51",
+    "question": "What is the role of automated testing in CI/CD?",
+    "answer": "Automated testing is the **heart** of a CI/CD pipeline. Without it, CI/CD becomes just a fast way to ship bugs to production.\\n\\n### Roles\\n- **Gatekeeper**: Prevents broken code from advancing to the next stage.\\n- **Feedback Loop**: Provides fast feedback to developers if their change broke something.\\n- **Confidence**: Gives the team confidence to deploy frequently.\\n\\n### Types of Tests in Pipeline\\n- **Unit Tests**: Test individual functions (fastest).\\n- **Integration Tests**: Test how components work together.\\n- **E2E Tests**: Test the entire application flow from the user's perspective (slowest).\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Commit[Commit] --> Unit[Unit Tests]\\n    Unit -->|Pass| Int[Integration Tests]\\n    Int -->|Pass| E2E[E2E Tests]\\n    E2E -->|Pass| Deploy[Deploy]\\n    Unit -->|Fail| Stop[Stop & Notify]\\n    style Stop fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Testing"
+    ]
+  },
+  {
+    "id": "devops-52",
+    "question": "Explain 'Shift Left' testing.",
+    "answer": "**'Shift Left'** is a practice in software development where teams focus on quality, work on prevention instead of detection, and begin testing as early as possible in the lifecycle.\\n\\n### Traditional vs Shift Left\\n- **Traditional**: Testing happens at the end of the development cycle (on the right).\\n- **Shift Left**: Testing moves to the beginning of the cycle (to the left).\\n\\n### Benefits\\n- **Bugs are cheaper to fix**: Finding a bug during coding costs much less than finding it in production.\\n- **Better Code Quality**: Encourages developers to write testable code.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    subgraph Traditional\\n        Plan1[Plan] --> Dev1[Dev] --> Test1[Test] --> Prod1[Prod]\\n    end\\n    subgraph Shift Left\\n        Plan2[Plan] --> TestPlan[Test Plan] --> Dev2[Dev + Unit Test] --> Test2[Automated Test] --> Prod2[Prod]\\n    end\\n    style Shift Left fill:#e0f2fe,stroke:#0369a1\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Testing"
+    ]
+  },
+  {
+    "id": "devops-53",
+    "question": "What is a Container Registry and why is it needed?",
+    "answer": "A **Container Registry** is a repository (or collection of repositories) used to store and access container images.\\n\\n### Why is it needed?\\n- **Storage**: Provides a central place to store heavy Docker images.\\n- **Versioning**: Allows you to tag images (e.g., `v1.0`, `latest`) and pull specific versions.\\n- **CI/CD Integration**: The CI pipeline pushes the built image to the registry, and the CD pipeline pulls it to deploy.\\n\\n### Examples\\n- **Public**: Docker Hub.\\n- **Cloud Provider**: AWS ECR, Google GCR/GAR, Azure ACR.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    CI[CI Pipeline] -->|docker push| Reg[Container Registry]\\n    Reg -->|docker pull| K8s[Kubernetes Cluster]\\n    style Reg fill:#f59e0b,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Use multi-stage builds to reduce the size of your production images and keep them secure.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD",
+      "Docker"
+    ]
+  },
+  {
+    "id": "devops-54",
+    "question": "How do you implement rollbacks in CI/CD?",
+    "answer": "A **Rollback** is the process of restoring the application to a previous stable state when a deployment fails or introduces bugs.\\n\\n### Strategies\\n1. **Git Revert**: Revert the bad commit in Git and let the CI/CD pipeline build and deploy the new 'reverted' commit. This is the safest way as it maintains history.\\n2. **Blue-Green Switch**: If using Blue-Green, simply point the router back to the 'Blue' (previous) environment.\\n3. **Kubernetes Rollback**: Use `kubectl rollout undo deployment/my-deployment` to instantly revert to the previous ReplicaSet.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Deploy[Deploy v2] -->|Bugs Found| Decision{Rollback?}\\n    Decision -->|Yes| RB[Trigger Rollback]\\n    RB -->|Option 1| Git[Git Revert & Re-deploy]\\n    RB -->|Option 2| K8s[K8s Rollout Undo]\\n    style Decision fill:#f59e0b,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Deployment Strategies"
+    ]
+  },
+  {
+    "id": "devops-55",
+    "question": "What is Semantic Versioning (SemVer)?",
+    "answer": "**Semantic Versioning** is a versioning scheme that uses a three-part number: **MAJOR.MINOR.PATCH**.\\n\\n### Rules\\n1. **MAJOR**: Incremented when you make incompatible API changes (Breaking changes).\\n2. **MINOR**: Incremented when you add functionality in a backwards-compatible manner.\\n3. **PATCH**: Incremented when you make backwards-compatible bug fixes.\\n\\n### Example: `2.3.1`\\n- `2`: Major version.\\n- `3`: Minor version.\\n- `1`: Patch version.\\n\\n### Why use it in CI/CD?\\nIt helps automated tools understand the risk of upgrading a dependency. For example, upgrading from `1.1.0` to `1.2.0` should be safe, but `1.1.0` to `2.0.0` might break things.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    V1[1.0.0] -->|Bug Fix| V2[1.0.1]\\n    V2 -->|New Feature| V3[1.1.0]\\n    V3 -->|Breaking Change| V4[2.0.0]\\n    style V4 fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD",
+      "Best Practices"
+    ]
+  },
+  {
+    "id": "devops-56",
+    "question": "Explain the concept of Infrastructure as Code (IaC) in CI/CD.",
+    "answer": "**Infrastructure as Code (IaC)** is the managing and provisioning of infrastructure through code instead of through manual processes.\\n\\n### Role in CI/CD\\n- **Environment Consistency**: You can spin up identical testing environments dynamically using the same code that provisions production.\\n- **Version Control**: Infrastructure changes are tracked in Git, just like application code.\\n- **Automation**: CI/CD pipelines can automatically apply infrastructure changes (e.g., creating a new database) before deploying the application.\\n\\n### Tools\\nTerraform, CloudFormation, Ansible, Pulumi.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Code[Terraform Code] -->|CI/CD Pipeline| Cloud[Provision Cloud Resources]\\n    style Code fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "IaC"
+    ]
+  },
+  {
+    "id": "devops-57",
+    "question": "What is a 'Self-Hosted Runner'?",
+    "answer": "A **Self-Hosted Runner** is a machine that you manage and maintain yourself to run jobs in a CI/CD pipeline (e.g., for GitHub Actions or GitLab CI), as opposed to using cloud-hosted runners provided by the platform.\\n\\n### Why use them?\\n- **Cost**: Can be cheaper for high-volume or long-running builds.\\n- **Customization**: You can install specific software or hardware (like GPUs) that cloud runners don't offer.\\n- **Security**: Can run within your private network, allowing access to internal resources without exposing them to the internet.\\n\\n### Cons\\nYou are responsible for scaling, maintaining, and securing the runner machines.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    GHA[GitHub Actions Cloud] -->|Dispatches Job| SHR[Your Private Server: Self-Hosted Runner]\\n    SHR -->|Accesses| DB[(Internal Database)]\\n    style SHR fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "devops-58",
+    "question": "How do you optimize CI/CD pipeline speed?",
+    "answer": "Slow pipelines kill developer productivity. Optimizing them is a key DevOps task.\\n\\n### Optimization Techniques\\n1. **Caching**: Cache dependencies (e.g., `node_modules`, maven packages) between runs.\\n2. **Parallelization**: Run tests or builds in parallel across multiple runners.\\n3. **Docker Layer Caching**: Order Dockerfile commands so that layers that change less frequently are at the top.\\n4. **Fail Fast**: Run fast tests (Unit) before slow tests (E2E) so the pipeline fails quickly if there are errors.\\n5. **Incremental Builds**: Only build what has changed.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Slow Pipeline\\n        B1[Build: 5m] --> T1[Test1: 5m] --> T2[Test2: 5m]\\n    end\\n    subgraph Fast Pipeline\\n        B2[Build with Cache: 1m] --> T3[Test1: 5m]\\n        B2 --> T4[Test2: 5m]\\n    end\\n    style Fast Pipeline fill:#e0f2fe,stroke:#0369a1\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "CI/CD",
+      "Optimization"
+    ]
+  },
+  {
+    "id": "devops-59",
+    "question": "What is 'Linting' and why is it part of CI?",
+    "answer": "**Linting** is the automated checking of your source code for programmatic and stylistic errors.\\n\\n### Why it's in CI\\n- **Code Quality**: Ensures that the code follows team-agreed standards (e.g., indentation, naming conventions).\\n- **Bug Prevention**: Linter tools can catch potential bugs (like unused variables or unreachable code) before they even run.\\n- **Consistency**: Makes the codebase look like it was written by a single person.\\n\\n### Examples\\nESLint (JavaScript), Pylint (Python), RuboCop (Ruby).\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Commit[Code Commit] --> Lint[Linter Check]\\n    Lint -->|Fail: Style Error| Reject[Reject Commit]\\n    Lint -->|Pass| Build[Proceed to Build]\\n    style Reject fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD",
+      "Code Quality"
+    ]
+  },
+  {
+    "id": "devops-60",
+    "question": "Explain the difference between Unit, Integration, and E2E tests in a pipeline.",
+    "answer": "These tests form the 'Testing Pyramid' and represent different levels of scope and speed.\\n\\n### 1. Unit Tests\\n- **Scope**: Individual functions or classes.\\n- **Speed**: Very fast (milliseconds).\\n- **Isolation**: High (uses mocks for external dependencies).\\n\\n### 2. Integration Tests\\n- **Scope**: How different modules or services interact.\\n- **Speed**: Medium (seconds).\\n- **Isolation**: Medium (may use a real test database).\\n\\n### 3. E2E (End-to-End) Tests\\n- **Scope**: The entire application flow from the user's perspective.\\n- **Speed**: Slow (minutes).\\n- **Isolation**: Low (requires a full running environment).\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    E2E[E2E Tests: Slow, Expensive] --- Int[Integration Tests] --- Unit[Unit Tests: Fast, Cheap]\\n    style Unit fill:#10b981,color:#fff\\n    style Int fill:#f59e0b,color:#fff\\n    style E2E fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Testing"
+    ]
+  },
+  {
+    "id": "devops-61",
+    "question": "What is Infrastructure as Code (IaC)?",
+    "answer": "**Infrastructure as Code (IaC)** is the managing and provisioning of infrastructure through code instead of through manual processes.\\n\\n### Key Benefits\\n- **Consistency**: Eliminates manual configuration errors and 'snowflake' servers.\\n- **Speed**: Allows you to spin up environments quickly.\\n- **Version Control**: Infrastructure changes can be tracked, reviewed, and rolled back using Git.\\n- **Documentation**: The code itself serves as the documentation of your infrastructure.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Code[IaC Code: Terraform/Ansible] -->|API Calls| Cloud[AWS / GCP / Azure]\\n    Cloud -->|Creates| Resources[VMs, Networks, DBs]\\n    style Code fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Easy",
+    "tags": [
+      "IaC",
+      "Concepts"
+    ]
+  },
+  {
+    "id": "devops-62",
+    "question": "Declarative vs Imperative IaC.",
+    "answer": "These are two different approaches to defining infrastructure in code.\\n\\n### Declarative (What)\\n- **Concept**: You define the **desired state** of the infrastructure, and the tool figures out how to achieve it.\\n- **Example**: 'I want 3 EC2 instances.' If you already have 1, the tool creates 2 more.\\n- **Tools**: Terraform, CloudFormation, Kubernetes manifests.\\n\\n### Imperative (How)\\n- **Concept**: You define the **specific steps** to be taken to achieve the desired state.\\n- **Example**: 'Step 1: Create an instance. Step 2: Install nginx. Step 3: Configure firewall.'\\n- **Tools**: Ansible, Chef, Puppet, shell scripts.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Declarative\\n        D[State: 3 VMs] --> DT[Terraform] -->|Ensures| DR[3 VMs exist]\\n    end\\n    subgraph Imperative\\n        I[Script: Add 1 VM] --> IT[Ansible] -->|Executes| IR[Adds 1 VM]\\n    end\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Concepts"
+    ]
+  },
+  {
+    "id": "devops-63",
+    "question": "What is Terraform and how does it work?",
+    "answer": "**Terraform** is an open-source infrastructure as code software tool created by HashiCorp. It allows users to define and provision a datacenter infrastructure using a declarative configuration language known as HashiCorp Configuration Language (HCL).\\n\\n### How it Works\\n1. **Write**: You write HCL code defining your infrastructure (e.g., `main.tf`).\\n2. **Plan**: Run `terraform plan` to see what changes Terraform will make to match your code.\\n3. **Apply**: Run `terraform apply` to execute the changes.\\n\\n### Core Components\\n- **Executable**: The CLI tool.\\n- **Config files**: `.tf` files containing HCL.\\n- **State file**: `terraform.tfstate` tracking the current state.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Code[HCL Code] -->|Plan/Apply| TF[Terraform CLI]\\n    TF -->|Reads/Updates| State[(State File)]\\n    TF -->|Provisions| Cloud[Cloud Provider]\\n    style TF fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Terraform"
+    ]
+  },
+  {
+    "id": "devops-64",
+    "question": "Why is the Terraform State file important and how do you secure it?",
+    "answer": "The **Terraform State file** (`terraform.tfstate`) is a JSON file that maps your configuration to real-world resources. It is the single source of truth for Terraform.\\n\\n### Importance\\n- **Mapping**: It knows which real resource maps to which block in your code.\\n- **Performance**: It caches resource attributes to speed up planning.\\n- **Dependency Tracking**: It tracks dependencies between resources.\\n\\n### How to Secure It\\n1. **Remote Backend**: Store it in a remote backend like AWS S3, Azure Blob Storage, or Terraform Cloud, not on your local machine.\\n2. **Encryption**: Enable encryption at rest on the storage bucket.\\n3. **State Locking**: Use a locking mechanism (like DynamoDB with S3) to prevent concurrent writes that could corrupt the file.\\n4. **Access Control**: Restrict who can read/write to the state storage.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    TF[Terraform CLI] -->|Locks & Reads| S3[(S3 Bucket: State)]\\n    TF -->|Locks| DB[(DynamoDB: Lock)]\\n    style S3 fill:#10b981,color:#fff\\n    style DB fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "IaC",
+      "Terraform",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-65",
+    "question": "What is a 'Provider' in Terraform?",
+    "answer": "A **Provider** in Terraform is a plugin that Terraform uses to translate the API interactions with a specific service. Providers understand API interactions and expose resources.\\n\\n### How it works\\nTerraform itself is generic. To interact with AWS, it needs the `aws` provider. To interact with Kubernetes, it needs the `kubernetes` provider.\\n\\n### Examples\\n- **Cloud**: `aws`, `google`, `azurerm`.\\n- **SaaS**: `cloudflare`, `github`.\\n- **Local**: `local` (for managing local files).\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    TF[Terraform Core] -->|Uses| P1[AWS Provider] -->|Calls API| AWS[AWS Cloud]\\n    TF -->|Uses| P2[K8s Provider] -->|Calls API| K8s[Kubernetes]\\n    style TF fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Easy",
+    "tags": [
+      "IaC",
+      "Terraform"
+    ]
+  },
+  {
+    "id": "devops-66",
+    "question": "What is a 'Module' in Terraform?",
+    "answer": "A **Module** is a container for multiple resources that are used together. Modules are used to create reusable abstractions, so you can write code once and use it many times.\\n\\n### Benefits\\n- **Reusability**: Define a standard VPC or Web Server setup once and reuse it across projects.\\n- **Organization**: Break down large configurations into smaller, manageable files.\\n- **Encapsulation**: Hide complexity from the user of the module.\\n\\n### Types\\n- **Root Module**: The main configuration directory where you run `terraform apply`.\\n- **Child Module**: A module called by the root module.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Root[Root Module] -->|Calls| M1[VPC Module]\\n    Root -->|Calls| M2[App Module]\\n    M1 -->|Creates| VPC[VPC + Subnets]\\n    M2 -->|Creates| EC2[EC2 Instances]\\n    style Root fill:#333,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Terraform"
+    ]
+  },
+  {
+    "id": "devops-67",
+    "question": "Terraform vs Ansible (When to use which?).",
+    "answer": "While both are IaC tools, they excel at different tasks. They are often used together.\\n\\n### Terraform (Provisioning)\\n- **Strength**: Orchestrating the creation of infrastructure (VMs, Networks, Databases).\\n- **Type**: Declarative.\\n- **Use Case**: 'I need 5 servers and a load balancer.'\\n\\n### Ansible (Configuration Management)\\n- **Strength**: Configuring software on existing servers.\\n- **Type**: Imperative (but can be declarative in playbooks).\\n- **Use Case**: 'Install Nginx and copy this config file to all 5 servers.'\\n\\n### The Golden Combo\\nUse **Terraform** to create the infrastructure, and then use **Ansible** to configure it.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    TF[Terraform] -->|1. Creates| VM[Raw VM]\\n    Ansible[Ansible] -->|2. Configures| VM\\n    VM -->|Result| App[Web Server]\\n    style TF fill:#6366f1,color:#fff\\n    style Ansible fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Terraform",
+      "Ansible"
+    ]
+  },
+  {
+    "id": "devops-68",
+    "question": "What is Ansible and how does it work? (Push vs Pull).",
+    "answer": "**Ansible** is an open-source IT automation engine that automates cloud provisioning, configuration management, application deployment, and intra-service orchestration.\\n\\n### How it Works (Push Model)\\nAnsible is **agentless**. You don't need to install anything on the target nodes. It connects via **SSH** (or WinRM for Windows), pushes small programs called 'Ansible modules' to the nodes, executes them, and removes them.\\n\\n### Push vs Pull\\n- **Push (Ansible)**: The control machine connects to the nodes and pushes configurations. Easier to set up, no agent required.\\n- **Pull (Chef/Puppet)**: Nodes check in with a central server and pull their configurations. Better for auto-scaling environments.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Control[Control Node] -->|SSH: Push| N1[Node 1]\\n    Control -->|SSH: Push| N2[Node 2]\\n    Control -->|SSH: Push| N3[Node 3]\\n    style Control fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Ansible"
+    ]
+  },
+  {
+    "id": "devops-69",
+    "question": "What is an Ansible Playbook?",
+    "answer": "An **Ansible Playbook** is a blueprint of automation tasks, which are complex IT actions executed with limited or no human involvement. They are written in **YAML**.\\n\\n### Components\\n- **Hosts**: The target machines to run the tasks on.\\n- **Tasks**: The actions to take (e.g., install a package, start a service).\\n- **Handlers**: Tasks that run only when notified by another task (e.g., restart service after config change).\\n\\n### Example\\n```yaml\\n- hosts: webservers\\n  tasks:\\n    - name: Ensure Apache is installed\\n      apt:\\n        name: apache2\\n        state: present\\n```\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    PB[Playbook.yml] -->|Defines| Tasks[Tasks]\\n    Tasks -->|1| T1[Install Nginx]\\n    Tasks -->|2| T2[Copy Config]\\n    Tasks -->|3| T3[Start Service]\\n    style PB fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Easy",
+    "tags": [
+      "IaC",
+      "Ansible"
+    ]
+  },
+  {
+    "id": "devops-70",
+    "question": "What is 'Idempotency' in IaC?",
+    "answer": "**Idempotency** is the property of certain operations in mathematics and computer science whereby they can be applied multiple times without changing the result beyond the initial application.\\n\\n### In IaC Context\\nIt means that running your IaC code once has the same effect as running it 10 times. The tool checks the current state and only applies changes if the actual state differs from the desired state.\\n\\n### Why is it important?\\n- **Safety**: You can run the code safely without worrying about breaking things or creating duplicate resources.\\n- **Predictability**: You always know what the state will be after execution.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Run1[Run 1] -->|Creates| VM[1 VM]\\n    Run2[Run 2] -->|Checks| VM\\n    Run2 -->|Result| NoChange[No Change]\\n    style Run2 fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Concepts"
+    ]
+  },
+  {
+    "id": "devops-71",
+    "question": "What is AWS CloudFormation?",
+    "answer": "**AWS CloudFormation** is a service that helps you model and set up your AWS resources so that you can spend less time managing those resources and more time focusing on your applications.\\n\\n### Key Features\\n- **JSON/YAML**: Templates are written in JSON or YAML.\\n- **AWS Only**: Native to AWS, supports almost all AWS resources.\\n- **Stacks**: Resources are managed as a single unit called a 'Stack'.\\n\\n### CloudFormation vs Terraform\\n- **Scope**: CloudFormation is AWS-only; Terraform is multi-cloud.\\n- **State**: CloudFormation manages state internally; Terraform requires you to manage the state file.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Template[YAML Template] -->|Upload| CF[CloudFormation]\\n    CF -->|Creates| Stack[Stack: EC2, RDS, S3]\\n    style CF fill:#f59e0b,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "AWS"
+    ]
+  },
+  {
+    "id": "devops-72",
+    "question": "What is Pulumi and how does it differ from Terraform?",
+    "answer": "**Pulumi** is an open-source infrastructure as code tool that allows you to use familiar programming languages to create, deploy, and manage cloud infrastructure.\\n\\n### Key Difference\\n- **Terraform**: Uses a domain-specific language (HCL).\\n- **Pulumi**: Uses real programming languages like **TypeScript, Python, Go, and C#**.\\n\\n### Why use Pulumi?\\n- **Power of Programming Languages**: Use loops, conditionals, functions, and standard package managers.\\n- **Better Testing**: Use standard unit testing frameworks.\\n- **No new language to learn**: Use the language you already know.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Code[Python/TS Code] -->|pulumi up| Pulumi[Pulumi Engine]\\n    Pulumi -->|Provisions| Cloud[Cloud Provider]\\n    style Code fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Tools"
+    ]
+  },
+  {
+    "id": "devops-73",
+    "question": "How do you handle drift in IaC?",
+    "answer": "**Configuration Drift** occurs when the actual state of your infrastructure becomes different from the desired state defined in your IaC code (usually due to manual changes).\\n\\n### How to Handle It\\n1. **Detection**: Run `terraform plan`. It will compare the real state with the code and show the differences (drift).\\n2. **Correction (Override)**: Run `terraform apply` to overwrite manual changes and restore the state defined in code.\\n3. **Correction (Import)**: If the manual change was intentional, update the code to match the new reality and use `terraform import` or update state.\\n4. **Prevention**: Restrict manual access to the cloud console (Read-only access for humans).\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    Code[Code: 2 VMs] -->|Sync| Real[Real: 2 VMs]\\n    Human[Human] -->|Manually Adds| Real\\n    Real -->|Now| Drift[Real: 3 VMs]\\n    TF[Terraform Plan] -->|Detects| Drift\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "IaC",
+      "Terraform",
+      "Best Practices"
+    ]
+  },
+  {
+    "id": "devops-74",
+    "question": "What is 'Immutable Infrastructure'?",
+    "answer": "**Immutable Infrastructure** is an approach to managing software deployments in which servers are never modified after they are deployed. If a change is needed, a new server is built from a common base image with the change, and the old server is destroyed.\\n\\n### Mutable (Old way)\\n- You log into a server and update a config file or package.\\n- Leads to 'configuration drift'.\\n\\n### Immutable (New way)\\n- You never log into a server.\\n- To update, you build a new machine image (AMI), deploy it, and terminate the old one.\\n\\n### Benefits\\n- **Consistency**: Guaranteed state.\\n- **Easy Rollbacks**: Just switch traffic back to the old servers.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    subgraph Mutable\\n        V1[VM v1] -->|Update in place| V1_new[VM v1.1]\\n    end\\n    subgraph Immutable\\n        V2[VM v1] -->|Destroy| Dead[X]\\n        Build[Build Image] --> V3[VM v2]\\n    end\\n    style Immutable fill:#e0f2fe,stroke:#0369a1\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "IaC",
+      "Concepts"
+    ]
+  },
+  {
+    "id": "devops-75",
+    "question": "Infrastructure as a Service (IaaS) vs PaaS vs SaaS.",
+    "answer": "These are the three main types of cloud computing services.\\n\\n### 1. IaaS (Infrastructure as a Service)\\n- **What you get**: Raw compute, storage, and networking.\\n- **Your responsibility**: OS, middleware, runtime, data, applications.\\n- **Examples**: AWS EC2, Google Compute Engine.\\n\\n### 2. PaaS (Platform as a Service)\\n- **What you get**: A platform allowing customers to develop, run, and manage applications without the complexity of building infrastructure.\\n- **Your responsibility**: Applications and data.\\n- **Examples**: Heroku, AWS Elastic Beanstalk, Google App Engine.\\n\\n### 3. SaaS (Software as a Service)\\n- **What you get**: A complete software product run and managed by the service provider.\\n- **Your responsibility**: Only using the software.\\n- **Examples**: Gmail, Salesforce, Microsoft 365.\\n\\n### Diagram\\n```mermaid\\ngraph TD\\n    subgraph Managed by You\\n        I[IaaS: App, Data, OS] --- P[PaaS: App, Data] --- S[SaaS: None]\\n    end\\n    style I fill:#ef4444,color:#fff\\n    style P fill:#f59e0b,color:#fff\\n    style S fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Easy",
+    "tags": [
+      "IaC",
+      "Cloud Concepts"
+    ]
+  },
+  {
+    "id": "devops-76",
+    "question": "How do you test IaC code?",
+    "answer": "Testing infrastructure code is harder than testing application code because it usually requires interacting with real cloud APIs.\\n\\n### Types of Tests\\n1. **Static Analysis (Linting)**: Checks for syntax and style without executing. (e.g., `tflint`, `ansible-lint`).\\n2. **Security Scanning**: Checks for security misconfigurations (e.g., `tfsec`, `checkov`).\\n3. **Integration Testing**: Actually creates the resources in a sandbox environment, verifies them, and destroys them. (e.g., **Terratest** using Go).\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Code[Terraform Code] --> Lint[Static Lint]\\n    Lint -->|Pass| Sec[Security Scan]\\n    Sec -->|Pass| TT[Terratest: Create & Verify]\\n    TT -->|Pass| Done[Ready]\\n    style TT fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "IaC",
+      "Testing"
+    ]
+  },
+  {
+    "id": "devops-77",
+    "question": "What is 'Packer' and why is it used?",
+    "answer": "**Packer** is an open-source tool created by HashiCorp for creating identical machine images for multiple platforms from a single source configuration.\\n\\n### Why use it?\\n- **Pre-baked Images**: Instead of installing software on boot (slow), you pre-bake the software into the image (fast boot).\\n- **Multi-Cloud**: Create an AWS AMI, a GCP image, and a Docker image all from the same configuration file.\\n\\n### Workflow with Terraform\\n1. Use **Packer** to build a machine image with Nginx installed.\\n2. Use **Terraform** to provision servers using that image.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Config[Config File] --> Packer[Packer] -->|Builds| AMI[AWS AMI]\\n    Packer -->|Builds| GCI[GCP Image]\\n    style Packer fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Tools"
+    ]
+  },
+  {
+    "id": "devops-78",
+    "question": "How do you manage secrets in IaC?",
+    "answer": "Similar to CI/CD, managing secrets in IaC requires careful handling to avoid exposing sensitive data.\\n\\n### Techniques\\n1. **Environment Variables**: Pass secrets to Terraform as environment variables (`TF_VAR_db_password`).\\n2. **Variable Files (Ignored)**: Store secrets in a `secret.tfvars` file and add it to `.gitignore`.\\n3. **Encrypted Files**: Use tools like **Ansible Vault** or **git-crypt** to encrypt secret files in the repository.\\n4. **Dynamic Fetching**: Use Terraform data sources to fetch secrets from AWS Secrets Manager or Vault at runtime.\\n\\n### Warning\\nTerraform state files store secrets in **plain text**. This is why securing the state file is critical!\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    TF[Terraform] -->|Fetches| AWS[AWS Secrets Manager]\\n    AWS -->|Returns| Pass[Password]\\n    TF -->|Uses to create| DB[Database]\\n    style AWS fill:#ef4444,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "IaC",
+      "Security"
+    ]
+  },
+  {
+    "id": "devops-79",
+    "question": "What is a 'Resource' in Terraform?",
+    "answer": "**Resources** are the most important element in the Terraform language. Each resource block describes one or more infrastructure objects, such as a virtual network, compute instance, or higher-level component such as a DNS record.\\n\\n### Syntax\\n```hcl\\nresource 'aws_instance' 'web' {\\n  ami           = 'ami-a1b2c3d4'\\n  instance_type = 't2.micro'\\n}\\n```\\n- `aws_instance`: Resource Type (defined by the provider).\\n- `web`: Resource Name (used locally to reference this resource).\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Block[Resource Block] -->|Maps to| Object[Real Cloud Object]\\n    style Block fill:#6366f1,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Easy",
+    "tags": [
+      "IaC",
+      "Terraform"
+    ]
+  },
+  {
+    "id": "devops-80",
+    "question": "Explain 'Remote State' in Terraform.",
+    "answer": "By default, Terraform stores state locally in a file named `terraform.tfstate`. **Remote State** is a feature that allows Terraform to write the state data to a remote data store.\\n\\n### Why use Remote State?\\n- **Team Collaboration**: Multiple people can work on the same infrastructure without overwriting each other's changes.\\n- **Security**: State files often contain sensitive data; remote stores can be encrypted.\\n- **State Locking**: Prevents concurrent modifications.\\n\\n### Common Backends\\nAmazon S3 (with DynamoDB for locking), Azure Blob Storage, Terraform Cloud, Consul.\\n\\n### Diagram\\n```mermaid\\ngraph LR\\n    Dev1[Dev 1] -->|terraform apply| Remote[(Remote S3 Bucket)]\\n    Dev2[Dev 2] -->|terraform apply| Remote\\n    Remote -->|Locks| Lock[(DynamoDB)]\\n    style Remote fill:#10b981,color:#fff\\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC",
+      "Terraform"
+    ]
+  },
+  {
+    "id": "devops-81",
+    "question": "How does Prometheus Alertmanager handle alert deduplication, grouping, and routing in a high-availability setup?",
+    "answer": "Alertmanager is responsible for handling alerts sent by client applications such as Prometheus. It deduplicates, groups, and routes them to the correct receiver integration.\n\n### Core Concepts\n\n1. **Deduplication**: In a High Availability (HA) Prometheus setup, multiple Prometheus servers scrape the same targets and send the same alerts to Alertmanager. Alertmanager instances communicate via a gossip protocol (Mesh) to ensure that only one notification is sent even if multiple instances receive the same alert.\n2. **Grouping**: Grouping clusters alerts of similar nature into a single notification. This is useful during large outages when many systems fail at once. For example, if a rack failure causes 100 hosts to become unreachable, grouping can send a single notification stating that the rack is down, instead of 100 individual host alerts.\n3. **Inhibition**: Inhibition allows suppressing notifications for certain alerts if other alerts are already firing. For example, if an alert is firing that a data center is unreachable, all other alerts concerning machines in that data center can be inhibited.\n4. **Silences**: Silences are a way to mute alerts for a given time. Alerts matching the silence are not notified.\n\n### Mermaid Flow\n\n```mermaid\ngraph TD\n    Prom1[Prometheus Server 1] --> AM1[Alertmanager 1]\n    Prom2[Prometheus Server 2] --> AM2[Alertmanager 2]\n    AM1 <-->|Gossip Protocol| AM2\n    AM1 -->|Deduplicate & Group| Route{Routing Tree}\n    AM2 -->|Deduplicate & Group| Route\n    Route -->|Match Label| Email[Email Receiver]\n    Route -->|Match Label| Slack[Slack Receiver]\n    Route -->|Match Label| PagerDuty[PagerDuty Receiver]\n```\n\n### Configuration Example (Routing Tree)\n\n```yaml\nroute:\n  group_by: ['alertname', 'cluster', 'service']\n  group_wait: 30s\n  group_interval: 5m\n  repeat_interval: 12h\n  receiver: 'default-receiver'\n  routes:\n  - match: \n      severity: critical\n    receiver: 'pagerduty-receiver'\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Monitoring",
+      "Prometheus",
+      "Alerting"
+    ]
+  },
+  {
+    "id": "devops-82",
+    "question": "What is High Cardinality in Grafana/Prometheus, and how do you optimize dashboards to handle it?",
+    "answer": "### What is High Cardinality?\n\nIn Prometheus, cardinality refers to the number of unique time series stored. It is determined by the combination of metric names and label key-value pairs.\n\n**High Cardinality** occurs when a metric has labels with many unique values (e.g., `user_id`, `ip_address`, `session_id`). This causes an exponential growth in time series, leading to high memory usage and slow query performance.\n\n### Impact on Grafana\n\nWhen a Grafana dashboard queries a metric with high cardinality:\n- Queries take longer to execute (Prometheus has to scan more data).\n- The browser may crash trying to render thousands of lines.\n- Auto-complete in variables becomes extremely slow.\n\n### Optimization Strategies\n\n1. **Drop Unnecessary Labels**: Use `metric_relabel_configs` in Prometheus to drop high-cardinality labels before ingestion.\n2. **Use Recording Rules**: Pre-compute frequently used or complex queries. This reduces the number of series queried at dashboard load time.\n3. **Optimize PromQL Queries**:\n   - Avoid using `count()` or `sum()` over high-cardinality metrics without grouping.\n   - Use specific label matchers instead of regex matchers where possible.\n4. **Grafana Specific Optimizations**:\n   - **Limit Variables**: Don't use variables that fetch thousands of values (e.g., a dropdown of all users).\n   - **Use `label_values` with matchers**: Instead of `label_values(node_cpu_seconds_total, instance)`, use `label_values(node_cpu_seconds_total{job=\"node-exporter\"}, instance)` to narrow the scope.\n   - **Min Step / Resolution**: Increase the step size for graphs to reduce data points requested.\n\n### Example: Prometheus Relabeling to Drop Labels\n\n```yaml\nscrape_configs:\n  - job_name: 'my-app'\n    static_configs:\n      - targets: ['localhost:8080']\n    metric_relabel_configs:\n      - source_labels: [tmp_label]\n        regex: '.*'\n        action: drop\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Monitoring",
+      "Grafana",
+      "Prometheus"
+    ]
+  },
+  {
+    "id": "devops-83",
+    "question": "How do you use Grok patterns in Logstash (ELK) to parse unstructured log data? Provide an example.",
+    "answer": "Grok is a powerful way in Logstash to parse unstructured log data into something structured and queryable. It works by combining text patterns into something that matches your logs.\n\n### How it Works\n\nThe syntax for a grok pattern is `%{SYNTAX:SEMANTIC}`\n- **SYNTAX**: The name of the pattern (e.g., `IP`, `WORD`, `TIMESTAMP_ISO8601`).\n- **SEMANTIC**: The identifier you give to the matched piece of text (e.g., `client_ip`, `log_level`).\n\n### Example Scenario\n\nSuppose you have the following unstructured Apache access log line:\n\n```text\n127.0.0.1 - - [28/Jul/2006:10:27:10 -0300] \"GET /index.html HTTP/1.1\" 200 3395\n```\n\n### Grok Pattern\n\nYou can use the following Grok pattern to parse this line:\n\n```text\n%{IPORHOST:client_ip} %{USER:ident} %{USER:auth} \\[%{HTTPDATE:timestamp}\\] \"%{WORD:method} %{URIPATHPARAM:request} HTTP/%{NUMBER:http_version}\" %{NUMBER:status_code} %{NUMBER:bytes}\n```\n\n### Logstash Configuration\n\nHere is how you would configure this in your Logstash pipeline:\n\n```ruby\nfilter {\n  grok {\n    match => { \"message\" => \"%{IPORHOST:client_ip} %{USER:ident} %{USER:auth} \\[%{HTTPDATE:timestamp}\\] \\\"%{WORD:method} %{URIPATHPARAM:request} HTTP/%{NUMBER:http_version}\\\" %{NUMBER:status_code} %{NUMBER:bytes}\" }\n  }\n  \n  # Convert types\n  mutate {\n    convert => {\n      \"status_code\" => \"integer\"\n      \"bytes\" => \"integer\"\n    }\n  }\n}\n```\n\n### Output JSON (in Elasticsearch)\n\nAfter parsing, the document in Elasticsearch will look like this:\n\n```json\n{\n  \"client_ip\": \"127.0.0.1\",\n  \"ident\": \"-\",\n  \"auth\": \"-\",\n  \"timestamp\": \"28/Jul/2006:10:27:10 -0300\",\n  \"method\": \"GET\",\n  \"request\": \"/index.html\",\n  \"http_version\": \"1.1\",\n  \"status_code\": 200,\n  \"bytes\": 3395\n}\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "ELK",
+      "Logstash",
+      "Logging"
+    ]
+  },
+  {
+    "id": "devops-84",
+    "question": "What is Distributed Tracing, and how do you implement it in a microservices architecture using Jaeger?",
+    "answer": "### What is Distributed Tracing?\n\nDistributed tracing is a method used to profile and monitor applications, especially those built using a microservices architecture. It helps pinpoint where failures occur and what causes poor performance by tracking a request as it moves through various services.\n\n### Key Concepts\n\n- **Trace**: The description of a transaction as it moves through a distributed system.\n- **Span**: Represents a logical unit of work in the system that has a start time and a duration (e.g., a database query, an HTTP request).\n- **Context Propagation**: The mechanism that moves trace information (like Trace ID and Span ID) across process boundaries.\n\n### Implementing with Jaeger\n\nTo implement tracing with Jaeger, you typically use the OpenTelemetry SDK in your application code.\n\n1. **Instrument the Code**: Add OpenTelemetry SDK to your services.\n2. **Initialize Tracer**: Configure the tracer to send spans to the Jaeger collector.\n3. **Propagate Context**: Ensure HTTP headers (like `traceparent`) are forwarded when calling downstream services.\n\n### Mermaid Architecture\n\n```mermaid\ngraph TD\n    User -->|Request| Gateway[API Gateway]\n    Gateway -->|Span 1| Jaeger[Jaeger Collector]\n    Gateway -->|Call| SvcA[Service A]\n    SvcA -->|Span 2| Jaeger\n    SvcA -->|Call| SvcB[Service B]\n    SvcB -->|Span 3| Jaeger\n    SvcB -->|Query| DB[(Database)]\n    DB -->|Span 4| Jaeger\n```\n\n### Python Flask Example (OpenTelemetry)\n\n```python\nfrom opentelemetry import trace\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.export import BatchSpanProcessor\nfrom opentelemetry.exporter.jaeger.thrift import JaegerExporter\n\n# Setup tracer\ntrace.set_tracer_provider(TracerProvider())\ntracer = trace.get_tracer(__name__)\n\n# Configure Jaeger exporter\njaeger_exporter = JaegerExporter(\n    agent_host_name=\"localhost\",\n    agent_port=6831,\n)\n\nspan_processor = BatchSpanProcessor(jaeger_exporter)\ntrace.get_tracer_provider().add_span_processor(span_processor)\n\n# Use in route\nwith tracer.start_as_current_span(\"foo\"):\n    print(\"Hello World\")\n```\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Tracing",
+      "Jaeger",
+      "Observability"
+    ]
+  },
+  {
+    "id": "devops-85",
+    "question": "How do you securely manage secrets in a CI/CD pipeline using HashiCorp Vault?",
+    "answer": "Managing secrets (API keys, passwords, certificates) in CI/CD is critical. Hardcoding them or storing them in plain text in repositories is a major security risk.\n\n### HashiCorp Vault Approach\n\nVault provides a centralized, secure way to store and access secrets. In a CI/CD pipeline, the pipeline needs to authenticate with Vault, retrieve the necessary secrets, use them, and then discard them.\n\n### Best Practices\n\n1. **Dynamic Secrets**: Instead of static passwords, Vault can generate dynamic secrets on the fly (e.g., temporary database credentials that expire after 1 hour).\n2. **Short-Lived Tokens**: The CI/CD runner should use a short-lived Vault token to fetch secrets.\n3. **Policy Isolation**: Grant the CI/CD runner only the permissions it needs (Principle of Least Privilege).\n\n### Implementation Methods\n\n#### Method 1: Using Vault Agent (Kubernetes)\nIf your CI/CD runners run on Kubernetes, you can use the Vault Agent Injector to inject secrets as files or environment variables into the runner pod.\n\n#### Method 2: Direct API Call in Pipeline\nIn systems like GitHub Actions or GitLab CI, you use a dedicated action/step that authenticates with Vault and exposes the secrets as environment variables to subsequent steps.\n\n### GitHub Actions Example\n\n```yaml\nname: Deploy\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v2\n    - name: Import Secrets from Vault\n      uses: hashicorp/vault-action@v2.4.0\n      with:\n        url: https://vault.example.com:8200\n        token: ${{ secrets.VAULT_TOKEN }}\n        secrets: |\n            secret/data/ci/aws access_key | AWS_ACCESS_KEY_ID ;\n            secret/data/ci/aws secret_key | AWS_SECRET_ACCESS_KEY\n            \n    - name: Use AWS CLI\n      run: aws s3 ls\n```\n\n### Mermaid Flow\n\n```mermaid\ngraph LR\n    Runner[CI/CD Runner] -->|1. Authenticate| Vault[HashiCorp Vault]\n    Vault -->|2. Issue Token| Runner\n    Runner -->|3. Request Secret| Vault\n    Vault -->|4. Return Secret| Runner\n    Runner -->|5. Use Secret| Target[AWS / DB / API]\n```\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Security",
+      "Vault",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-86",
+    "question": "How do you implement automated container image scanning in a CI/CD pipeline using Trivy?",
+    "answer": "Container image scanning is a crucial part of DevSecOps. It involves analyzing the contents and the build steps of a container image to detect security vulnerabilities, exposed secrets, or bad practices.\n\n### Why Trivy?\n\nTrivy is a comprehensive security scanner for container images, file systems, and Git repositories. It is fast, easy to use, and has a high accuracy rate.\n\n### Integration in CI/CD\n\nThe scanning step should happen after the image is built but before it is pushed to a production registry.\n\n### GitLab CI Example\n\n```yaml\nstages:\n  - build\n  - test\n  - push\n\nbuild_image:\n  stage: build\n  script:\n    - docker build -t myapp:$CI_COMMIT_SHA .\n\nscan_image:\n  stage: test\n  image: \n    name: aquasec/trivy:latest\n    entrypoint: [\"\"]\n  script:\n    # Scan for vulnerabilities and fail the build if CRITICAL ones are found\n    - trivy image --exit-code 1 --severity CRITICAL myapp:$CI_COMMIT_SHA\n    # Generate a report for documentation\n    - trivy image --format json --output trivy-report.json myapp:$CI_COMMIT_SHA\n  artifacts:\n    paths:\n      - trivy-report.json\n```\n\n### Strategies for Handling Vulnerabilities\n\n1. **Thresholds**: Define which severity levels fail the build (e.g., fail on `CRITICAL`, warn on `HIGH`).\n2. **Allow-listing**: Use a `.trivyignore` file to ignore known vulnerabilities that cannot be fixed or are not applicable.\n3. **Base Image Updates**: Regularly update the base images in your Dockerfiles to pull in security patches.\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "Security",
+      "Containers",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "devops-87",
+    "question": "What is OPA (Open Policy Agent) and how do you use it for Kubernetes admission control?",
+    "answer": "Open Policy Agent (OPA) is an open-source, general-purpose policy engine that enables unified, context-aware policy enforcement across the entire stack. In Kubernetes, it is often used as a dynamic admission controller via **Gatekeeper**.\n\n### How it Works in Kubernetes\n\nWhen a user makes a request to the Kubernetes API (e.g., `kubectl apply`), the request goes through authentication, authorization, and then **Admission Control** before being persisted in etcd.\n\nOPA Gatekeeper acts as a Validating Webhook. It intercepts the request and evaluates it against policies written in a language called **Rego**.\n\n### Example Use Cases\n\n- Ensure all images come from a trusted corporate registry.\n- Require all pods to have specific labels (e.g., `app`, `environment`).\n- Prevent services from using NodePort type.\n- Ensure ingress hosts do not conflict.\n\n### Mermaid Architecture\n\n```mermaid\ngraph TD\n    User[kubectl apply] --> API[K8s API Server]\n    API -->|Validating Webhook| Gatekeeper[Gatekeeper / OPA]\n    Gatekeeper -->|Evaluate Rego Policy| Decision{Allowed?}\n    Decision -->|Yes| etcd[(etcd)]\n    Decision -->|No| API\n    API -->|Error Message| User\n```\n\n### Rego Policy Example\n\nThis policy requires all namespaces to have a `billing` label:\n\n```rego\npackage kubernetes.admission\n\nviolation[{\"msg\": msg}] {\n    input.request.kind.kind == \"Namespace\"\n    not input.request.object.metadata.labels[\"billing\"]\n    msg := \"Namespace must have a 'billing' label\"\n}\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Security",
+      "Kubernetes",
+      "OPA"
+    ]
+  },
+  {
+    "id": "devops-88",
+    "question": "How does a Service Mesh (like Istio) implement Mutual TLS (mTLS) for service-to-service communication?",
+    "answer": "A Service Mesh manages traffic between services. One of its primary security features is Mutual TLS (mTLS), which provides strong identity, authentication, and encryption between services without requiring changes to application code.\n\n### How mTLS Works in Istio\n\nIn a standard TLS connection, only the server proves its identity to the client. In **Mutual TLS**, both the client and the server prove their identities to each other.\n\nIstio achieves this using a **Sidecar Proxy** pattern (Envoy).\n\n1. **Sidecar Injection**: Every pod gets an Envoy proxy running alongside the application container.\n2. **Certificate Management**: Istio's control plane (`istiod`) acts as a Certificate Authority (CA) and automatically delivers certificates to the sidecars.\n3. **Intercepted Traffic**: All incoming and outgoing traffic for the pod is intercepted by the Envoy proxy.\n\n### Mermaid Flow\n\n```mermaid\nsequenceDiagram\n    participant SvcA as Service A Container\n    participant ProxyA as Envoy Proxy A\n    participant ProxyB as Envoy Proxy B\n    participant SvcB as Service B Container\n    \n    SvcA->>ProxyA: 1. Plain HTTP Request\n    ProxyA->>ProxyB: 2. mTLS Handshake & Encrypted Data\n    ProxyB->>ProxyA: 3. Verify Client Cert\n    ProxyB->>SvcB: 4. Forward Plain HTTP\n```\n\n### Benefits\n\n- **Zero-Trust**: Communication is secure by default even if the network is compromised.\n- **No Code Changes**: Developers don't need to write code to handle certificates or TLS handshakes.\n- **Identity-based Authorization**: You can create policies based on the cryptographically proven identity of the calling service (e.g., 'Service A can call Service B, but Service C cannot').\n\n### Configuration Example (PeerAuthentication)\n\n```yaml\napiVersion: security.istio.io/v1beta1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: istio-system\nspec:\n  mtls:\n    mode: STRICT\n```\n`STRICT` mode ensures that all traffic must be mTLS. Non-mTLS traffic will be rejected.\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Security",
+      "Service Mesh",
+      "Istio"
+    ]
+  },
+  {
+    "id": "devops-89",
+    "question": "What is Chaos Engineering, and how do you implement it in Kubernetes using Chaos Mesh?",
+    "answer": "Chaos Engineering is the discipline of experimenting on a software system in production in order to build confidence in the system's capability to withstand turbulent and unexpected conditions.\n\nInstead of waiting for a disaster to happen, you actively inject failures (like killing pods, introducing network latency, or eating up CPU) to see how the system reacts and ensure that fallback mechanisms work.\n\n### Chaos Mesh in Kubernetes\n\nChaos Mesh is an open-source cloud-native Chaos Engineering platform that orchestrates chaos in Kubernetes environments.\n\n### Types of Chaos\n\n- **Pod Chaos**: Simulate pod failure, pod kill, or container kill.\n- **Network Chaos**: Simulate network delay, loss, duplication, or partition.\n- **Stress Chaos**: Inject CPU or memory stress into specific pods.\n- **I/O Chaos**: Simulate file system read/write delays or errors.\n\n### Example: Creating a Pod Kill Experiment\n\nThis YAML defines an experiment that randomly kills a pod matching the label `app: nginx` in the `default` namespace every 5 minutes.\n\n```yaml\napiVersion: chaos-mesh.org/v1alpha1\nkind: PodChaos\nmetadata:\n  name: pod-kill-example\n  namespace: chaos-mesh\nspec:\n  action: pod-kill\n  mode: one\n  selector:\n    namespaces:\n      - default\n    labelSelectors:\n      \"app\": \"nginx\"\n  scheduler:\n    cron: \"@every 5m\"\n```\n\n### Steps for a Chaos Experiment\n\n1. **Define the 'Steady State'**: Measure normal system behavior (e.g., error rate < 1%, response time < 100ms).\n2. **Hypothesize**: What will happen when failure is injected? (e.g., 'If we kill one pod, traffic will route to others and users won't notice').\n3. **Inject Failure**: Run the experiment.\n4. **Analyze**: Did the hypothesis hold? Did the steady state change?\n5. **Fix**: If the system failed, improve the architecture (e.g., add more replicas, adjust timeouts).\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Kubernetes",
+      "Chaos Engineering",
+      "Reliability"
+    ]
+  },
+  {
+    "id": "devops-90",
+    "question": "How do you implement a disaster recovery and backup strategy for Kubernetes clusters using Velero?",
+    "answer": "Velero (formerly Heptio Ark) is an open-source tool to safely back up and restore, perform disaster recovery, and migrate Kubernetes cluster resources and persistent volumes.\n\n### What Velero Backs Up\n\n1. **Cluster State**: All Kubernetes objects (YAMLs) like Pods, Services, Deployments, ConfigMaps, and CRDs stored in etcd.\n2. **Persistent Volumes**: Data stored on cloud provider disks (like AWS EBS, GCP Persistent Disk) via snapshots.\n\n### How it Works\n\n- Velero runs as a deployment in your cluster.\n- When you run a backup, it queries the API server for objects and uploads them to an object storage bucket (e.g., AWS S3).\n- It calls the cloud provider API to create snapshots of persistent volumes.\n\n### Mermaid Architecture\n\n```mermaid\ngraph TD\n    CLI[Velero CLI] -->|Request Backup| API[K8s API Server]\n    API -->|Triggers| VeleroPod[Velero Pod]\n    VeleroPod -->|Get YAMLs| API\n    VeleroPod -->|Upload YAMLs| S3[Object Storage S3/GCS]\n    VeleroPod -->|Request Snapshots| CloudAPI[Cloud Provider API]\n    CloudAPI -->|Create Snapshots| Disks[Persistent Disks]\n```\n\n### Practical Commands\n\n**Install Velero (AWS Example):**\n```bash\nvelero install \\\n    --provider aws \\\n    --plugins velero/velero-plugin-for-aws:v1.5.0 \\\n    --bucket my-backup-bucket \\\n    --secret-file ./credentials-velero\n```\n\n**Create a Backup:**\n```bash\nvelero backup create my-backup-20231024 --include-namespaces default\n```\n\n**Restore from Backup:**\n```bash\nvelero restore create --from-backup my-backup-20231024\n```\n\n### Backup Strategy Best Practices\n\n- **Schedule Regular Backups**: Use cron schedules (e.g., `velero schedule create daily --schedule=\"0 1 * * *\"`).\n- **Test Restores**: A backup is only good if it can be restored. Regularly test the restore process in a staging environment.\n- **Cross-Region Replication**: Replicate your S3 backup bucket to another region for true disaster recovery.\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Kubernetes",
+      "Disaster Recovery",
+      "Velero"
+    ]
+  },
+  {
+    "id": "devops-91",
+    "question": "What are the strategies for cost optimization in a Kubernetes cluster running on public cloud (AWS/GCP)?",
+    "answer": "Cost optimization in Kubernetes requires a mix of proper resource sizing, leveraging cloud pricing models, and automated scaling.\n\n### Key Strategies\n\n#### 1. Right-Sizing Requests and Limits\nMany developers over-provision CPU and memory requests for their pods. This leads to wasted resources and higher costs because the cluster autoscaler will spin up more nodes than necessary.\n- **Solution**: Use **Vertical Pod Autoscaler (VPA)** in recommendation mode to see actual usage and adjust requests accordingly.\n\n#### 2. Use Spot Instances (AWS) / Preemptible VMs (GCP)\nSpot instances are spare compute capacity offered at up to a 90% discount compared to on-demand prices. The catch is that they can be terminated by the provider with short notice.\n- **Solution**: Use Spot instances for fault-tolerant, stateless workloads, batch processing, or CI/CD runners. Keep stateful or critical workloads on On-Demand instances.\n\n#### 3. Implement Auto-Scaling\n- **Horizontal Pod Autoscaler (HPA)**: Scales pods based on CPU/Memory or custom metrics.\n- **Cluster Autoscaler**: Adds or removes nodes from the cluster based on whether pods can be scheduled. Ensure it scales down aggressive during off-peak hours.\n\n#### 4. Clean Up Unused Resources\n- Use tools like **Kube-monkey** or custom scripts to delete orphaned LoadBalancers, unattached Persistent Volumes, or unused namespaces in development environments.\n- Shut down development clusters or scale them to zero replicas at night and on weekends.\n\n#### 5. Cost Allocation and Visibility\n- Use tools like **Kubecost** or cloud provider native tools (like GCP GKE Cost Allocation) to visualize costs per namespace, deployment, or label. This helps hold teams accountable for their usage.\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "Kubernetes",
+      "FinOps",
+      "Cost Optimization"
+    ]
+  },
+  {
+    "id": "devops-92",
+    "question": "Explain the difference between HPA, VPA, and Cluster Autoscaler in Kubernetes. When do you use which?",
+    "answer": "Kubernetes provides three main types of autoscalers to handle dynamic workloads. Understanding their differences is crucial for efficient resource utilization.\n\n### 1. Horizontal Pod Autoscaler (HPA)\n- **What it does**: Increases or decreases the **number of pod replicas** based on observed CPU utilization, memory utilization, or custom metrics (e.g., requests per second).\n- **Direction**: Horizontal (Out/In).\n- **Best for**: Stateless applications that can handle traffic spikes by running parallel instances (e.g., web servers, API services).\n\n### 2. Vertical Pod Autoscaler (VPA)\n- **What it does**: Automatically sets the **CPU and Memory requests and limits** for your pods based on historical usage. It adjusts the size of the container, not the number of containers.\n- **Direction**: Vertical (Up/Down).\n- **Best for**: Stateful applications (like databases) that cannot be easily scaled horizontally, or applications with unpredictable resource usage.\n- **Note**: Modifying requests requires restarting the pod. HPA and VPA generally shouldn't be used on the same metric (like CPU) for the same pod because they will conflict.\n\n### 3. Cluster Autoscaler (CA)\n- **What it does**: Adjusts the **number of nodes in the cluster**. It adds nodes when pods fail to schedule due to insufficient resources and removes nodes when they are underutilized and their pods can be moved elsewhere.\n- **Level**: Infrastructure level.\n- **Best for**: Any dynamic cluster. It works in conjunction with HPA. HPA creates pods; when there is no room, CA creates nodes.\n\n### Mermaid Comparison\n\n```mermaid\ngraph TD\n    subgraph Traffic Increase\n        Traffic[Traffic Spikes] -->|1. Triggers| HPA[HPA Creates More Pods]\n        HPA -->|2. Pods Pending| CA[CA Creates More Nodes]\n    end\n    \n    subgraph Resource Misjudgment\n        Usage[Pod uses more RAM than requested] -->|1. Triggers| VPA[VPA Increases Pod Limits]\n    end\n```\n\n### Summary Table\n\n| Scaler | What it Scales | Trigger | Use Case |\n| :--- | :--- | :--- | :--- |\n| **HPA** | Number of Pods | CPU/Mem/Custom Metric | Stateless apps, handle sudden traffic. |\n| **VPA** | Size of Pod (Requests) | Historical Usage | Right-sizing, stateful apps. |\n| **CA** | Number of Nodes | Pending Pods / Underutilization | Matching infra to pod demand. |\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "Kubernetes",
+      "Scaling"
+    ]
+  },
+  {
+    "id": "devops-93",
+    "question": "What is GitOps, and how do you implement it using ArgoCD?",
+    "answer": "### What is GitOps?\n\nGitOps is an operational framework that takes DevOps best practices used for application development, such as version control, collaboration, compliance, and CI/CD, and applies them to infrastructure automation.\n\nIn GitOps, **Git is the single source of truth** for your infrastructure and application state. The desired state of your system is stored in Git, and an automated process (like ArgoCD) ensures that the actual state of the system matches the desired state.\n\n### Core Principles\n\n1. **Declarative System**: The system must be described declaratively (e.g., Kubernetes YAML files).\n2. **Versioned State**: The desired state is stored in Git.\n3. **Automated Pull**: Actual state is automatically pulled and reconciled.\n4. **Continuous Reconciliation**: Software agents continuously check for drift and fix it.\n\n### ArgoCD Implementation\n\nArgoCD is a declarative, GitOps continuous delivery tool for Kubernetes.\n\n1. **Install ArgoCD** in your Kubernetes cluster.\n2. **Connect Git Repo**: Point ArgoCD to the Git repository containing your Kubernetes manifests (Helm, Kustomize, or plain YAML).\n3. **Auto-Sync**: ArgoCD detects differences between Git and the cluster and applies the changes. It can also be configured to block manual changes made via `kubectl` (preventing drift).\n\n### Mermaid Workflow\n\n```mermaid\ngraph LR\n    Dev[Developer] -->|Git Push| Git[(Git Repository)]\n    Git -->|Webhook / Poll| Argo[ArgoCD]\n    Argo -->|Compare| Cluster[K8s Cluster State]\n    Argo -->|Sync| Cluster\n```\n\n### Example Application Definition\n\n```yaml\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: guestbook\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/argoproj/argocd-example-apps.git\n    targetRevision: HEAD\n    path: guestbook\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: guestbook\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\n```\n- `prune`: Deletes resources in the cluster that are removed from Git.\n- `selfHeal`: Overwrites manual cluster changes to match Git.\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "GitOps",
+      "ArgoCD",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "devops-94",
+    "question": "Explain the difference between Blue/Green Deployment and Canary Deployment. When would you use each?",
+    "answer": "Both Blue/Green and Canary deployments are techniques used to minimize downtime and risk when releasing new versions of software.\n\n### 1. Blue/Green Deployment\n\nIn a Blue/Green deployment, you maintain two identical production environments, traditionally called 'Blue' and 'Green'.\n- **Blue** is the current running version receiving all live traffic.\n- **Green** is the new version where you deploy and test.\n\nOnce testing is successful on Green, you switch the router or load balancer to point live traffic to Green. Blue becomes the staging environment for the next release.\n\n**Pros**:\n- Zero downtime.\n- Instant rollback if something goes wrong (just switch back to Blue).\n**Cons**:\n- Double the cost (you need to run two full environments).\n\n### 2. Canary Deployment\n\nCanary deployment is a technique to reduce the risk of introducing a new software version in production by slowly rolling out the change to a small subset of users before rolling it out to the entire infrastructure.\n- You deploy the new version to a small fraction of servers or route a small percentage of users (e.g., 5%) to it.\n- You monitor metrics. If error rates are low, you gradually increase traffic to 10%, 25%, 50%, and eventually 100%.\n\n**Pros**:\n- Lower cost than Blue/Green.\n- Real-world testing with a small blast radius.\n**Cons**:\n- More complex routing and monitoring required.\n- Rollbacks are not instant for users who already received the new version.\n\n### Mermaid Comparison\n\n```mermaid\ngraph TD\n    subgraph Blue/Green\n        LB[Load Balancer] -->|100% Traffic| Blue[Blue Env v1.0]\n        LB -.->|Switch| Green[Green Env v2.0]\n    end\n    \n    subgraph Canary\n        LB2[Load Balancer] -->|95% Traffic| Prod[Production v1.0]\n        LB2 -->|5% Traffic| Can[Canary v2.0]\n    end\n```\n\n### When to use which?\n\n- **Use Blue/Green** when you cannot run mixed versions of software (e.g., database schema changes that aren't backward compatible) or when instant rollback is a hard requirement.\n- **Use Canary** when you have heavy traffic and want to test application performance and user behavior on the new version with minimal risk.\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "Deployment",
+      "CI/CD",
+      "Patterns"
+    ]
+  },
+  {
+    "id": "devops-95",
+    "question": "How do you design a log rotation and retention policy in a Linux environment using logrotate?",
+    "answer": "In production environments, applications generate massive amounts of log data. If left unmanaged, logs will fill up the disk, causing system failures. A log rotation and retention policy is essential.\n\n### What is logrotate?\n\n`logrotate` is a system utility in Linux designed to ease the administration of systems that generate large numbers of log files. It allows automatic rotation, compression, removal, and mailing of log files.\n\n### Key Parameters\n\n- **Rotation Interval**: `daily`, `weekly`, `monthly`.\n- **Retention Count**: `rotate X` (keeps X number of rotated files before deleting the oldest).\n- **Compression**: `compress` (uses gzip to save space).\n- **Size Trigger**: `size X` (rotates file when it exceeds size X, regardless of the interval).\n- **Post-rotate scripts**: `postrotate` (commands to run after rotation, e.g., restarting a service so it writes to the new file).\n\n### Example Configuration (`/etc/logrotate.d/myapp`)\n\n```text\n/var/log/myapp/*.log {\n    daily\n    missingok\n    rotate 14\n    compress\n    delaycompress\n    notifempty\n    create 0640 myapp user\n    sharedscripts\n    postrotate\n        /usr/bin/systemctl reload myapp > /dev/null\n    endscript\n}\n```\n\n### Breakdown of the Example\n\n- `/var/log/myapp/*.log`: Applies to all log files in that directory.\n- `daily`: Rotates logs once a day.\n- `rotate 14`: Keeps 14 days of logs (retention).\n- `compress`: Compresses rotated logs to save disk space.\n- `delaycompress`: Delays compression until the next rotation cycle (useful if applications don't immediately release the log file).\n- `create 0640 myapp user`: Creates a new empty log file with these permissions and ownership immediately after rotation.\n- `postrotate`: Sends a reload signal to the application so it stops writing to the old file and starts writing to the newly created file.\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "Logging",
+      "Linux",
+      "SysAdmin"
+    ]
+  },
+  {
+    "id": "devops-96",
+    "question": "How do you handle zero-downtime database migrations in a CI/CD pipeline?",
+    "answer": "Database migrations (schema changes) are often the hardest part of achieving zero-downtime deployments. If you deploy a new app version that expects a new database column before the database is updated, the app crashes. If you update the database first, the old app might crash.\n\n### The Expand-Contract Pattern\n\nThe standard approach to zero-downtime database migrations is the **Expand-Contract** (or Parallel Change) pattern. You break the migration into small, backward-compatible steps.\n\n#### Example: Renaming a Column from `name` to `username`\n\n1. **Step 1: Expand (Database)**\n   - Add the new column `username` but keep `name`.\n   - Database triggers or app logic write to both columns, but read from `name`.\n2. **Step 2: Migrate Data (Script)**\n   - Run a background job to copy data from `name` to `username` for existing rows.\n3. **Step 3: Update App (Code)**\n   - Deploy a new version of the app that reads from `username` and writes to both.\n4. **Step 4: Contract (Database)**\n   - Once confident, remove the old column `name`.\n\n### CI/CD Integration\n\nIn your pipeline, database migrations should usually run **before** the application deployment step, and they **must be backward compatible**.\n\n```yaml\nstages:\n  - test\n  - migrate\n  - deploy\n\ndb_migration:\n  stage: migrate\n  script:\n    # Run Liquibase or Flyway to apply backward-compatible schema changes\n    - flyway migrate -url=$DB_URL -user=$DB_USER -password=$DB_PASS\n\ndeploy_app:\n  stage: deploy\n  script:\n    # Rollout new application version\n    - kubectl rollout status deployment/myapp\n```\n\n### Best Practices\n\n- **Never use `SELECT *`** in application code, as adding a column might cause issues if the app expects a specific number of columns.\n- **Use migration tools**: Tools like Flyway, Liquibase, or Django migrations track which migrations have run.\n- **Always test rollbacks**: Ensure every migration has a corresponding rollback script.\n\n### Practical Tip\n\nPro Tip: Automate rolling back to the previous stable version if post-deployment checks fail.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Database",
+      "CI/CD",
+      "Database Migrations"
+    ]
+  },
+  {
+    "id": "devops-97",
+    "question": "How do you implement Network Policies in Kubernetes for pod-to-pod isolation?",
+    "answer": "By default, Kubernetes has a flat network structure, meaning any pod can communicate with any other pod in the cluster, even across different namespaces. This is a security risk.\n\n**Network Policies** act as firewalls for pods, allowing you to control traffic flow at the IP address or port level.\n\n### Prerequisites\n\nYou must use a networking solution (CNI plugin) that supports NetworkPolicy. Calico, Cilium, and Weave Net support them. Flannel does **not** support NetworkPolicies.\n\n### Key Concepts\n\n- **PodSelector**: Determines which pods the policy applies to.\n- **Ingress**: Rules for incoming traffic to the selected pods.\n- **Egress**: Rules for outgoing traffic from the selected pods.\n\n### Example: Isolate Backend to only accept traffic from Frontend\n\nThis policy ensures that pods with label `app: backend` only accept incoming traffic on port 8080 from pods with label `app: frontend`.\n\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: backend-policy\n  namespace: default\nspec:\n  podSelector:\n    matchLabels:\n      app: backend\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: frontend\n    ports:\n    - protocol: TCP\n      port: 8080\n```\n\n### Best Practices: Default Deny\n\nA common security practice is to create a 'Default Deny' policy in every namespace. This blocks all traffic. You then explicitly create NetworkPolicies to allow only the communication that is strictly necessary.\n\n**Default Deny All Ingress:**\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-ingress\nspec:\n  podSelector: {}\n  policyTypes:\n  - Ingress\n```\n`podSelector: {}` means this applies to all pods in the namespace.\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Security",
+      "Kubernetes",
+      "NetworkPolicy"
+    ]
+  },
+  {
+    "id": "devops-98",
+    "question": "How do you troubleshoot DNS resolution issues in a Kubernetes cluster?",
+    "answer": "DNS resolution is critical in Kubernetes because services discover each other using DNS names (e.g., `http://my-service.my-namespace.svc.cluster.local`). DNS failures are a common cause of application connection errors.\n\n### Kubernetes DNS Architecture\n\nKubernetes uses **CoreDNS** running in the `kube-system` namespace to handle DNS queries.\n\n### Troubleshooting Steps\n\n#### 1. Verify DNS pods are running\nCheck if the CoreDNS pods are up and running.\n```bash\nkubectl get pods -n kube-system -l k8s-app=kube-dns\n```\n\n#### 2. Check CoreDNS Logs\nIf the pods are running but resolution fails, check the logs for errors.\n```bash\nkubectl logs -n kube-system -l k8s-app=kube-dns\n```\n\n#### 3. Test DNS from a Pod\nDeploy a temporary busybox or dnsutils pod to test resolution directly from inside the cluster.\n```bash\nkubectl run -it --rm --restart=Never dnsutils --image=tutum/dnsutils\n```\nInside the pod, try resolving a service:\n```bash\nnslookup kubernetes.default\n# Or resolve an external address\nnslookup google.com\n```\n\n#### 4. Verify `/etc/resolv.conf` in Pods\nPods should have `resolv.conf` configured to point to the cluster DNS service IP.\n```bash\nkubectl exec -it <pod-name> -- cat /etc/resolv.conf\n```\nIt should look something like this:\n```text\nnameserver 10.96.0.10\nsearch default.svc.cluster.local svc.cluster.local cluster.local\noptions ndots:5\n```\n\n#### 5. Check Service and Endpoints\nEnsure that the `kube-dns` service exists and has active endpoints.\n```bash\nkubectl get svc -n kube-system kube-dns\nkubectl get endpoints -n kube-system kube-dns\n```\n\n### Practical Tip\n\nPro Tip: Always set resource requests and limits for your pods to ensure better scheduling and prevent resource exhaustion.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Troubleshooting",
+      "Kubernetes",
+      "DNS"
+    ]
+  },
+  {
+    "id": "devops-99",
+    "question": "What is eBPF, and how is it used for advanced Linux performance troubleshooting?",
+    "answer": "### What is eBPF?\n\neBPF (Extended Berkeley Packet Filter) is a revolutionary technology that allows running sandboxed programs in the Linux kernel without changing kernel source code or loading kernel modules.\n\nTraditionally, to add new observability or security features to Linux, you had to modify the kernel or write a kernel module, which is risky and slow. eBPF makes the kernel programmable dynamically.\n\n### How eBPF works\n\n1. You write an eBPF program (often in C or using higher-level tools like Python/Go with BCC or libbpf).\n2. The program is compiled into eBPF bytecode.\n3. The bytecode is loaded into the kernel and verified for safety (ensuring no infinite loops or invalid memory access).\n4. The program attaches to a kernel event (e.g., a system call, network packet, or function tracepoint).\n5. When the event occurs, the program executes and can pass data back to user space.\n\n### Use in Performance Troubleshooting\n\neBPF is widely used via tools in the **BCC (BPF Compiler Collection)** or **bpftrace** for high-performance tracing.\n\n#### Examples of BCC Tools:\n- `execsnoop`: Traces all new processes being executed cluster-wide. Great for finding hidden scripts or cron jobs eating CPU.\n- `biolatency`: Traces block I/O latency. Shows a histogram of how long disk I/O operations are taking.\n- `tcptracer`: Traces TCP connections (connect, accept, close) with source and destination IPs.\n\n### Example: `bpftrace` one-liner\n\nTo count system calls by program name:\n```bash\nbpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'\n```\n\n### Benefits in Production\n\n- **Extremely Low Overhead**: eBPF programs are JIT-compiled in the kernel and are incredibly fast, making them safe to run in production.\n- **Deep Visibility**: You can trace things that standard tools like `top` or `strace` cannot see without massive overhead.\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Hard",
+    "tags": [
+      "DevOps",
+      "Linux",
+      "eBPF",
+      "Performance"
+    ]
+  },
+  {
+    "id": "devops-100",
+    "question": "What is a Blameless Post-Mortem, and why is it a core principle of SRE (Site Reliability Engineering)?",
+    "answer": "A Post-Mortem (or Incident Report) is a document written after a significant outage or incident. Its goal is to understand what went wrong and identify action items to prevent it from happening again.\n\n### What does 'Blameless' mean?\n\nA **Blameless Post-Mortem** assumes that everyone involved acted in good faith with the information they had at the time. Instead of asking 'Who caused the outage?', it asks 'What systemic failure allowed this to happen?'.\n\nIf an engineer deletes a production database, a blameless culture doesn't fire the engineer. Instead, it asks: 'Why did a single engineer have access to delete the production database without a second approval?' or 'Why didn't our CI/CD guards prevent this?'.\n\n### Why is it critical for SRE?\n\n1. **Encourages Honesty**: If engineers fear getting fired or blamed, they will hide mistakes or avoid taking risks. This makes troubleshooting harder and prevents learning.\n2. **Focuses on Systemic Fixes**: Blaming individuals stops the investigation. Fixing systems makes the environment inherently safer.\n3. **Continuous Learning**: Every failure is an opportunity to improve. Post-mortems turn a bad event into institutional knowledge.\n\n### Structure of a Post-Mortem Document\n\n1. **Summary**: High-level overview (what happened, duration, impact).\n2. **Timeline**: Chronological list of events leading up to, during, and after the incident.\n3. **Root Cause**: The underlying reason for the failure (Use the '5 Whys' technique).\n4. **Resolution**: How the incident was mitigated.\n5. **Action Items**: Concrete steps to prevent recurrence. Each item should have an owner and a priority.\n\n### Example Timeline Excerpt\n\n- `10:00 AM` - Deployment of version 2.1 starts.\n- `10:05 AM` - Alerts fire for 5xx errors on API gateway.\n- `10:07 AM` - Engineer on-call initiates rollback.\n- `10:12 AM` - System returns to normal.\n\n### Practical Tip\n\nPro Tip: Treat infrastructure as code (IaC) to ensure consistency across environments and enable version control.",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "SRE",
+      "Incident Management",
+      "Culture"
+    ]
+  }
+]

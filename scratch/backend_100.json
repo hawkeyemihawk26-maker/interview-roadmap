@@ -1,0 +1,902 @@
+[
+  {
+    "id": "backend-1",
+    "question": "Why is Rust becoming the standard for backend services?",
+    "answer": "Memory safety without GC, high concurrency (Send/Sync), and performance equivalent to C++.",
+    "difficulty": "Medium",
+    "tags": [
+      "Rust"
+    ]
+  },
+  {
+    "id": "backend-2",
+    "question": "Difference between horizontal and vertical sharding?",
+    "answer": "Horizontal splits rows; Vertical splits columns/tables across instances.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-3",
+    "question": "Explain 'Event Sourcing'.",
+    "answer": "Storing all changes to application state as a sequence of events rather than just the current state.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-4",
+    "question": "What is 'CQRS'?",
+    "answer": "Command Query Responsibility Segregation: separating read and write models for a system.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-5",
+    "question": "Difference between REST and gRPC?",
+    "answer": "REST uses JSON over HTTP/1.1 (human-readable); gRPC uses Protobuf over HTTP/2 (binary, faster, strict typing).",
+    "difficulty": "Medium",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-6",
+    "question": "What is 'GraphQL' and when to use it?",
+    "answer": "A query language for APIs that allows clients to request exactly what they need. Use when you have complex, nested data relationships.",
+    "difficulty": "Medium",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-7",
+    "question": "Explain 'OAuth2' client credentials flow.",
+    "answer": "Used for machine-to-machine auth where an application requests an access token using its own credentials.",
+    "difficulty": "Medium",
+    "tags": [
+      "Auth"
+    ]
+  },
+  {
+    "id": "backend-8",
+    "question": "What is 'JWT' and its structure?",
+    "answer": "JSON Web Token. Header (algo), Payload (data), Signature (verification).",
+    "difficulty": "Easy",
+    "tags": [
+      "Auth"
+    ]
+  },
+  {
+    "id": "backend-9",
+    "question": "Explain 'ACID' properties.",
+    "answer": "Atomicity, Consistency, Isolation, Durability. Ensuring reliable database transactions.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-10",
+    "question": "What is 'BASE' in NoSQL?",
+    "answer": "Basically Available, Soft state, Eventual consistency. The trade-off for scalability in distributed DBs.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-11",
+    "question": "Explain 'CAP' Theorem.",
+    "answer": "Consistency, Availability, Partition Tolerance. A distributed system can only provide 2 out of 3.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-12",
+    "question": "What is 'Redis' and common use cases?",
+    "answer": "In-memory data store used for caching, session management, and message brokering.",
+    "difficulty": "Easy",
+    "tags": [
+      "Caching"
+    ]
+  },
+  {
+    "id": "backend-13",
+    "question": "Difference between 'L1' and 'L2' cache?",
+    "answer": "L1 is application-level (in-memory); L2 is distributed (Redis).",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching"
+    ]
+  },
+  {
+    "id": "backend-14",
+    "question": "Explain 'Cache Aside' pattern.",
+    "answer": "Application checks cache -> if miss, gets from DB -> updates cache.",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching"
+    ]
+  },
+  {
+    "id": "backend-15",
+    "question": "What is 'Write-Through' cache?",
+    "answer": "Data is written to cache and DB simultaneously.",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching"
+    ]
+  },
+  {
+    "id": "backend-16",
+    "question": "Explain 'Deadlock' in databases.",
+    "answer": "Two or more transactions waiting for each other to release locks, causing a permanent freeze.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-17",
+    "question": "What is 'Optimistic Concurrency Control'?",
+    "answer": "Assuming no conflict; checking for versions/timestamps before committing.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-18",
+    "question": "Explain 'Pessimistic Locking'.",
+    "answer": "Locking a resource before accessing it to prevent any concurrent modification.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-19",
+    "question": "What is 'B-Tree' index?",
+    "answer": "A balanced tree structure used for fast range queries and lookups in RDBMS.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-20",
+    "question": "Explain 'LSM Tree' (Log-Structured Merge-Tree).",
+    "answer": "Used in write-heavy NoSQL DBs (Cassandra); optimizes writes by appending to a log and merging later.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-21",
+    "question": "What is 'Normalization' and its forms (1NF, 2NF, 3NF)?",
+    "answer": "Organizing data to reduce redundancy and improve integrity.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-22",
+    "question": "Difference between 'Inner Join' and 'Outer Join'?",
+    "answer": "Inner: only matching rows. Outer: matching + non-matching rows from one/both sides.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-23",
+    "question": "What is 'Database Sharding'?",
+    "answer": "Partitioning a database into smaller, faster, more manageable parts across multiple servers.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-24",
+    "question": "Explain 'Microservices' vs 'Monolith'.",
+    "answer": "Monolith is a single unit; Microservices are small, independent services communicating via APIs.",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-25",
+    "question": "What is 'Service Discovery'?",
+    "answer": "Automated detection of network locations for service instances (e.g., Consul, Etcd).",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-26",
+    "question": "Explain 'API Gateway' pattern.",
+    "answer": "A single entry point for all clients, handling routing, auth, and rate limiting.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-27",
+    "question": "What is 'BFF' (Backend for Frontend)?",
+    "answer": "Creating specific backend services tailored for different client types (Mobile, Web).",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-28",
+    "question": "Explain 'Circuit Breaker' pattern.",
+    "answer": "Prevents a service from trying to execute an operation that's likely to fail, allowing it to recover.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-29",
+    "question": "What is 'Rate Limiting' and algorithms?",
+    "answer": "Restricting request volume. Token Bucket, Leaky Bucket, Fixed Window, Sliding Window.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-30",
+    "question": "Explain 'Message Queue' benefits.",
+    "answer": "Asynchronous processing, decoupling, and load leveling (e.g., Kafka, RabbitMQ).",
+    "difficulty": "Easy",
+    "tags": [
+      "Messaging"
+    ]
+  },
+  {
+    "id": "backend-31",
+    "question": "Difference between 'Point-to-Point' and 'Pub/Sub'?",
+    "answer": "P2P: one sender, one receiver. Pub/Sub: one sender, multiple receivers.",
+    "difficulty": "Easy",
+    "tags": [
+      "Messaging"
+    ]
+  },
+  {
+    "id": "backend-32",
+    "question": "What is 'Kafka' and its core concepts?",
+    "answer": "Distributed streaming platform. Topics, Partitions, Producers, Consumers, Zookeeper/KRaft.",
+    "difficulty": "Medium",
+    "tags": [
+      "Messaging"
+    ]
+  },
+  {
+    "id": "backend-33",
+    "question": "Explain 'Idempotency' in APIs.",
+    "answer": "An operation that can be performed multiple times without changing the result beyond the first call.",
+    "difficulty": "Medium",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-34",
+    "question": "What is 'Sidecar' pattern?",
+    "answer": "Deploying a helper container alongside the main app container (e.g., for logging, proxying).",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-35",
+    "question": "Explain 'Strangler Fig' pattern.",
+    "answer": "Gradually migrating a legacy system by replacing functionality with new services.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-36",
+    "question": "What is 'Blue-Green' deployment?",
+    "answer": "Two identical environments; one is live, one is idle for testing/staging before swap.",
+    "difficulty": "Easy",
+    "tags": [
+      "DevOps"
+    ]
+  },
+  {
+    "id": "backend-37",
+    "question": "What is 'Canary' deployment?",
+    "answer": "Rolling out a change to a small subset of users before full release.",
+    "difficulty": "Easy",
+    "tags": [
+      "DevOps"
+    ]
+  },
+  {
+    "id": "backend-38",
+    "question": "Explain 'Observability' vs 'Monitoring'.",
+    "answer": "Monitoring: 'Is it down?'. Observability: 'Why is it slow?' (Logs, Metrics, Traces).",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "backend-39",
+    "question": "What is 'Distributed Tracing'?",
+    "answer": "Tracking a request as it flows through multiple services using a Trace ID.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "backend-40",
+    "question": "Explain 'SRE' (Site Reliability Engineering).",
+    "answer": "Applying software engineering principles to infrastructure and operations.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "backend-41",
+    "question": "What is 'Error Budget'?",
+    "answer": "The maximum amount of time a service is allowed to be down, defined by SLOs.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "backend-42",
+    "question": "Explain 'Zero Trust' security.",
+    "answer": "Never trust, always verify. Every request must be authenticated and authorized regardless of origin.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-43",
+    "question": "What is 'RBAC' vs 'ABAC'?",
+    "answer": "Role-Based Access Control vs Attribute-Based Access Control.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-44",
+    "question": "Explain 'SQL Injection'.",
+    "answer": "Exploiting vulnerabilities by injecting malicious SQL code into input fields.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-45",
+    "question": "What is 'Server-Side Request Forgery' (SSRF)?",
+    "answer": "An attacker forces the server to make requests to internal or external resources.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-46",
+    "question": "How to secure secrets in a backend?",
+    "answer": "Use Secret Managers (AWS Secrets Manager, Vault), never hard-code or use env vars directly in code.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-47",
+    "question": "What is 'Docker' and its benefits?",
+    "answer": "Containerization platform that ensures consistent environments across dev/test/prod.",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "backend-48",
+    "question": "Difference between 'Container' and 'VM'?",
+    "answer": "Containers share the host OS kernel (lightweight); VMs have their own OS (heavy).",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "backend-49",
+    "question": "What is 'Kubernetes' (K8s)?",
+    "answer": "Container orchestration platform for automating deployment, scaling, and management.",
+    "difficulty": "Medium",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "backend-50",
+    "question": "Explain 'Pod' in K8s.",
+    "answer": "The smallest deployable unit in K8s, containing one or more containers.",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "backend-51",
+    "question": "What is 'Serverless'?",
+    "answer": "Cloud computing model where the provider manages server allocation and scaling (e.g., Lambda).",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "backend-52",
+    "question": "Explain 'WebSockets' and when to use them.",
+    "answer": "Full-duplex communication over a single TCP connection. Use for real-time apps like chat/gaming.",
+    "difficulty": "Easy",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-53",
+    "question": "What is 'SSE' (Server-Sent Events)?",
+    "answer": "One-way streaming from server to client over HTTP. Good for notifications/live feeds.",
+    "difficulty": "Medium",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-54",
+    "question": "Explain 'Polling' vs 'Long Polling'.",
+    "answer": "Polling: fixed intervals. Long Polling: server holds request until data is available.",
+    "difficulty": "Easy",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-55",
+    "question": "What is 'TCP' vs 'UDP'?",
+    "answer": "TCP is reliable/ordered (3-way handshake); UDP is fast/unordered (no handshake).",
+    "difficulty": "Easy",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "backend-56",
+    "question": "Explain 'DNS' resolution process.",
+    "answer": "Recursive Resolver -> Root -> TLD -> Authoritative Nameserver.",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "backend-57",
+    "question": "What is 'HTTP/2' advantages?",
+    "answer": "Multiplexing, header compression (HPACK), server push, and binary framing.",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "backend-58",
+    "question": "Explain 'Load Balancing' algorithms.",
+    "answer": "Round Robin, Least Connections, IP Hash.",
+    "difficulty": "Easy",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "backend-59",
+    "question": "What is 'CDN' and how does it work?",
+    "answer": "Content Delivery Network. Caches content at edge locations close to users.",
+    "difficulty": "Easy",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "backend-60",
+    "question": "Explain 'Pagination' strategies (Offset vs Cursor).",
+    "answer": "Offset is simple but slow on large datasets; Cursor is fast and stable for infinite scroll.",
+    "difficulty": "Medium",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "backend-61",
+    "question": "What is 'Search Index' (Elasticsearch)?",
+    "answer": "A specialized DB for full-text search, using inverted indexes.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-62",
+    "question": "Explain 'Unit Testing' vs 'Integration Testing'.",
+    "answer": "Unit tests isolated functions; Integration tests interaction between components/services.",
+    "difficulty": "Easy",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "backend-63",
+    "question": "What is 'TDD' (Test-Driven Development)?",
+    "answer": "Writing tests before code. Red -> Green -> Refactor cycle.",
+    "difficulty": "Easy",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "backend-64",
+    "question": "Explain 'Mocking' vs 'Stubbing'.",
+    "answer": "Stubbing provides canned data; Mocking verifies interaction/behavior.",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "backend-65",
+    "question": "What is 'Property-Based Testing'?",
+    "answer": "Generating random inputs to verify properties of the system (e.g., Hypothesis).",
+    "difficulty": "Hard",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "backend-66",
+    "question": "Explain 'Garbage Collection' algorithms.",
+    "answer": "Mark-and-Sweep, Reference Counting, Generational GC.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-67",
+    "question": "What is 'Memory Leak' and how to find it?",
+    "answer": "Memory that is no longer needed but not released. Use profilers (e.g., Valgrind, Heap snapshots).",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-68",
+    "question": "Explain 'Thread' vs 'Process'.",
+    "answer": "Process has its own memory; Thread shares memory within a process.",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-69",
+    "question": "What is 'Concurrency' vs 'Parallelism'?",
+    "answer": "Concurrency is dealing with many things at once; Parallelism is doing many things at once.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-70",
+    "question": "Explain 'Event Loop' in Node.js.",
+    "answer": "The single-threaded mechanism that handles async I/O by offloading to the OS/ThreadPool.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-71",
+    "question": "What is 'Blocking' vs 'Non-blocking' I/O?",
+    "answer": "Blocking waits for completion; Non-blocking returns immediately and uses callbacks/events.",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-72",
+    "question": "Explain 'Go Goroutines'.",
+    "answer": "Lightweight threads managed by the Go runtime, using M:N scheduling.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-73",
+    "question": "What is 'Python GIL' (Global Interpreter Lock)?",
+    "answer": "A mutex that prevents multiple threads from executing Python bytecodes at once.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-74",
+    "question": "How to scale a backend horizontally?",
+    "answer": "Load balancer + Stateless application servers + Distributed DB/Cache.",
+    "difficulty": "Easy",
+    "tags": [
+      "Scalability"
+    ]
+  },
+  {
+    "id": "backend-75",
+    "question": "Explain 'Stateless' vs 'Stateful' architecture.",
+    "answer": "Stateless servers don't store client data; Stateful servers do (often in-memory).",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-76",
+    "question": "What is 'Session Affinity' (Sticky Sessions)?",
+    "answer": "Routing a user to the same server for the duration of their session.",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-77",
+    "question": "Explain 'Exponential Backoff' with Jitter.",
+    "answer": "Retrying failed requests with increasing delays and random noise to avoid thundering herd.",
+    "difficulty": "Medium",
+    "tags": [
+      "Reliability"
+    ]
+  },
+  {
+    "id": "backend-78",
+    "question": "What is 'Service Mesh' (Istio/Linkerd)?",
+    "answer": "An infrastructure layer for handling service-to-service communication, security, and observability.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-79",
+    "question": "Explain 'Distributed Locking'.",
+    "answer": "Locking a resource across multiple servers (e.g., using Redis Redlock).",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-80",
+    "question": "What is 'Saga Pattern'?",
+    "answer": "Managing long-running transactions across multiple microservices with compensating actions.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-81",
+    "question": "Explain 'Two-Phase Commit' (2PC).",
+    "answer": "A consensus protocol for ensuring atomic commits in distributed systems. High latency, risky.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-82",
+    "question": "What is 'RAFT' or 'Paxos'?",
+    "answer": "Consensus algorithms for reaching agreement in a distributed cluster.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-83",
+    "question": "Explain 'Quorum' in distributed systems.",
+    "answer": "The minimum number of nodes that must agree for an operation to succeed.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-84",
+    "question": "What is 'Consistent Hashing'?",
+    "answer": "A technique to minimize data movement when scaling a cluster of caches/DBs.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-85",
+    "question": "Explain 'Bloom Filter'.",
+    "answer": "A probabilistic data structure to check if an element is in a set (no false negatives).",
+    "difficulty": "Hard",
+    "tags": [
+      "Data Structures"
+    ]
+  },
+  {
+    "id": "backend-86",
+    "question": "What is 'Vector Clock'?",
+    "answer": "A mechanism for capturing partial ordering of events and detecting causality in distributed systems.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "backend-87",
+    "question": "Explain 'Data Integrity' in RDBMS.",
+    "answer": "Using foreign keys, unique constraints, and check constraints to keep data valid.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-88",
+    "question": "What is 'Prepared Statements' significance?",
+    "answer": "Pre-compiling SQL to improve performance and prevent SQL injection.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-89",
+    "question": "Explain 'SSL/TLS' handshake.",
+    "answer": "Negotiating crypto params, authenticating server, and establishing session keys.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-90",
+    "question": "What is 'Public Key Infrastructure' (PKI)?",
+    "answer": "A system for managing digital certificates and public-key encryption.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-91",
+    "question": "Explain 'Hashing' vs 'Encryption'.",
+    "answer": "Hashing is one-way (integrity); Encryption is two-way (confidentiality).",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-92",
+    "question": "What is 'Salting' in password storage?",
+    "answer": "Adding a unique random string to a password before hashing to prevent rainbow table attacks.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-93",
+    "question": "Explain 'Forward Secrecy'.",
+    "answer": "Ensuring that compromised keys cannot be used to decrypt past communications.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-94",
+    "question": "What is 'OWASP Top 10'?",
+    "answer": "A standard awareness document for developers and web application security.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-95",
+    "question": "How to handle 'File Uploads' securely?",
+    "answer": "Validate file type/size, scan for malware, store in private buckets, and use random filenames.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-96",
+    "question": "Explain 'CORS' preflight request.",
+    "answer": "An OPTIONS request sent by the browser to check permissions before the actual request.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-97",
+    "question": "What is 'HSTS' (HTTP Strict Transport Security)?",
+    "answer": "A header that tells browsers to only interact with the site over HTTPS.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-98",
+    "question": "Explain 'Content-Type' sniffing prevention.",
+    "answer": "Using `X-Content-Type-Options: nosniff` header.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "backend-99",
+    "question": "What is 'SQL Sharding' vs 'Replication'?",
+    "answer": "Replication: multiple copies of same data. Sharding: different parts of data on different nodes.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database"
+    ]
+  },
+  {
+    "id": "backend-100",
+    "question": "Explain 'Write Skew' in databases.",
+    "answer": "A race condition where two transactions read same data and update it in conflicting ways.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database"
+    ]
+  }
+]

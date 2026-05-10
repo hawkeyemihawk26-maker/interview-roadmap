@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cyber-56",
+    "question": "What are the common security issues in GraphQL APIs, and how do you mitigate them?",
+    "answer": "GraphQL provides a flexible and powerful way to query data, but its design introduces unique security challenges compared to traditional REST APIs.\n\n### Common GraphQL Vulnerabilities\n\n#### 1. Denial of Service (DoS) via Complex Queries\nGraphQL allows clients to request exactly what they need. Attackers can exploit this by sending extremely complex, deeply nested queries that consume all server resources.\n- **Example**: A query that requests a user, their friends, their friends' friends, and so on, recursively.\n\n#### 2. Introspection Abuse\nGraphQL has a built-in feature called introspection that allows clients to query the schema itself to discover available types and fields. If enabled in production, attackers can easily map the entire API surface.\n\n#### 3. Broken Object Level Authorization (BOLA)\nBecause GraphQL queries can traverse graphs of related objects, it is easy to forget to check authorization at each node in the graph.\n\n### Mitigation Strategies\n\n#### 1. Query Depth Limiting\nRestrict how deeply a query can be nested. If a query exceeds the maximum depth (e.g., 3 or 4 levels), the server rejects it.\n\n#### 2. Query Cost Analysis\nAssign a \"cost\" to each field in the schema. Calculate the total cost of a query before executing it. If it exceeds a certain threshold, reject it.\n\n#### 3. Disable Introspection in Production\nTurn off introspection in production environments to prevent attackers from easily discovering the schema.\n\n#### 4. Secure Flow Visualization\n\n```mermaid\ngraph TD\n    Client[Client Query] -->|1. Receive| Gateway[GraphQL Gateway]\n    Gateway -->|2. Check Depth| Depth[Depth Limiter]\n    Gateway -->|3. Check Cost| Cost[Cost Analyzer]\n    Gateway -->|4. Execute| Execution[Query Execution]\n\n    style Depth fill:#ffcccb,stroke:#333\n    style Cost fill:#ffcccb,stroke:#333\n```\n\n> [!TIP]\n> Use persisted queries (white-listed queries) in production. This means the client sends a hash of the query instead of the full query string, and the server only executes queries that match pre-approved hashes.",
+    "difficulty": "Hard",
+    "tags": [
+      "API Security",
+      "GraphQL",
+      "OWASP",
+      "DoS"
+    ]
+  },
+  {
+    "id": "cyber-57",
+    "question": "What are the security risks associated with WebSockets, and how can they be secured?",
+    "answer": "WebSockets provide a full-duplex, persistent communication channel over a single TCP connection. While powerful for real-time apps, they bypass some traditional web security models.\n\n### Security Risks\n\n#### 1. Cross-Site WebSocket Hijacking (CSWSH)\nThis is the WebSocket equivalent of CSRF. If a user is logged into a site that uses WebSockets and then visits a malicious site, the malicious site can initiate a WebSocket connection to the vulnerable site.\n- **Why it happens**: Browsers automatically send cookies with the initial HTTP request used to establish the WebSocket connection (the handshake). If the server doesn't verify the `Origin` header, it will accept the connection.\n\n#### 2. Lack of Native Authentication\nThe WebSocket protocol does not specify how servers should authenticate clients during the handshake or after the connection is established. Developers must implement this themselves.\n\n#### 3. Data Validation\nSince WebSockets allow continuous streaming of data, inputs must be continuously validated, not just at the start of the connection.\n\n### Securing WebSockets\n\n#### 1. Verify the Origin Header\nDuring the HTTP handshake, the server must check the `Origin` header to ensure the connection request comes from a trusted domain. This prevents CSWSH.\n\n#### 2. Use Ticket-Based Authentication\nSince custom headers cannot always be sent during the browser's WebSocket handshake, a common pattern is to use a short-lived, one-time token (ticket).\n\n```mermaid\nsequenceDiagram\n    participant Client\n    participant Server\n\n    Client->>Server: 1. HTTP POST /get-token (with session cookie)\n    Server-->>Client: 2. Return short-lived token\n    Client->>Server: 3. WebSocket Connect with token in URL query\n    Server->>Server: 4. Validate token & upgrade connection\n```\n\n#### 3. Use Secure WebSockets (wss://)\nAlways use `wss://` instead of `ws://` to ensure data is encrypted in transit and protected against man-in-the-middle attacks.\n\n> [!IMPORTANT]\n> WebSockets do not automatically benefit from HTTP-only security measures like Content Security Policy (CSP) headers in the same way traditional HTTP requests do. They require explicit security handling.",
+    "difficulty": "Hard",
+    "tags": [
+      "Web Security",
+      "WebSockets",
+      "CSWSH",
+      "Authentication"
+    ]
+  },
+  {
+    "id": "cyber-58",
+    "question": "What are the common vulnerabilities in JSON Web Token (JWT) implementations, and how do you prevent them?",
+    "answer": "JSON Web Tokens (JWT) are an open standard (RFC 7519) for compact, URL-safe means of representing claims to be transferred between two parties. They are widely used for authentication but are frequently implemented insecurely.\n\n### Common JWT Vulnerabilities\n\n#### 1. The \"None\" Algorithm Attack\nThe JWT header specifies the algorithm used to sign the token (e.g., `\"alg\": \"HS256\"`). Some vulnerable libraries accept the `\"none\"` algorithm, which means no signature is required.\n- **Attack**: An attacker changes the header to `\"alg\": \"none\"`, modifies the payload (e.g., changing user ID to admin), removes the signature part, and submits the token.\n\n#### 2. Weak HMAC Secret Keys\nWhen using HMAC (symmetric) algorithms like HS256, the signature depends on a secret key. If this key is weak or guessable, attackers can brute-force it offline and then forge valid tokens.\n\n#### 3. RS256 to HS256 Confusion Attack\nIf a server expects an asymmetric algorithm (RS256) but the library allows symmetric (HS256), an attacker can change the header to HS256 and sign the token using the server's public key as the HMAC secret.\n\n### JWT Structure Visualization\n\n```mermaid\ngraph TD\n    JWT[JWT Token] --> Header[Header: Alg & Type]\n    JWT --> Payload[Payload: Claims/Data]\n    JWT --> Signature[Signature: Verifies Integrity]\n\n    style Signature fill:#ffcccb,stroke:#333\n```\n\n### Best Practices for Prevention\n- **Explicitly Allow Algorithms**: Never let the token header dictate which algorithm the server uses. Hardcode or strictly whitelist the allowed algorithms (e.g., only allow `RS256`).\n- **Validate All Claims**: Check the `exp` (expiration), `nbf` (not before), and `aud` (audience) claims.\n- **Use Strong Secrets**: For HMAC, use long, random strings. Better yet, use asymmetric algorithms (RS256/ES256) where the private key never leaves the auth server.\n- **Keep Tokens Short-Lived**: Use short expiration times and implement refresh tokens.\n\n> [!CAUTION]\n> JWTs are difficult to revoke before they expire. If a token is stolen, the attacker can use it until it expires. Consider using a token blacklist for critical applications.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web Security",
+      "JWT",
+      "Authentication",
+      "OWASP"
+    ]
+  },
+  {
+    "id": "cyber-59",
+    "question": "What is the difference between CSRF and CORS?",
+    "answer": "This is a very common interview question. While both deal with cross-origin requests, they serve entirely different purposes and address different security concerns.\n\n### CSRF (Cross-Site Request Forgery)\n- **Problem**: The browser automatically sends session cookies with cross-site requests, allowing a malicious site to perform actions on behalf of a logged-in user.\n- **Focus**: Protecting the **user** and the state-changing operations on the server.\n- **Example**: Preventing `evil.com` from transferring money from `yourbank.com` using your active session.\n- **Defense**: Anti-CSRF tokens, SameSite cookies.\n\n### CORS (Cross-Origin Resource Sharing)\n- **Problem**: By default, the Same-Origin Policy (SOP) prevents client-side scripts (like JavaScript) from reading data from a different domain.\n- **Focus**: Protecting **data confidentiality** on the server by relaxing the strict Same-Origin Policy in a controlled manner.\n- **Example**: Allowing a frontend app at `app.example.com` to read data from an API at `api.example.com` via JavaScript.\n- **Defense**: It is not a defense; it is a mechanism to securely allow cross-origin access. Misconfiguring it (e.g., `Access-Control-Allow-Origin: *` with credentials) creates vulnerabilities.\n\n### CSRF vs CORS Visualization\n\n```mermaid\ngraph TD\n    subgraph CSRF Attack\n        SiteB[evil.com] -->|Sends POST request| SiteA[bank.com]\n        SiteA -->|Executes because of cookies| SiteA\n    end\n\n    subgraph CORS Check\n        JS[JS on app.com] -->|Wants to READ data from| API[api.com]\n        API -->|Checks Headers| Access[Allow app.com?]\n        Access -->|Yes| JS\n    end\n```\n\n### Key Takeaway\n- **CSRF** is about **writing** (sending state-changing commands) without permission.\n- **CORS** is about **reading** (accessing data via JS) across origins.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web Security",
+      "CSRF",
+      "CORS",
+      "Same-Origin Policy"
+    ]
+  },
+  {
+    "id": "cyber-60",
+    "question": "What is Clickjacking (UI Redressing), and how can it be prevented?",
+    "answer": "Clickjacking, or UI Redressing, is an attack where a user is tricked into clicking on a user interface element that is invisible or disguised as another element.\n\n### How it Works\nAn attacker creates a malicious site and loads the target site (e.g., Facebook or a bank) inside an invisible `<iframe>` on top of the malicious page. The attacker places a harmless-looking button (like \"Play Game\") directly underneath a critical button in the invisible iframe (like \"Delete Account\").\n\nWhen the user clicks \"Play Game\", they are actually clicking the invisible \"Delete Account\" button in the target site.\n\n### Clickjacking Visualization\n\n```mermaid\ngraph TD\n    subgraph User View\n        FakeButton[Visible: Play Game Button]\n    end\n\n    subgraph Actual Layers\n        Layer1[Top Layer: Transparent iframe of target site]\n        Layer2[Bottom Layer: Attacker's visible page]\n    end\n\n    Layer1 -->|Contains| RealButton[Real: Delete Account Button]\n    Layer2 -->|Contains| FakeButton\n\n    Click[User Clicks] --> RealButton\n```\n\n### Prevention Mechanisms\n\n#### 1. X-Frame-Options Header\nThis HTTP response header indicates whether a browser should be allowed to render a page in a `<frame>`, `<iframe>`, `<embed>`, or `<object>`.\n- `DENY`: The page cannot be displayed in a frame, regardless of the site attempting to do so.\n- `SAMEORIGIN`: The page can only be displayed in a frame on the same origin as the page itself.\n\n#### 2. Content Security Policy (CSP) `frame-ancestors`\nThis is the modern replacement for `X-Frame-Options`. It allows you to specify exactly which parents can embed the page.\n- `Content-Security-Policy: frame-ancestors 'self' https://trusted.com;`\n\n#### 3. JavaScript Frame Busting\nLegacy defense using JS to check if the current window is the top window, and if not, making it the top window. This is less reliable than header-based defenses.\n\n> [!IMPORTANT]\n> Clickjacking targets the user's interaction with the browser UI. It does not require stealing cookies or credentials, as the user is performing the action themselves in their own authenticated session.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web Security",
+      "Clickjacking",
+      "UI Security",
+      "Headers"
+    ]
+  }
+]

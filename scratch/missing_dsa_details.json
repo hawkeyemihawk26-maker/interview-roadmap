@@ -1,0 +1,240 @@
+[
+  {
+    "id": "dsa-39",
+    "question": "What is a Red-Black Tree?",
+    "answer": "A **Red-Black Tree** is a kind of self-balancing binary search tree where each node has an extra bit, and that bit is often interpreted as the color (red or black) of the node.\n\n### Properties\n1. Every node is either red or black.\n2. The root is always black.\n3. Every leaf (NIL) is black.\n4. If a node is red, then both its children are black.\n5. For each node, all simple paths from the node to descendant leaves contain the same number of black nodes.\n\n### Comparison with AVL Tree\n- **AVL trees** are more rigidly balanced and hence provide faster lookups.\n- **Red-Black trees** provide faster insertion and deletion as they require fewer rotations.\n\n### Use Cases\n- Implementation of `std::map` in C++.\n- Completely Fair Scheduler in Linux.",
+    "difficulty": "Hard",
+    "tags": [
+      "Data Structures",
+      "Trees"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-58",
+    "question": "What is Interpolation Search?",
+    "answer": "**Interpolation Search** is an improved variant of binary search for instances where the values in a sorted array are uniformly distributed.\n\n### How It Works\n- It calculates the probable position of the target element based on the formula:\n  `pos = low + [\" (x - arr[low]) * (high - low) / (arr[high\"] - arr[low]) ]`\n\n### Comparison with Binary Search\n- Binary search always goes to the middle element.\n- Interpolation search may go to different locations according to the value of the key being searched.\n\n### Time Complexity\n- **Average**: O(log log N)\n- **Worst**: O(N) (when data is not uniformly distributed).",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Searching"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-60",
+    "question": "Explain Exponential Search.",
+    "answer": "**Exponential Search** involves two steps to find an element in a sorted array:\n1. Find a range in which the element resides (using exponential increments: 1, 2, 4, 8...).\n2. Perform a binary search within that range.\n\n### Use Cases\n- Very useful for **unbounded** or **infinite** lists where the size of the array is unknown.\n- Works better than binary search when the element is close to the beginning of the array.\n\n### Time Complexity\n- **O(log I)** where I is the index of the element being searched.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Searching"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-63",
+    "question": "Explain Strassen's Matrix Multiplication.",
+    "answer": "**Strassen's Algorithm** is a divide-and-conquer algorithm for matrix multiplication. It is faster than the standard matrix multiplication algorithm and is useful in practice for large matrices.\n\n### Standard vs Strassen\n- **Standard**: Takes 8 multiplications for 2x2 matrices. Complexity: O(N^3).\n- **Strassen**: Uses a clever mathematical trick to reduce the number of multiplications to 7 for 2x2 matrices. Complexity: **O(N^2.8074)**.\n\n### Approach\nIt divides matrices into 4 sub-matrices of size N/2 x N/2 and recursively computes the product using 7 multiplications and several additions/subtractions.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Divide and Conquer"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-65",
+    "question": "Explain the Longest Common Subsequence (LCS) problem.",
+    "answer": "The **LCS** problem is to find the longest subsequence common to all sequences in a set of sequences (often just two). A subsequence is a sequence that appears in the same relative order, but not necessarily contiguous.\n\n### Approach\n- **DP State**: `dp[i][j]` is the length of LCS of `X[0..i-1]` and `Y[0..j-1]`.\n- **Transition**:\n  - If `X[i-1] == Y[j-1]`: `dp[i][j] = 1 + dp[i-1][j-1]`\n  - Else: `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`\n\n### Time Complexity\n- **O(N * M)** where N and M are lengths of the strings.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Dynamic Programming"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-67",
+    "question": "Explain Edit Distance (Levenshtein Distance).",
+    "answer": "**Edit Distance** is a way of quantifying how dissimilar two strings are to one another by counting the minimum number of operations required to transform one string into the other.\n\n### Allowed Operations\n1. Insertion of a character.\n2. Deletion of a character.\n3. Substitution of a character.\n\n### Approach\n- **DP**: `dp[i][j]` stores the edit distance between prefixes of length `i` and `j`.\n- If characters match, no operation needed. Else, take `1 + min` of insert, delete, or substitute operations.\n\n### Time Complexity\n- **O(N * M)**",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Dynamic Programming"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-70",
+    "question": "What is the Word Break Problem?",
+    "answer": "Given a string and a dictionary of words, determine if the string can be segmented into a space-separated sequence of one or more dictionary words.\n\n### Approach\n- **DP**: `dp[i]` is true if string up to index `i` can be segmented.\n- We check all prefixes `j < i` and if `dp[j]` is true and substring `j` to `i` is in the dictionary, then `dp[i]` becomes true.\n\n### Time Complexity\n- **O(N^2)** where N is the length of the string.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Dynamic Programming"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-77",
+    "question": "What is the Minimum Cost to Connect All Points?",
+    "answer": "This is a direct application of finding a Minimum Spanning Tree (MST). Given a list of points on a 2D plane, find the minimum cost to connect all points such that there is exactly one path between any two points.\n\n### Cost Function\n- Often defined as the **Manhattan distance** between points: `|x1 - x2| + |y1 - y2|`.\n\n### Approach\n- Can use Kruskal's or Prim's algorithm. Since every point can connect to every other point, the graph is dense (E = V^2), making Prim's algorithm with a min-heap or simple array a good choice.\n\n### Time Complexity\n- **O(V^2)** using Prim's without heap, or **O(E log V)** with heap.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Graphs"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-79",
+    "question": "What is the A* Search Algorithm?",
+    "answer": "**A* Search** is a graph traversal and path search algorithm, which is often used in computer science due to its completeness, optimality, and optimal efficiency.\n\n### Formula\n- It uses a best-first search and finds a least-cost path from a given initial node to one goal node.\n- It calculates `f(n) = g(n) + h(n)`:\n  - `g(n)`: Actual cost from start to node `n`.\n  - `h(n)`: Heuristic estimate of cost from `n` to goal.\n\n### Key Property\n- The heuristic must be **admissible** (never overestimates the cost) to guarantee an optimal solution.\n\n### Use Cases\n- Pathfinding in video games.\n- AI navigation.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Graphs",
+      "Artificial Intelligence"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-80",
+    "question": "What is Branch and Bound?",
+    "answer": "**Branch and Bound (B&B)** is an algorithm design paradigm which is generally used for solving combinatorial optimization problems. These problems are typically exponential in terms of time complexity and may require exploring all possible permutations in the worst case.\n\n### How It Works\n- **Branching**: Dividing the problem into subproblems.\n- **Bounding**: Calculating a bound on the best solution possible in a subproblem.\n- If the bound is worse than the current best solution, we can **prune** that branch (discard it).\n\n### Comparison with Backtracking\n- Backtracking uses DFS and doesn't use bounds to prune (usually).\n- B&B uses BFS or Best-First Search and uses bounds to prune early.\n\n### Use Cases\n- Solving TSP.\n- Integer Programming.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-84",
+    "question": "How is Binary Search a Divide and Conquer algorithm?",
+    "answer": "Binary Search follows the Divide and Conquer paradigm by reducing the problem size in each step.\n\n### Steps\n1. **Divide**: Check the middle element.\n2. **Conquer**: If target is smaller than middle, search left half. If larger, search right half. (Only one subproblem is solved, unlike Merge Sort).\n3. **Combine**: No combine step needed as the result is found directly.\n\n### Time Complexity\n- **O(log N)**",
+    "difficulty": "Easy",
+    "tags": [
+      "Algorithms",
+      "Searching",
+      "Divide and Conquer"
+    ],
+    "level": "basic"
+  },
+  {
+    "id": "dsa-85",
+    "question": "What is the Closest Pair of Points problem?",
+    "answer": "Given a set of points in a 2D plane, find the pair of points with the smallest distance between them.\n\n### Divide and Conquer Approach\n1. Sort points by X-coordinate.\n2. Divide the set into two halves.\n3. Recursively find the closest distance in left and right halves (let min be `d`).\n4. Check if there is a pair with one point in left half and one in right half with distance `< d`. This involves looking at a strip of width `2d` around the dividing line.\n\n### Time Complexity\n- **O(N log N)** using a clever merge step to keep Y-coordinates sorted.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Divide and Conquer"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-86",
+    "question": "How to find the Median of two sorted arrays of different sizes?",
+    "answer": "This can be solved in logarithmic time using Divide and Conquer.\n\n### Approach\n- We want to partition the combined array into two halves such that all elements in the left half are smaller than all elements in the right half.\n- We can perform a binary search on the smaller array to find the correct partition point.\n- Let partition in array 1 be `i` and in array 2 be `j`. We need `L1 <= R2` and `L2 <= R1`.\n\n### Time Complexity\n- **O(log(min(N, M)))**",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Searching",
+      "Divide and Conquer"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-88",
+    "question": "How to solve Maximum Subarray Sum using Divide and Conquer?",
+    "answer": "While Kadane's algorithm is O(N), the Divide and Conquer approach is O(N log N) and is a good exercise in the paradigm.\n\n### Approach\n- Divide the array into two halves.\n- The maximum subarray sum can be in:\n  1. The left half.\n  2. The right half.\n  3. Crossing the midpoint.\n- Find max of these three.\n\n### Crossing Subarray\n- Find max sum starting from mid and going left, and max sum starting from mid+1 and going right. Add them.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Divide and Conquer"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-90",
+    "question": "How to find a Peak Element in an array?",
+    "answer": "A peak element is an element that is strictly greater than its neighbors. An array may have multiple peak elements, we need to find any one.\n\n### Divide and Conquer Approach\n- Use a modified binary search.\n- If the middle element is greater than its neighbors, it's a peak.\n- If the left neighbor is greater, there must be a peak in the left half.\n- If the right neighbor is greater, there must be a peak in the right half.\n\n### Time Complexity\n- **O(log N)**",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Searching",
+      "Divide and Conquer"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-93",
+    "question": "How to solve a Sudoku puzzle using Backtracking?",
+    "answer": "Sudoku is a logic-based, combinatorial number-placement puzzle. Backtracking is a common way to solve it programmatically.\n\n### Approach\n- Find an empty location.\n- Try placing numbers 1 to 9.\n- Check if the number is valid in the current row, column, and 3x3 box.\n- If valid, recursively try to fill the rest of the grid.\n- If no number leads to a solution, reset the cell and backtrack.\n\n### Time Complexity\n- **O(9^(N*N))** in the worst case, but heavily pruned by validity checks.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Backtracking"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-95",
+    "question": "Explain the Subset Sum Problem.",
+    "answer": "Given a set of non-negative integers and a value `sum`, determine if there is a subset of the given set with sum equal to given `sum`.\n\n### Approaches\n1. **Backtracking**: Try including and excluding each element. Good for small sets or when we need to find all subsets.\n2. **Dynamic Programming**: Pseudo-polynomial time `O(N * sum)`. Good for large sets with small sum values.\n\n### Backtracking Tree\n- At each node, we branch based on whether we include the current element or not.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Backtracking",
+      "Dynamic Programming"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-96",
+    "question": "What is a Hamiltonian Cycle?",
+    "answer": "A **Hamiltonian Path** in an undirected graph is a path that visits each vertex exactly once. A **Hamiltonian Cycle** is a Hamiltonian path that is a cycle.\n\n### Approach (Backtracking)\n- Start from a vertex.\n- Add vertices to the path one by one, checking if they are adjacent to the previous vertex and not already visited.\n- If all vertices are included and there is an edge from the last to the first vertex, a cycle is found.\n\n### Complexity\n- The problem is **NP-complete**.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Graphs",
+      "Backtracking"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-97",
+    "question": "Explain the m-Coloring Problem.",
+    "answer": "Given an undirected graph and a number `m`, determine if the graph can be colored with at most `m` colors such that no two adjacent vertices have the same color.\n\n### Approach (Backtracking)\n- Try coloring vertices one by one.\n- For each vertex, try all available colors (1 to `m`).\n- Check if the current color assignment is safe (no adjacent vertex has the same color).\n- If safe, recurse for the next vertex. If not, try the next color or backtrack.\n\n### Complexity\n- **O(m^V)** where V is the number of vertices.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Graphs",
+      "Backtracking"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-98",
+    "question": "What is the Knight's Tour Problem?",
+    "answer": "A knight is placed on the first block of an empty board and, moving according to the rules of chess, must visit each square exactly once.\n\n### Approach (Backtracking)\n- Try all 8 possible moves for a knight from the current position.\n- If a move is valid (within board and not visited), make the move and recurse.\n- If all squares are visited, solution found. Else, backtrack.\n\n### Optimization\n- **Warnsdorff's Rule**: Move to the square that has the fewest onward moves. This drastically reduces the search space.",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Backtracking"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "dsa-100",
+    "question": "How does Graph Coloring relate to Map Coloring?",
+    "answer": "**Map Coloring** is a specific application of **Graph Coloring**. Any map on a plane can be represented as a graph where regions are vertices and sharing a border means an edge connects them.\n\n### Four Color Theorem\n- States that any map in a plane can be colored using at most **four colors** in such a way that regions sharing a common boundary (other than a single point) do not share the same color.\n- This translates to saying that every planar graph is 4-colorable.\n\n### Use Cases of Graph Coloring\n- Register allocation in compilers.\n- Exam scheduling (avoiding conflicts).\n- Frequency assignment in mobile networks.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Graphs",
+      "Applications"
+    ],
+    "level": "advanced"
+  }
+]

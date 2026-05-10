@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "mobile-dev-1",
+    "question": "What is the difference between Native and Cross-Platform Mobile Development?",
+    "answer": "Native mobile development involves building apps for a specific platform (iOS or Android) using platform-specific languages (Swift/Objective-C for iOS, Kotlin/Java for Android) and tools (Xcode, Android Studio). This approach offers the best performance, full access to device hardware features, and a highly responsive user experience because the code communicates directly with the platform's native APIs without any bridge or translation layer. However, it requires maintaining two separate codebases, which increases development time and cost. On the other hand, Cross-Platform development allows developers to write code once and run it on multiple platforms. Frameworks like Flutter (using Dart) and React Native (using JavaScript) are popular choices. They use a bridge or custom rendering engine to translate the code into native components. This significantly reduces development time and cost but may introduce performance overhead, especially for complex UI animations or heavy computation, and access to new native features might be delayed until the framework updates.\n\n### Architecture Comparison\n\n```mermaid\ngraph TD\n    subgraph Native iOS\n        Code1[Swift Code] -->|Direct Access| APIs1[iOS Native APIs]\n        APIs1 --> Hardware1[iOS Hardware]\n    end\n    \n    subgraph Cross-Platform (React Native)\n        Code2[JS Code] -->|Bridge| Bridge[Bridge / JSI]\n        Bridge --> APIs2[iOS/Android APIs]\n        APIs2 --> Hardware2[Hardware]\n    end\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "Architecture",
+      "Native",
+      "Cross-Platform"
+    ]
+  },
+  {
+    "id": "mobile-dev-2",
+    "question": "Explain the Android Activity Lifecycle vs iOS UIViewController Lifecycle.",
+    "answer": "Understanding the lifecycle of screens is crucial in mobile development to manage resources, save state, and provide a smooth user experience. In Android, the core component is the **Activity**, and its lifecycle is managed by the system. The key states are `onCreate()` (where layout is initialized), `onStart()` (app becomes visible), `onResume()` (app gains focus and interaction starts), `onPause()` (app loses focus but is visible), `onStop()` (app is no longer visible), and `onDestroy()` (activity is removed from memory). In iOS, the lifecycle revolves around the **UIViewController**. The key methods are `loadView()` (creates the view hierarchy), `viewDidLoad()` (called after loading, ideal for initialization), `viewWillAppear()` (called before view appears), `viewDidAppear()` (called after view appears), `viewWillDisappear()` (called before view disappears), and `viewDidDisappear()` (called after view disappears). While Android focuses on focus and visibility transitions, iOS focuses more on the view hierarchy's presence on the screen. Both systems require careful handling to prevent memory leaks and ensure that data is not lost when the OS kills the background process to reclaim memory.\n\n### Lifecycle Comparison Flow\n\n```mermaid\ngraph LR\n    subgraph Android Activity\n        onCreate --> onStart\n        onStart --> onResume\n        onResume -->|Paused| onPause\n        onPause -->|Stopped| onStop\n        onStop --> onDestroy\n    end\n    \n    subgraph iOS UIViewController\n        viewDidLoad --> viewWillAppear\n        viewWillAppear --> viewDidAppear\n        viewDidAppear -->|Disappearing| viewWillDisappear\n        viewWillDisappear --> viewDidDisappear\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Lifecycle",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "mobile-dev-3",
+    "question": "What is the difference between ARC (iOS) and Garbage Collection (Android)?",
+    "answer": "Memory management is handled differently in iOS and Android. iOS uses **ARC (Automatic Reference Counting)**, which is a compile-time feature. ARC automatically inserts retain and release calls into the code to manage the reference count of objects. When an object's reference count drops to zero, it is immediately deallocated from memory. This approach is highly deterministic and does not cause runtime pauses, resulting in smooth performance and low memory overhead. However, developers must be careful about retain cycles (strong reference cycles), which require using `weak` or `unowned` references to break. On the other hand, Android uses a **Garbage Collector (GC)**, which is a runtime feature. The GC runs periodically in the background to identify and reclaim memory occupied by objects that are no longer reachable from the root set. While it relieves developers from worrying about retain cycles, the GC execution can cause unpredictable frame drops (jank) if it takes too long to run, although modern Android runtimes (ART) have significantly optimized this process. GC systems generally require more memory overhead compared to ARC to operate efficiently without frequent runs.\n\n### Memory Management Workflow\n\n```mermaid\ngraph TD\n    subgraph ARC (iOS)\n        Obj1[Object] -->|Strong Ref| Obj2[Object]\n        Obj2 -->|Count = 0| Dealloc[Immediate Deallocation]\n    end\n    \n    subgraph GC (Android)\n        Root[Root Set] --> Node1[Reachable Object]\n        Node2[Unreachable Object] -->|GC Pass| Reclaim[Memory Reclaimed]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Memory Management",
+      "iOS",
+      "Android"
+    ]
+  },
+  {
+    "id": "mobile-dev-4",
+    "question": "Explain Declarative UI vs Imperative UI in Mobile Development.",
+    "answer": "The paradigm of UI development has shifted significantly in recent years. Traditional UI development used the **Imperative** approach. In this model, developers write code that explicitly instructs the system on *how* to change the UI state step-by-step. For example, in Android's XML views or iOS Storyboards, you find a button by ID and call `button.setText('Loading')` and `button.setEnabled(false)` when a state changes. This often leads to complex state synchronization bugs because the view holds its own state. The modern approach is **Declarative UI**, used in SwiftUI and Jetpack Compose. In this model, developers describe *what* the UI should look like for a given state. The framework automatically updates the view hierarchy when the state changes. You simply declare `Text(state.isLoading ? 'Loading' : 'Submit')` and the framework handles the rest. This creates a single source of truth, reduces boilerplate code, and makes the code much easier to read and maintain. The framework calculates the difference between the old and new view trees and applies only the necessary changes to the screen.\n\n### UI State Flow\n\n```mermaid\ngraph TD\n    subgraph Imperative\n        Event1[Event] --> Action1[Find View]\n        Action1 --> Action2[Update View Property]\n        Action2 --> Screen1[Rendered Screen]\n    end\n    \n    subgraph Declarative\n        Event2[Event] --> State[Update State]\n        State --> ViewFunc[View Function]\n        ViewFunc --> Screen2[Rendered Screen]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "UI",
+      "SwiftUI",
+      "Jetpack Compose"
+    ]
+  },
+  {
+    "id": "mobile-dev-5",
+    "question": "How does State Management work in Flutter?",
+    "answer": "In Flutter, state management is the process of managing the data that the app depends on to render its UI. Flutter is a declarative framework, meaning the UI is a function of the state (`UI = f(state)`). When the state changes, the framework rebuilds the widgets that depend on that state. There are two types of state: **Ephemeral State** (local state, like the current page in a PageView, managed using `StatefulWidget` and `setState`) and **App State** (shared state, like user authentication or a shopping cart, managed using external libraries). Popular state management solutions include Provider, Riverpod, Bloc, and Redux. **Provider** is a wrapper around `InheritedWidget` that allows you to expose values to descendant widgets and rebuild them when the value changes. **Bloc (Business Logic Component)** uses streams to handle events and emit states, enforcing a strict separation of concerns and making the code highly testable. Choosing the right solution depends on the app's complexity; for simple apps, Provider or Riverpod is sufficient, while for large enterprise apps, Bloc provides better structure and maintainability.\n\n### Bloc Pattern Flow\n\n```mermaid\ngraph LR\n    UI[UI Widget] -->|Dispatches Event| Bloc[Bloc Component]\n    Bloc -->|Processes Business Logic| State[New State]\n    State -->|Rebuilds UI| UI\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Flutter",
+      "State Management"
+    ]
+  },
+  {
+    "id": "mobile-dev-6",
+    "question": "What is SSL Pinning and why is it important in Mobile Apps?",
+    "answer": "SSL Pinning (Secure Sockets Layer Pinning) is a security technique used in mobile applications to prevent Man-in-the-Middle (MitM) attacks. By default, when an app makes an HTTPS connection, it trusts any certificate signed by a trusted Root Certificate Authority (CA) installed on the device. However, attackers can install a malicious CA certificate on a compromised device and intercept the traffic to read sensitive data like passwords or credit card info. SSL Pinning prevents this by associating a specific certificate or public key with the target server inside the app. During the TLS handshake, the app compares the server's certificate with the pinned certificate. If they match, the connection is allowed; otherwise, the connection is rejected immediately. There are two types: **Certificate Pinning** (pinning the entire certificate, which requires app updates when the certificate expires) and **Public Key Pinning** (pinning only the public key, which is more flexible as the certificate can be renewed without changing the key). This ensures that the app only communicates with the legitimate server, even if the device's trust store is compromised.\n\n### SSL Pinning Verification\n\n```mermaid\ngraph TD\n    App[Mobile App] -->|HTTPS Request| Server[Backend Server]\n    Server -->|Sends Certificate| App\n    App -->|Check against Pinned Key| Decision{Match?}\n    Decision -->|Yes| Connect[Allow Connection]\n    Decision -->|No| Block[Reject Connection]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "SSL Pinning",
+      "Networking"
+    ]
+  },
+  {
+    "id": "mobile-dev-7",
+    "question": "Explain Local Storage options in Android (Room) and iOS (Core Data).",
+    "answer": "Mobile applications often need to store data locally for offline access, caching, or performance reasons. Both Android and iOS provide powerful ORM (Object-Relational Mapping) libraries over SQLite. In Android, the recommended solution is **Room**. Room provides an abstraction layer over SQLite to allow fluent database access while leveraging the full power of SQLite. It uses annotations like `@Entity`, `@Dao`, and `@Database` to generate the boilerplate code, provides compile-time verification of SQL queries, and integrates perfectly with LiveData and RxJava for reactive UI updates. In iOS, the standard solution is **Core Data**. Core Data is not just a database; it is a full object graph and persistence framework. It allows you to manage the model layer objects in your application, provides features like change tracking, undo/redo, and lazy loading. While Room is a wrapper around SQLite and feels more like working with SQL, Core Data abstracts the storage completely and you interact with managed objects. Both require careful handling of database migrations when the schema changes in newer app versions to prevent data loss or app crashes.\n\n### Database Architecture\n\n```mermaid\ngraph TD\n    subgraph Android Room\n        App1[App Code] --> DAO[Data Access Object]\n        DAO --> SQLite1[SQLite DB]\n    end\n    \n    subgraph iOS Core Data\n        App2[App Code] --> Context[NSManagedObjectContext]\n        Context --> Coordinator[PersistentStoreCoordinator]\n        Coordinator --> SQLite2[SQLite DB]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Storage",
+      "Android",
+      "iOS",
+      "Core Data",
+      "Room"
+    ]
+  },
+  {
+    "id": "mobile-dev-8",
+    "question": "What is App Thinning (iOS) and App Bundle (Android)?",
+    "answer": "To optimize the download size and installation footprint of mobile applications, both platforms have introduced dynamic delivery mechanisms. In iOS, this is known as **App Thinning**. It consists of three components: **Slicing** (the app store creates specific variants of the app containing only the resources and executable code needed for the specific device downloading it, like 2x vs 3x images), **On-Demand Resources** (resources like game levels are downloaded only when needed by the user), and **Bitcode** (allowing Apple to re-optimize the app binary for new hardware without requiring a new submission). In Android, the solution is the **Android App Bundle (.aab)**. When a developer uploads an .aab to Google Play, the store uses it to generate and serve optimized APKs that match the user's device configuration (screen density, CPU architecture, and language). This replaces the old method of uploading a fat APK containing all assets for all devices. Both approaches ensure that users download the minimum amount of data required, saving bandwidth and storage space on the device.\n\n### Dynamic Delivery Workflow\n\n```mermaid\ngraph TD\n    Dev[Developer] -->|Uploads| Bundle[App Bundle / Archive]\n    Bundle -->|Store Optimization| PlayStore[App Store / Google Play]\n    PlayStore -->|Serves Device Specific APK/IPA| Phone1[Device A (ARM64, xhdpi)]\n    PlayStore -->|Serves Device Specific APK/IPA| Phone2[Device B (ARMv7, mdpi)]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Optimization",
+      "Deployment",
+      "iOS",
+      "Android"
+    ]
+  },
+  {
+    "id": "mobile-dev-9",
+    "question": "Explain Push Notification Architecture using APNs and FCM.",
+    "answer": "Push notifications allow servers to send data to mobile devices even when the app is not running in the foreground. Because maintaining a persistent connection from every app to its server would drain the device battery, OS vendors provide centralized notification services. For iOS, this is **APNs (Apple Push Notification service)**, and for Android, it is **FCM (Firebase Cloud Messaging)**. The workflow begins when the app starts; it requests a unique token from the OS service (APNs/FCM). The app then sends this token to the app's backend server and saves it. When the server wants to send a notification, it sends a payload along with the target device's token to APNs or FCM. The OS service then takes responsibility for delivering the message to the device. The device OS receives the payload, wakes up the app if necessary, and displays the notification in the system tray. This architecture ensures that the device only maintains a single persistent connection to Apple or Google servers, significantly saving battery life and network data.\n\n### Push Notification Flow\n\n```mermaid\nsequenceDiagram\n    participant App as Mobile App\n    participant OS as APNs / FCM\n    participant Server as Backend Server\n    \n    App->>OS: Request Token\n    OS-->>App: Return Token\n    App->>Server: Send Token to Save\n    Server->>OS: Send Notification Payload + Token\n    OS->>App: Deliver Push Notification\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Notifications",
+      "APNs",
+      "FCM",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "mobile-dev-10",
+    "question": "What is the difference between Deep Linking and Universal Links?",
+    "answer": "Linking users directly to specific content inside a mobile app from an external source is achieved through deep linking. Traditional **Deep Linking** uses custom URL schemes (e.g., `myapp://product/123`). While simple to implement, they have a major drawback: if the app is not installed, the link fails with an error or does nothing, and there is no standard fallback. Moreover, any app can register the same scheme, leading to conflicts. To solve this, Apple introduced **Universal Links** (and Android introduced **App Links**). These are standard HTTP/HTTPS links (e.g., `https://mywebsite.com/product/123`) that point to both a web page and a location in the app. If the app is installed, the OS intercepts the URL and opens the app directly without showing a prompt. If the app is not installed, the link opens in the web browser as a normal fallback. To verify ownership and prevent conflicts, the app must include a digital asset links file (or Apple App Site Association file) hosted on the web domain, proving that the app developer owns the website.\n\n### Linking Behavior\n\n```mermaid\ngraph TD\n    Link[User Clicks Link] --> Type{Link Type}\n    Type -->|Custom Scheme| Custom[myapp://path]\n    Custom --> AppInstalled1{Installed?}\n    AppInstalled1 -->|Yes| OpenApp1[Open App]\n    AppInstalled1 -->|No| Error[Fail / No Action]\n    \n    Type -->|Universal Link| Web[https://website.com/path]\n    Web --> AppInstalled2{Installed?}\n    AppInstalled2 -->|Yes| OpenApp2[Open App]\n    AppInstalled2 -->|No| OpenBrowser[Open in Browser]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Deep Linking",
+      "iOS",
+      "Android",
+      "Universal Links"
+    ]
+  },
+  {
+    "id": "mobile-dev-11",
+    "question": "What is Dependency Injection and how is it used in Mobile Apps?",
+    "answer": "Dependency Injection (DI) is a design pattern used to implement IoC (Inversion of Control), allowing the creation of dependent objects outside of a class and passing those dependencies to a class in various ways. In mobile apps, DI is crucial for creating modular, testable, and maintainable code. Without DI, classes create their own dependencies, leading to tight coupling and making unit testing difficult because you cannot easily mock dependencies. Popular DI frameworks include Dagger and Hilt for Android, and Swinject or custom containers for iOS. Hilt is built on top of Dagger and simplifies its usage by providing standard components for Android classes (like Activities and ViewModels) and handling their lifecycle automatically. By using DI, we can easily swap implementations (e.g., using a mock network service for testing instead of the real one), manage object lifecycles efficiently, and keep our classes focused on their primary responsibility rather than creating objects.\n\n### Dependency Injection Workflow\n\n```mermaid\ngraph TD\n    subgraph Without DI\n        ClassA[Class A] -->|Creates| ClassB[Class B]\n    end\n    \n    subgraph With DI\n        Injector[DI Container / Injector] -->|Provides| ClassB2[Class B]\n        Injector -->|Injects into| ClassA2[Class A]\n        ClassA2 -->|Uses| ClassB2\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "DI",
+      "Dagger",
+      "Hilt",
+      "Swinject"
+    ]
+  },
+  {
+    "id": "mobile-dev-12",
+    "question": "Compare Reactive Programming (RxJava/RxSwift) with Coroutines/Combine.",
+    "answer": "Reactive programming is a paradigm concerned with data streams and the propagation of change. For a long time, **RxJava** (Android) and **RxSwift** (iOS) were the dominant libraries for handling asynchronous tasks and event-driven code in mobile apps. They use Observables to emit streams of data and operators to transform them. While extremely powerful, they have a steep learning curve and can lead to complex code (callback hell if not used properly). Modern alternatives have emerged as first-class citizens in the platforms: **Coroutines** (Kotlin/Android) and **Combine** (Swift/iOS). Coroutines allow writing asynchronous code in a sequential, imperative style using `suspend` functions, making it much easier to read and debug. Combine is Apple's native framework for processing values over time, providing a declarative Swift API. Coroutines are generally preferred in Android now because they are lightweight and integrated into the language, while Combine is the standard for SwiftUI apps. Both modern solutions reduce external dependencies and provide better performance integration with the OS.\n\n### Async Pattern Comparison\n\n```mermaid\ngraph TD\n    subgraph Rx (Streams)\n        Stream[Observable] -->|map| Op1[Operator]\n        Op1 -->|filter| Op2[Operator]\n        Op2 -->|subscribe| Observer[Observer]\n    end\n    \n    subgraph Coroutines (Sequential)\n        direction TB\n        Step1[suspend fun getData]\n        Step1 -->|Await| Step2[suspend fun processData]\n        Step2 -->|Return| Result[Final Result]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Async",
+      "RxJava",
+      "Coroutines",
+      "Combine"
+    ]
+  },
+  {
+    "id": "mobile-dev-13",
+    "question": "Explain app architecture patterns: MVVM vs VIPER.",
+    "answer": "Choosing the right architecture is essential for app scalability and testability. **MVVM (Model-View-ViewModel)** is the most popular pattern for modern mobile apps, especially with declarative UI frameworks like SwiftUI and Jetpack Compose. In MVVM, the View observes the ViewModel, which holds the UI state and handles business logic. The ViewModel communicates with the Model (repository/data source). It provides great separation of concerns and is easy to test. On the other hand, **VIPER** is a highly modular architecture based on Clean Architecture principles, popular in large iOS projects. It stands for View, Interactor (business logic), Presenter (mapping data to view), Entity (models), and Router (navigation). VIPER separates responsibilities even further than MVVM, making classes very small and focused, which is great for large teams working on the same codebase. However, VIPER introduces a lot of boilerplate code and can be over-engineering for simple or medium-sized apps, whereas MVVM strikes a good balance between simplicity and separation.\n\n### VIPER Architecture Flow\n\n```mermaid\ngraph TD\n    View[View] <--> Presenter[Presenter]\n    Presenter <--> Interactor[Interactor]\n    Interactor <--> Entity[Entity]\n    Presenter --> Router[Router]\n    Router --> NewView[Next View]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "MVVM",
+      "VIPER"
+    ]
+  },
+  {
+    "id": "mobile-dev-14",
+    "question": "How is Background Processing handled in Android and iOS?",
+    "answer": "Mobile operating systems strictly control background processing to preserve battery life and ensure system responsiveness. In Android, the standard for background work is **WorkManager**. It is part of Android Jetpack and is used for persistent, deferrable background work. It handles compatibility issues across different OS versions and ensures that tasks run even if the app restarts or the device reboots. For immediate, short-lived tasks, Coroutines or Foreground Services are used. In iOS, background processing is managed by the **Background Tasks** framework (introduced in iOS 13). Apps can register for background app refresh or background processing tasks. The system decides when to run these tasks based on factors like battery level and user usage patterns. iOS also provides specific background modes for tasks like audio playback, location updates, and VoIP. Both platforms require developers to respect system constraints; failure to do so can lead to the OS terminating the app or rejecting it from the store for excessive battery drain.\n\n### Background Task Execution\n\n```mermaid\ngraph TD\n    App[App in Background] -->|Schedule| Scheduler[OS Scheduler]\n    Scheduler -->|Criteria Met| Task[Execute Task]\n    Task -->|Notify| System[Complete & Save State]\n    \n    style Scheduler fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Background Processing",
+      "Android",
+      "iOS",
+      "WorkManager"
+    ]
+  },
+  {
+    "id": "mobile-dev-15",
+    "question": "Explain Image Loading and Caching strategies in Mobile Apps.",
+    "answer": "Loading images efficiently is one of the biggest performance challenges in mobile apps, as images consume significant memory and network bandwidth. A good image loading strategy involves asynchronous loading, downsampling, and multi-level caching. Popular libraries like Glide or Coil (Android) and Kingfisher (iOS) handle this automatically. The standard strategy is to use a **Three-Level Cache**: 1. **Memory Cache**: Images are stored in memory (RAM) for instant access. This is the fastest but limited in size. 2. **Disk Cache**: Images are saved to the device's local storage. This is slower than RAM but persists across app restarts. 3. **Network**: If not found in cache, the image is downloaded from the server, then saved to disk and memory caches. Downsampling is also critical; if an image is 2000x2000 pixels but displayed in a 100x100 view, the library should decode it at the smaller size to save memory. This prevents Out-Of-Memory (OOM) errors and keeps list scrolling smooth.\n\n### Image Caching Flow\n\n```mermaid\ngraph TD\n    Request[Load Image] -->|Check| Mem{In Memory?}\n    Mem -->|Yes| Display1[Display Image]\n    Mem -->|No| Disk{On Disk?}\n    Disk -->|Yes| LoadMem[Load to Memory] --> Display1\n    Disk -->|No| Net[Download from Network] --> SaveDisk[Save to Disk] --> LoadMem\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance",
+      "Images",
+      "Caching"
+    ]
+  },
+  {
+    "id": "mobile-dev-16",
+    "question": "Difference between Unit Testing and UI Testing in Mobile Apps?",
+    "answer": "Testing is critical for maintaining app quality as it grows. **Unit Testing** focuses on testing individual components or functions in isolation, without relying on the UI or external systems like networks or databases. In Android, JUnit and Mockito are commonly used, while iOS uses XCTest. Unit tests are extremely fast to execute and help verify business logic correctness. **UI Testing** (or Functional Testing), on the other hand, tests the app from the user's perspective by interacting with the UI elements. Tools like Espresso (Android) and XCUITest (iOS) are used to simulate clicks, swipes, and text input, and verify that the screen displays the expected output. UI tests run on a real device or emulator, making them much slower than unit tests. A healthy testing strategy follows the Testing Pyramid: a large number of fast unit tests at the bottom, a medium number of integration tests, and a small number of slow, high-fidelity UI tests at the top to cover critical user flows.\n\n### Testing Pyramid\n\n```mermaid\ngraph TD\n    subgraph Pyramid\n        UI[UI Tests - Slow, High Cost] --> Int[Integration Tests]\n        Int --> Unit[Unit Tests - Fast, Low Cost]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing",
+      "Unit Test",
+      "UI Test"
+    ]
+  },
+  {
+    "id": "mobile-dev-17",
+    "question": "How do you profile and detect Memory Leaks in Mobile Apps?",
+    "answer": "Memory leaks occur when objects are no longer needed by the app but are still referenced by other active objects, preventing the Garbage Collector or ARC from reclaiming their memory. Over time, memory leaks lead to increased memory usage and eventually cause the app to crash with an Out-Of-Memory (OOM) error. To detect leaks, developers use profiling tools provided by the IDEs. In Android Studio, the **Memory Profiler** shows a realtime graph of memory usage. You can capture a heap dump and analyze it to see which objects are retaining memory. A popular library for automatic leak detection in Android is **LeakCanary**, which monitors the lifecycle and notifies you when a memory leak occurs. In iOS, Xcode provide the **Instruments** app, specifically the Leaks and Allocations instruments. It can automatically detect leaked memory and show the retain tree that points to the source of the leak. Common causes of leaks include holding static references to context/activities, unclosed streams, and retain cycles in closures/blocks.\n\n### Memory Leak Detection\n\n```mermaid\ngraph TD\n    Profile[Run App with Profiler] --> Monitor[Monitor Memory Graph]\n    Monitor -->|Spike / No Drop| Dump[Capture Heap Dump]\n    Dump --> Analyze[Analyze Retain Tree]\n    Analyze --> Find[Identify Leaking Object]\n    Find --> Fix[Break Reference Cycle]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Performance",
+      "Memory Leaks",
+      "Profiling"
+    ]
+  },
+  {
+    "id": "mobile-dev-18",
+    "question": "Explain Localization and Internationalization in Mobile Apps.",
+    "answer": "To reach a global audience, mobile apps must support multiple languages and cultural formats. **Internationalization (i18n)** is the process of designing and preparing the app codebase to support multiple locales without hardcoding strings or formats. **Localization (l10n)** is the actual process of translating the resources and adapting the content for a specific locale. In Android, this is handled by creating specific resource folders like `values-es/strings.xml` for Spanish. In iOS, you use `.strings` or `.stringsdict` files. Beyond text translation, localization involves handling plural rules (which vary greatly between languages), date and time formats, currency symbols, and text direction (Left-to-Right vs Right-to-Left for languages like Arabic). Both platforms provide system APIs to format numbers and dates automatically based on the user's device settings. Testing localized UIs is also important to ensure that translated strings, which might be longer than the original English, do not break the UI layout or get truncated.\n\n### i18n vs l10n Flow\n\n```mermaid\ngraph LR\n    Code[App Code] -->|i18n| Resource[Resource Files / Keys]\n    Resource -->|l10n| LangEN[English strings.xml]\n    Resource -->|l10n| LangES[Spanish strings.xml]\n    Resource -->|l10n| LangAR[Arabic strings.xml]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Localization",
+      "i18n",
+      "l10n"
+    ]
+  },
+  {
+    "id": "mobile-dev-19",
+    "question": "What is Accessibility (A11y) in Mobile Apps and how do you implement it?",
+    "answer": "Accessibility (A11y) in mobile apps ensures that the application is usable by everyone, including people with vision, hearing, motor, or cognitive impairments. Both Android and iOS provide powerful screen readers: **TalkBack** for Android and **VoiceOver** for iOS. To implement accessibility, developers must ensure that all interactive UI elements have descriptive accessibility labels. For example, an icon-only button with a trash can should have a label like \"Delete Item\" so the screen reader can read it aloud. Other important considerations include supporting dynamic font sizes (so users can increase text size in system settings), maintaining high color contrast for readability, and ensuring that touch targets are large enough (minimum 44x44 points/dp) for users with motor impairments. Implementing accessibility is not only a best practice for reaching more users but is also a legal requirement in many jurisdictions for public and enterprise applications.\n\n### Accessibility Principles\n\n```mermaid\ngraph TD\n    A11y[Mobile Accessibility] --> Vision[Screen Readers & Contrast]\n    A11y --> Motor[Large Touch Targets]\n    A11y --> Hearing[Captions & Transcripts]\n    A11y --> Cognitive[Simple Navigation]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Accessibility",
+      "A11y",
+      "UI"
+    ]
+  },
+  {
+    "id": "mobile-dev-20",
+    "question": "What are the common reasons for App Store and Play Store rejections?",
+    "answer": "Submitting an app to the Apple App Store or Google Play Store requires adhering to strict guidelines. Failure to comply leads to app rejection. **Apple** is known for its rigorous manual review process. Common reasons for iOS rejection include: crashes and bugs during review, broken links, placeholder content, incomplete documentation (like not providing a test account), and violating privacy guidelines (e.g., asking for permissions not used in the app). Apple also strictly enforces the use of in-app purchases for digital goods and rejects apps that try to bypass their 30% fee. **Google Play** relies more on automated scans but has become stricter. Common reasons for Android rejection include: violation of intellectual property (using brand names in title or screenshots), deceptive behavior, inappropriate content, and improper use of sensitive permissions (like background location or SMS access). To avoid rejections, developers should thoroughly test the app, provide clear privacy policies, and read the respective guidelines (App Store Review Guidelines and Google Play Developer Program Policies) before submission.\n\n### App Submission Workflow\n\n```mermaid\ngraph TD\n    Build[Create App Build] --> Upload[Upload to Store]\n    Upload --> Review[Store Review Process]\n    Review -->|Pass| Publish[App Published]\n    Review -->|Fail| Reject[App Rejected]\n    Reject --> Fix[Fix Issues] --> Upload\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Deployment",
+      "App Store",
+      "Play Store",
+      "Guidelines"
+    ]
+  },
+  {
+    "id": "mobile-dev-21",
+    "question": "What is client-side Rate Limiting and why is it used in Mobile Apps?",
+    "answer": "While rate limiting is typically handled by the backend server to protect against DDoS attacks and abuse, client-side rate limiting (or throttling) is used in mobile apps to improve user experience and save network bandwidth and battery. It involves restricting the number of times an app can make a specific network request or trigger a heavy operation within a given timeframe. For example, if a user types in a search bar, the app should not send a request for every single keystroke. Instead, it should use **Debouncing** (waiting for the user to stop typing for a few milliseconds before sending the request) or **Throttling** (sending requests at a maximum fixed rate, e.g., once every 500ms). This prevents flooding the server with unnecessary requests, reduces data usage, and keeps the UI smooth by avoiding excessive rendering of search results. Implementing this usually involves using reactive operators in Rx or coroutine operators like `debounce` in Kotlin Flows or Combine.\n\n### Debounce vs Throttle\n\n```mermaid\ngraph TD\n    subgraph Debounce\n        Event1[Type A] --> Wait1[Wait 300ms]\n        Event2[Type B] --> Wait1\n        Wait1 -->|No more events| Action1[Send Request]\n    end\n    \n    subgraph Throttle\n        Event3[Type A] --> Action2[Send Request]\n        Event4[Type B] --> Ignore[Ignore until interval ends]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking",
+      "Performance",
+      "Throttling"
+    ]
+  },
+  {
+    "id": "mobile-dev-22",
+    "question": "How does GraphQL benefit Mobile App Development compared to REST?",
+    "answer": "GraphQL is a query language for APIs that allows clients to request exactly the data they need and nothing more. In mobile development, where network bandwidth and latency are critical constraints, GraphQL offers significant advantages over traditional REST APIs. In a REST API, endpoints are fixed, and the server returns a predefined JSON structure. This often leads to **Over-fetching** (receiving data the app doesn't need, wasting bandwidth) or **Under-fetching** (not receiving enough data, requiring the app to make multiple sequential network calls to different endpoints to populate a single screen). GraphQL solves both problems by allowing the mobile app to specify the exact fields it requires in a single query. This reduces payload size and the number of network roundtrips, significantly improving app performance on slow cellular networks. Libraries like Apollo Client (available for both iOS and Android) handle caching and state management efficiently, making GraphQL a powerful choice for data-heavy mobile applications.\n\n### REST vs GraphQL Request\n\n```mermaid\ngraph TD\n    subgraph REST\n        App1[Mobile App] -->|GET /users/1| Server1[Server]\n        Server1 -->|Returns full user object| App1\n    end\n    \n    subgraph GraphQL\n        App2[Mobile App] -->|Query: { user { name } }| Server2[Server]\n        Server2 -->|Returns only name| App2\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking",
+      "GraphQL",
+      "REST"
+    ]
+  },
+  {
+    "id": "mobile-dev-23",
+    "question": "Explain Real-time Data handling in Mobile Apps using WebSockets.",
+    "answer": "For applications that require real-time data updates, such as chat apps, live sports tickers, or collaborative tools, standard HTTP request-response polling is inefficient. Polling wastes battery and bandwidth by making requests even when there is no new data. Instead, mobile apps use **WebSockets**. A WebSocket provides a full-duplex, bidirectional communication channel over a single, long-lived TCP connection. Once the connection is established, either the client or the server can send data at any time without the overhead of establishing a new connection for each message. This allows for near-instantaneous updates. However, handling WebSockets in mobile apps requires careful management: the app must handle connection drops gracefully when the user moves between Wi-Fi and cellular networks, implement automatic reconnection strategies with exponential backoff, and properly close the connection when the app goes to the background to avoid draining the device battery. Often, libraries like Socket.IO or cloud services like Firebase Realtime Database abstract these complexities for developers.\n\n### WebSocket Connection Flow\n\n```mermaid\nsequenceDiagram\n    participant App as Mobile App\n    participant Server as Server\n    \n    App->>Server: HTTP Upgrade Request (Handshake)\n    Server-->>App: 101 Switching Protocols\n    Note over App, Server: Bidirectional WebSocket Connection Open\n    App->>Server: Send Message\n    Server->>App: Push Event Data\n    Server->>App: Push Event Data\n    App->>Server: Close Connection\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Networking",
+      "WebSockets",
+      "Real-time"
+    ]
+  },
+  {
+    "id": "mobile-dev-24",
+    "question": "Keychain (iOS) vs Keystore (Android) for Secure Storage.",
+    "answer": "Storing sensitive data like user passwords, access tokens, or biometric keys in plain text (like in SharedPreferences or UserDefaults) is a major security risk because anyone with root access to the device can read it. To solve this, both platforms provide secure, hardware-backed storage systems. In iOS, this is the **Keychain**. Keychain provides a secure encrypted database for storing small chunks of sensitive data. It persists across app uninstalls and can be shared between apps from the same developer. In Android, the system is known as the **Android Keystore system**. Keystore does not store the data itself; instead, it generates and stores cryptographic keys. These keys are used to encrypt data before saving it to local storage. Both systems can be backed by hardware security modules (like Apple's Secure Enclave or Android's Trusted Execution Environment), making it extremely difficult for attackers to extract the keys even if the main OS is compromised. They also integrate with biometric authentication (FaceID/TouchID and Fingerprint) to require user authentication before accessing the stored secrets.\n\n### Secure Storage Architecture\n\n```mermaid\ngraph TD\n    subgraph App Layer\n        App[Mobile App] -->|Request Secret| API[Storage API]\n    end\n    \n    subgraph Secure Hardware\n        API -->|Access Key| SE[Secure Enclave / TEE]\n        SE -->|Return Decrypted Data| API\n    end\n    \n    style SE fill:#ef4444,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "Keychain",
+      "Keystore"
+    ]
+  },
+  {
+    "id": "mobile-dev-25",
+    "question": "What is Code Obfuscation and why do we use ProGuard/R8?",
+    "answer": "Mobile applications are distributed as compiled binaries (APKs or IPAs), but they can be easily decompiled back into readable source code using reverse engineering tools. This exposes the app's business logic, API keys, and security mechanisms to attackers. To prevent this, developers use **Code Obfuscation**. Obfuscation modifies the source code to make it extremely difficult for humans to understand while preserving its functionality for the machine. In Android, this is handled by **ProGuard** or its modern replacement, **R8** (which is enabled by default in Android Studio). R8 performs three main tasks: 1. **Obfuscation**: Renames classes, fields, and methods with short, meaningless names (e.g., `UserService` becomes `a`). 2. **Shrinking**: Removes unused code and resources, reducing the app size. 3. **Optimization**: Optimizes the bytecode for better performance. While iOS apps are compiled to machine code and are harder to reverse engineer than Android's bytecode, similar tools can still be used to obfuscate strings and class names. Obfuscation does not make the app 100% secure, but it significantly raises the bar for attackers trying to reverse engineer the app.\n\n### Obfuscation Result\n\n```mermaid\ngraph LR\n    subgraph Original Code\n        A[class UserAccount] --> B[fun authenticateUser]\n    end\n    \n    subgraph Obfuscated Code\n        C[class a] --> D[fun b]\n    end\n    \n    A -->|Obfuscator| C\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "Obfuscation",
+      "ProGuard",
+      "R8"
+    ]
+  },
+  {
+    "id": "mobile-dev-26",
+    "question": "Explain CI/CD for Mobile Apps and tools like Fastlane.",
+    "answer": "Continuous Integration and Continuous Deployment (CI/CD) for mobile apps automate the process of building, testing, and distributing apps. Unlike web development, mobile CI/CD faces unique challenges: builds require specific operating systems (macOS is required for iOS builds), code signing with certificates and provisioning profiles is complex, and app distribution involves waiting for review from Apple and Google. A typical mobile CI/CD pipeline triggers on a git push, runs unit tests, builds the app binary, signs it, and uploads it to testing platforms like TestFlight or Firebase App Distribution, or directly to the stores. **Fastlane** is an open-source tool that has become the industry standard for automating these tasks. It allows developers to define \"lanes\" in a Ruby-based configuration file to automate tasks like generating screenshots, handling code signing (Fastlane Match), building the app, and uploading it to the store with a single command. Fastlane can be integrated with CI servers like GitHub Actions, Jenkins, or Bitrise to provide fully automated deployment pipelines.\n\n### CI/CD Pipeline Flow\n\n```mermaid\ngraph TD\n    Git[Git Push] --> CI[CI Server]\n    CI --> Test[Run Tests]\n    Test -->|Pass| Build[Build & Sign App]\n    Build --> Dist[Distribute to Beta / Store]\n    \n    style Build fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "CI/CD",
+      "Fastlane"
+    ]
+  },
+  {
+    "id": "mobile-dev-27",
+    "question": "What are Feature Flags and Remote Config in Mobile Apps?",
+    "answer": "Feature Flags (or feature toggles) are a technique that allows developers to enable or disable features in an application at runtime without deploying new code. In mobile development, where app updates must go through store review processes that can take hours or days, feature flags are incredibly valuable. They are often managed using a **Remote Config** service (like Firebase Remote Config). The app fetches configuration parameters from the server on startup or periodically and uses them to control its behavior. This enables several powerful workflows: 1. **Phased Rollouts**: You can enable a new feature for only 5% of users to monitor for crashes before rolling it out to everyone. 2. **A/B Testing**: You can show different UI variations to different user groups to see which one performs better. 3. **Kill Switch**: If a new feature introduced a critical bug, you can disable it instantly from the server without waiting for an emergency app store update. Developers must ensure that the app has sensible default values in case network issues prevent fetching the remote configuration.\n\n### Remote Config Workflow\n\n```mermaid\ngraph TD\n    Server[Remote Config Server] -->|Fetch Config| App[Mobile App]\n    App -->|Check Flag| Decision{Feature X Enabled?}\n    Decision -->|Yes| Show[Show New Feature]\n    Decision -->|No| Hide[Hide / Show Old Feature]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Feature Flags",
+      "Remote Config"
+    ]
+  },
+  {
+    "id": "mobile-dev-28",
+    "question": "How do Analytics and Crash Reporting work in Mobile Apps?",
+    "answer": "To understand how users interact with an app and to maintain its quality, developers integrate analytics and crash reporting tools. **Analytics** involves tracking user events (like button clicks, screen views, and purchases) to understand user behavior and improve the product. Services like Firebase Analytics or Mixpanel are commonly used. **Crash Reporting** tools, such as Firebase Crashlytics or Sentry, automatically capture uncaught exceptions and crashes that occur on users' devices. When a crash occurs, the library captures the stack trace, device model, OS version, and custom logs leading up to the crash, and uploads this data to the server when network is available. Because code obfuscation (like R8 or ProGuard in Android and dSYM files in iOS) makes stack traces unreadable (showing line numbers in file `a.b`), developers must upload mapping files to the crash reporting service to **De-obfuscate** the stack traces back into readable source code lines. This allows developers to quickly identify and fix critical bugs affecting users in production.\n\n### Crash Reporting Flow\n\n```mermaid\ngraph TD\n    App[App Crashes] --> Capture[Capture Stack Trace]\n    Capture --> Cache[Save to Disk]\n    Cache -->|On Next Start| Upload[Upload to Server]\n    Upload --> Dashboard[View on Dashboard with Line Numbers]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Analytics",
+      "Crashlytics",
+      "Debugging"
+    ]
+  },
+  {
+    "id": "mobile-dev-29",
+    "question": "Explain In-App Purchases (IAP) architecture.",
+    "answer": "In-App Purchases (IAP) allow apps to sell digital goods and content directly within the application. Both Apple and Google provide their own payment systems and require apps to use them for digital goods (taking a commission, typically 15-30%). There are generally four types of IAPs: **Consumables** (used once and can be bought again, like game coins), **Non-Consumables** (bought once and do not expire, like unlocking a premium feature), **Auto-Renewing Subscriptions** (recurs billing users, like Netflix), and **Non-Renewing Subscriptions** (limited time access). A secure IAP architecture involves three parties: the App, the Store (Apple/Google), and the App's Backend Server. When a user buys something, the store provides a secure **Receipt** or token to the app. To prevent fraud (like users faking receipts), the app should send this receipt to its backend server. The server then validates the receipt directly with Apple or Google's validation servers before granting the digital goods to the user. This server-to-server validation is critical for securing revenue.\n\n### IAP Validation Flow\n\n```mermaid\nsequenceDiagram\n    participant App as Mobile App\n    participant Store as Apple / Google Store\n    participant Server as Backend Server\n    \n    App->>Store: Initiate Purchase\n    Store-->>App: Return Receipt\n    App->>Server: Send Receipt for Validation\n    Server->>Store: Validate Receipt\n    Store-->>Server: Receipt Valid\n    Server-->>App: Grant Digital Content\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Monetization",
+      "IAP",
+      "Security"
+    ]
+  },
+  {
+    "id": "mobile-dev-30",
+    "question": "What is Dynamic Delivery and Feature Modules in Android?",
+    "answer": "Dynamic Delivery is a feature of the Android App Bundle that allows Google Play to deliver certain parts of the app dynamically to users based on demand or device configuration. Instead of including all features in the base APK that every user downloads, developers can split the app into a **Base Module** and one or more **Feature Modules** (Dynamic Features). This allows for several delivery options: 1. **On-Demand Delivery**: The feature is not included in the initial download. The app requests Google Play to download and install the module only when the user tries to use that specific feature (e.g., a heavy photo editor inside a social media app). 2. **Conditional Delivery**: Features are delivered only to devices that meet specific conditions, such as specific hardware features (e.g., AR support) or users in specific countries. 3. **Instant App**: The module can be run instantly without full installation. This significantly reduces the initial app size, improving conversion rates for downloads, and allows large apps to stay modular and organized.\n\n### Dynamic Feature Architecture\n\n```mermaid\ngraph TD\n    subgraph App Bundle\n        Base[Base Module]\n        Feature1[Dynamic Feature A]\n        Feature2[Dynamic Feature B]\n    end\n    \n    User[User] -->|Initial Download| Base\n    Base -->|Requests on demand| Feature1\n    Feature1 -->|Downloaded from Play Store| User\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Optimization",
+      "Android",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "mobile-dev-31",
+    "question": "How do you implement Biometric Authentication in Mobile Apps?",
+    "answer": "Biometric authentication (Face ID, Touch ID, Fingerprint) provides a secure and convenient way for users to log into apps or authorize sensitive actions. Both platforms provide APIs to access device biometrics without exposing the actual biometric data (like face scans or fingerprint images) to the app. In iOS, you use the **LocalAuthentication** framework. You check if biometrics are available using `canEvaluatePolicy` and then prompt the user using `evaluatePolicy`. In Android, you use the **BiometricPrompt** API, which provides a standard system dialog across different Android versions and device manufacturers. The data itself is stored securely in the device's hardware (Secure Enclave on iOS, TEE on Android). The OS handles the matching and only returns a success or failure boolean to the app. For maximum security, successful biometric authentication should be used to unlock a cryptographic key in the Keystore/Keychain, which is then used to decrypt user data or tokens.\n\n### Biometric Auth Flow\n\n```mermaid\ngraph TD\n    App[App Requests Auth] --> API[System Biometric API]\n    API --> Dialog[Show System Dialog]\n    Dialog --> Hardware[Hardware Sensor]\n    Hardware -->|Match| API\n    API -->|Success/Fail| App\n    \n    style Hardware fill:#ef4444,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "Biometrics",
+      "FaceID",
+      "Fingerprint"
+    ]
+  },
+  {
+    "id": "mobile-dev-32",
+    "question": "Explain Data Encryption at Rest in Mobile Applications.",
+    "answer": "Data encryption at rest ensures that data stored on the device's local storage is unreadable if the device is lost, stolen, or accessed by a malicious application. Both iOS and Android provide built-in full-disk encryption, but apps often need to add an extra layer of encryption for highly sensitive data. In Android, libraries like **EncryptedSharedPreferences** or SQLCipher for Room can be used. EncryptedSharedPreferences automatically encrypts keys and values using keys stored in the Android Keystore. In iOS, you can use the **Data Protection API** by setting the `accessibility` attribute when saving files or Keychain items (e.g., `kSecAttrAccessibleWhenUnlocked`). For database encryption, SQLCipher is a popular open-source extension to SQLite that provides transparent 256-bit AES encryption of database files. This ensures that even if an attacker manages to extract the database file from the device backup or through root access, they cannot read the content without the decryption key.\n\n### Encryption at Rest\n\n```mermaid\ngraph LR\n    App[App Data] -->|Encrypt with Key| Crypto[Encryption Engine]\n    Crypto -->|Saves| Storage[Encrypted File / DB]\n    Key[Key in Keystore/Keychain] --> Crypto\n    \n    style Key fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "Encryption",
+      "Storage"
+    ]
+  },
+  {
+    "id": "mobile-dev-33",
+    "question": "How do you optimize App Launch Time?",
+    "answer": "App launch time is a critical metric for user retention; users expect apps to open and become interactive within a few seconds. App launch is categorized into three types: **Cold Launch** (app starts from scratch, slowest), **Warm Launch** (app is in memory but needs to redraw), and **Hot Launch** (app is fully in memory and just brought to foreground). To optimize cold launch time, developers should focus on: 1. **Lazy Initialization**: Do not initialize all libraries and services in the `Application.onCreate()` or `AppDelegate` during startup. Only initialize what is strictly needed for the first screen. 2. **Optimize Layouts**: Use flat view hierarchies to reduce layout measurement time. 3. **Avoid Main Thread Blocking**: Do not perform heavy I/O operations or network calls on the main thread during startup. 4. **Baseline Profiles (Android)**: Provide a list of classes and methods that the OS should pre-compile to improve app startup speed. Continuous monitoring using Firebase Performance or Xcode Instruments is essential to prevent regressions.\n\n### Cold Launch Timeline\n\n```mermaid\ngraph TD\n    Click[User Clicks Icon] --> OS[OS Creates Process]\n    OS --> Init[App Initialization]\n    Init --> Create[First Screen Created]\n    Create --> Draw[First Frame Drawn]\n    Draw --> Idle[App Interactive]\n    \n    style Init fill:#ef4444,color:#fff\n    style Create fill:#ef4444,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Performance",
+      "Optimization",
+      "App Launch"
+    ]
+  },
+  {
+    "id": "mobile-dev-34",
+    "question": "How do you implement retry logic for failed network requests?",
+    "answer": "In mobile environments, network connections are often unstable as users move between Wi-Fi and cellular networks or enter dead zones. Simply failing a request and showing an error message provides a poor user experience. Implementing smart retry logic can make the app feel more robust. A common strategy is **Exponential Backoff with Jitter**. Instead of retrying immediately, the app waits for a short duration (e.g., 1 second). If it fails again, it doubles the wait time (2 seconds, then 4 seconds, etc.). Jitter adds a small amount of random noise to the wait time to prevent all devices from retrying at the exact same time and overwhelming the server (Thundering Herd problem). In reactive programming with Rx or Combine, this can be implemented using operators like `retryWhen`. In Kotlin Coroutines, it can be written with a simple loop and `delay()`. It is important to set a maximum number of retries and only retry for transient errors (like network timeouts or 5xx server errors), not for client errors like 4xx (e.g., Invalid credentials).\n\n### Exponential Backoff\n\n```mermaid\ngraph TD\n    Req[Send Request] -->|Fail| Wait1[Wait 1s] --> Req\n    Req -->|Fail| Wait2[Wait 2s] --> Req\n    Req -->|Fail| Wait3[Wait 4s] --> Req\n    Req -->|Success| Done[Complete]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking",
+      "Resilience",
+      "Retry"
+    ]
+  },
+  {
+    "id": "mobile-dev-35",
+    "question": "Explain Clean Architecture in Mobile Development.",
+    "answer": "Clean Architecture, popularized by Robert C. Martin (Uncle Bob), is a software design philosophy that separates the elements of a design into ring levels. The main rule of Clean Architecture is that code dependencies can only point inwards. The core of the application contains the business logic (Entities and Use Cases), which are independent of any external frameworks, UI, or databases. In mobile development, a typical Clean Architecture implementation has three layers: 1. **Data Layer**: Handles data retrieval from network, database, or cache. Contains Repositories and Data Sources. 2. **Domain Layer**: The most important layer. It contains the business logic, Entities, and Use Cases (interactors). It is purely Kotlin/Swift and has no dependencies on Android/iOS frameworks. 3. **Presentation Layer**: Handles the UI and user interaction. Contains Views and ViewModels (or Presenters). This architecture makes the app highly testable (since business logic can be tested with pure unit tests) and maintainable, as changing the database or UI framework does not affect the core business logic.\n\n### Clean Architecture Layers\n\n```mermaid\ngraph TD\n    subgraph Presentation Layer\n        View --> ViewModel\n    end\n    subgraph Domain Layer\n        ViewModel --> UseCase[Use Case / Interactor]\n        UseCase --> Entity\n    end\n    subgraph Data Layer\n        UseCase --> Repository\n        Repository --> Network[Remote Data Source]\n        Repository --> DB[Local Data Source]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Clean Architecture"
+    ]
+  },
+  {
+    "id": "mobile-dev-36",
+    "question": "What is the difference between Skia and Impeller in Flutter?",
+    "answer": "Flutter is unique because it doesn't use native platform OEM widgets; instead, it draws every pixel of its UI using its own rendering engine. For years, Flutter relied on **Skia**, an open-source 2D graphics library used by Google Chrome and Android. While Skia is powerful, it suffered from a major issue on iOS: **Shader Compilation Jank**. When a new animation is shown for the first time, Skia compiles the required shaders at runtime, causing a noticeable frame drop (jank). To solve this, the Flutter team developed **Impeller**, a new rendering engine designed specifically for Flutter. Impeller pre-compiles a small, fixed set of shaders during the app build time, eliminating runtime shader compilation jank. It also makes better use of modern graphics APIs like Metal on iOS and Vulkan on Android, providing more predictable performance and smoother animations. Impeller is now the default rendering engine on iOS and is being rolled out for Android.\n\n### Rendering Engine Comparison\n\n```mermaid\ngraph TD\n    subgraph Skia\n        Code1[Dart Code] -->|Runtime| ShaderCompile[Shader Compilation]\n        ShaderCompile -->|Causes Jank| Render1[Draw to Screen]\n    end\n    \n    subgraph Impeller\n        Code2[Dart Code] -->|Build Time| PreCompile[Pre-compiled Shaders]\n        PreCompile -->|Smooth| Render2[Draw to Screen]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Flutter",
+      "Rendering",
+      "Performance"
+    ]
+  },
+  {
+    "id": "mobile-dev-37",
+    "question": "Explain the transition from Bridge to JSI in React Native.",
+    "answer": "React Native allows building mobile apps using JavaScript. Traditionally, communication between the JavaScript thread and the Native thread was handled by **The Bridge**. The bridge used asynchronous JSON messages to pass data back and forth. This meant that calling a native function required serializing the arguments to JSON, sending them over the bridge, deserializing them on the native side, and vice versa. This created a performance bottleneck, especially for high-frequency events like touch interactions, scrolling, or animations. To solve this, the React Native team introduced the **JSI (JavaScript Interface)** as part of the new architecture. JSI is a lightweight, general-purpose layer written in C++ that allows the JavaScript engine to hold a reference to C++ host objects and invoke methods on them directly. This eliminates the need for JSON serialization and the bridge, allowing for synchronous communication between JS and Native code, resulting in massive performance improvements and enabling complex animations that were previously impossible in React Native.\n\n### React Native Architecture\n\n```mermaid\ngraph LR\n    subgraph Old Architecture\n        JS1[JS Thread] -->|JSON Bridge| Native1[Native Thread]\n    end\n    \n    subgraph New Architecture\n        JS2[JS Thread] -->|Direct Call via JSI| Native2[Native Thread]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "React Native",
+      "Architecture",
+      "JSI"
+    ]
+  },
+  {
+    "id": "mobile-dev-38",
+    "question": "What are iOS App Extensions and how do they work?",
+    "answer": "iOS App Extensions allow an app to extend its functionality and content to other parts of the iOS system outside the main app container. Users can interact with extensions in the notification center, the share sheet, or as home screen widgets. Common types of extensions include: **Widget Extensions** (displaying glanceable info on the home screen), **Share Extensions** (sharing content from other apps to your app), and **Notification Service Extensions** (modifying remote notification content before display, e.g., to decrypt it or download an image). App extensions are not standalone apps; they must be delivered within a containing app. They run in a separate process with their own memory limits (often much lower than the main app, e.g., 30MB for widgets). Because they run in separate processes, they cannot access the main app's memory directly. Communication between the main app and the extension is handled using shared user defaults via an **App Group** or by reading/writing to a shared container on the disk.\n\n### App Extension Architecture\n\n```mermaid\ngraph TD\n    subgraph App Sandbox\n        App[Main App]\n    end\n    subgraph Extension Sandbox\n        Ext[App Extension]\n    end\n    App -->|Reads/Writes| Shared[Shared App Group Container]\n    Ext -->|Reads/Writes| Shared\n    OS[iOS System] -->|Launches| Ext\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "iOS",
+      "App Extensions",
+      "Widgets"
+    ]
+  },
+  {
+    "id": "mobile-dev-39",
+    "question": "What are Broadcast Receivers in Android and when do you use them?",
+    "answer": "Broadcast Receivers are Android components that allow an app to register for system or application-wide broadcast events. When an event occurs, the system routes the broadcast to all apps that have registered to receive it. There are two types of broadcasts: **System Broadcasts** (sent by the Android system, like `ACTION_BATTERY_LOW`, `CONNECTIVITY_CHANGE`, or `BOOT_COMPLETED`) and **Custom Broadcasts** (sent by applications to communicate between components or different apps). A receiver can be registered in two ways: **Manifest-declared** (statically in the `AndroidManifest.xml`, which allows the app to be woken up by the system to handle the event even if it wasn't running) or **Context-registered** (dynamically in code, which only receives events while the component context is valid). To prevent security risks and battery drain, modern Android versions have strictly limited static broadcast registrations. For most use cases that previously used static broadcasts, Google now recommends using `WorkManager` with constraints.\n\n### Broadcast Receiver Flow\n\n```mermaid\ngraph TD\n    System[Android System] -->|Broadcast Event| Router[Package Manager / System]\n    Router -->|Triggers| Receiver[Broadcast Receiver]\n    Receiver -->|Starts| Work[WorkManager / Service]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Android",
+      "Broadcast Receiver",
+      "Components"
+    ]
+  },
+  {
+    "id": "mobile-dev-40",
+    "question": "What is Deferred Deep Linking?",
+    "answer": "Standard deep linking works only if the app is already installed on the user's device. If the app is not installed, the link usually falls back to a website or the App Store page, and the specific content context (like a specific product the user was looking at) is lost. **Deferred Deep Linking** solves this problem by preserving the link context through the app installation process. When a user clicks a deferred deep link and does not have the app, they are directed to the App Store. After they download and open the app for the first time, the app retrieves the original link data that triggered the installation. This allows the app to navigate the user directly to the specific product or offer they clicked on originally, providing a seamless onboarding experience and significantly increasing conversion rates. Implementing deferred deep linking usually requires third-party attribution platforms like Branch.io or AppsFlyer, as they use device fingerprinting and secure match techniques to bridge the gap across the App Store installation.\n\n### Deferred Deep Linking Flow\n\n```mermaid\nsequenceDiagram\n    participant User as User\n    participant Store as App Store\n    participant App as Mobile App\n    participant Server as Attribution Server\n    \n    User->>Server: Click Link (App not installed)\n    Server->>Store: Redirect to App Store\n    User->>Store: Download & Open App\n    App->>Server: Request Original Link Data\n    Server-->>App: Return Product ID 123\n    App->>User: Show Product 123 Screen\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Deep Linking",
+      "Deferred Deep Linking",
+      "Onboarding"
+    ]
+  },
+  {
+    "id": "mobile-dev-41",
+    "question": "How do Runtime Permissions work in Android and iOS?",
+    "answer": "To protect user privacy, both Android (since 6.0 Marshmallow) and iOS require apps to request permissions at runtime rather than granting all permissions at install time. When an app needs access to a dangerous feature (like camera, location, or contacts), it must check if it already has the permission. If not, it requests the permission from the user, showing a system dialog. In iOS, you must also provide a usage description string in the `Info.plist` file (e.g., `NSCameraUsageDescription`), which is displayed in the dialog to explain *why* the app needs the permission. In Android, the request is handled using `ActivityCompat.requestPermissions`. If the user denies the permission, both platforms allow the app to show a custom rationale explaining the need before asking again. If the user permanently denies it, the app should guide the user to the system settings to enable it manually. Good practice is to request permissions only when needed (contextual request) rather than all at once on app startup.\n\n### Permission Request Flow\n\n```mermaid\ngraph TD\n    App[App Needs Feature] --> Check{Has Permission?}\n    Check -->|Yes| Use[Use Feature]\n    Check -->|No| Request[Show System Dialog]\n    Request --> User{User Choice}\n    User -->|Allow| Use\n    User -->|Deny| Rationale[Show Rationale / Disable Feature]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "Permissions",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "mobile-dev-42",
+    "question": "How do you handle Conflict Resolution in Offline-First Apps?",
+    "answer": "Offline-first apps allow users to modify data without an internet connection and sync changes later. This introduces the problem of data conflicts when the same data is modified on different devices or on the server simultaneously. There are several strategies for conflict resolution: 1. **Last Write Wins (LWW)**: The most common and simplest approach. The update with the latest timestamp is kept, and the other is discarded. While simple, it can lead to data loss. 2. **Merge / Custom Logic**: The app attempts to merge the changes. For example, if user A edits the title and user B edits the description, both changes are kept. 3. **Deterministic algorithms (CRDTs)**: Conflict-free Replicated Data Types allow mathematical merging of data without conflicts, ideal for collaborative apps. 4. **Manual Resolution**: The app shows the conflict to the user and asks them to choose which version to keep. Implementing offline-first requires a robust local database (like Room or Realm) and a sync engine that can track modifications (using flags like `isDirty` or entity tags/versions) to know what needs to be uploaded when the connection returns.\n\n### Conflict Resolution\n\n```mermaid\ngraph TD\n    App[Local Edit] --> Sync[Sync with Server]\n    Sync --> Check{Version Conflict?}\n    Check -->|No| Save[Save Data]\n    Check -->|Yes| Resolve{Strategy}\n    Resolve -->|LWW| TakeLatest[Take Latest Timestamp]\n    Resolve -->|Manual| Prompt[Ask User]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Storage",
+      "Offline-First",
+      "Data Sync"
+    ]
+  },
+  {
+    "id": "mobile-dev-43",
+    "question": "What is the benefit of using Vector Graphics over Bitmap images in Mobile Apps?",
+    "answer": "Mobile devices come in a wide variety of screen sizes and pixel densities (from ldpi to xxxhdpi in Android, and 1x, 2x, 3x in iOS). Using traditional bitmap images (like PNG or JPEG) requires creating multiple versions of every asset to ensure they look sharp on high-density screens and don't waste memory on low-density ones. This inflates the app's download size. **Vector Graphics** (like SVG, VectorDrawable in Android, or PDFs/SF Symbols in iOS) solve this by describing images using geometric shapes and paths rather than pixels. This means a single vector file can scale infinitely to any size or density without losing quality or becoming blurry. Using vector graphics significantly reduces the app's asset size and simplifies the development workflow, as designers only need to provide a single file. However, vector graphics are not suitable for complex images like photographs, as rendering complex paths requires more CPU processing than simply displaying a grid of pixels. For icons and simple illustrations, vectors are the best practice.\n\n### Scaling Comparison\n\n```mermaid\ngraph LR\n    subgraph Bitmap\n        Img1[Small PNG] -->|Scale Up| Img2[Blurry / Pixelated Image]\n    end\n    \n    subgraph Vector\n        Vec1[Small SVG] -->|Scale Up| Vec2[Sharp Image at any size]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "UI",
+      "Images",
+      "Vector Graphics"
+    ]
+  },
+  {
+    "id": "mobile-dev-44",
+    "question": "What is Server-Driven UI in Mobile Apps and when is it used?",
+    "answer": "Server-Driven UI is an architectural pattern where the backend server determines the layout, structure, and content of the mobile app's screen rather than hardcoding it in the app's source code. In a traditional app, the server sends raw data (JSON), and the app decides how to render it. In Server-Driven UI, the server sends a response that describes the UI components to render (e.g., `type: 'banner', title: 'Sale', imageUrl: '...'`). The app acts as a renderer that understands these component types. This approach is highly powerful because it allows companies to change the app's layout, run A/B tests, or launch new campaigns instantly without waiting for an app store release and review process. It is used by large companies like Airbnb, Spotify, and Lyft for dynamic screens like homepages or checkout flows. However, it requires a complex infrastructure to ensure that the app handles unknown component types gracefully and that network latency does not cause a poor user experience.\n\n### Server-Driven UI Flow\n\n```mermaid\ngraph TD\n    App[Mobile App] -->|Request Screen| Server[Backend Server]\n    Server -->|Returns UI Schema JSON| App\n    App -->|Parses Schema| Renderer[UI Renderer Engine]\n    Renderer -->|Displays| Screen[Dynamic UI Screen]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Server-Driven UI"
+    ]
+  },
+  {
+    "id": "mobile-dev-45",
+    "question": "How do you protect Mobile Apps against Reverse Engineering?",
+    "answer": "While it is impossible to make a mobile app 100% secure against a determined attacker with physical access to the device, several techniques can significantly increase the difficulty of reverse engineering. Beyond code obfuscation (using R8 or ProGuard), developers should implement: 1. **Root/Jailbreak Detection**: Checking if the device has been rooted (Android) or jailbroken (iOS). Rooted devices allow attackers to bypass system security controls and access private app data. Apps can refuse to run or disable sensitive features on such devices. 2. **Emulator/Debugger Detection**: Detecting if the app is running in an emulator or if a debugger is attached, which are common environments for analyzing app behavior. 3. **SafetyNet / Play Integrity (Android) and DeviceCheck (iOS)**: Using official platform APIs to verify the integrity of the device and the app binary against tampering. 4. **Certificate Pinning**: To prevent traffic interception. Combining these layers provides a defense-in-depth strategy that deters casual attackers and makes advanced attacks much more time-consuming.\n\n### Security Layers\n\n```mermaid\ngraph TD\n    App[Mobile App] --> Layer1[Obfuscation]\n    Layer1 --> Layer2[Root/Jailbreak Check]\n    Layer2 --> Layer3[Integrity APIs]\n    Layer3 --> Layer4[SSL Pinning]\n    Layer4 --> Secure[Access Backend]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "Reverse Engineering",
+      "Anti-Tampering"
+    ]
+  },
+  {
+    "id": "mobile-dev-46",
+    "question": "Difference between Static and Dynamic Libraries in iOS?",
+    "answer": "When developing iOS applications and using third-party code or modularizing your own code, you choose between static and dynamic libraries. A **Static Library** (`.a` file or static framework) is copied directly into the app executable at compile time by the linker. This means the app binary includes all the library's code. This results in faster app launch times because the dynamic linker doesn't need to find and load the library at startup. However, if multiple targets (like an app and an extension) use the same static library, the code is duplicated in both, increasing the total app size. A **Dynamic Library** (`.dylib` or dynamic framework) is not copied into the executable; instead, it is loaded into memory at runtime when needed. This allows multiple targets to share a single copy of the library, reducing disk space. However, loading many dynamic libraries at startup can slow down the app's cold launch time. Since iOS 8, Apple allows third-party dynamic frameworks, and they are required if your project includes Swift code or app extensions.\n\n### Linking Comparison\n\n```mermaid\ngraph TD\n    subgraph Static Linking\n        Code1[App Code] + Lib1[Static Lib] --> Exec1[Fat App Binary]\n    end\n    \n    subgraph Dynamic Linking\n        Code2[App Code] --> Exec2[App Binary]\n        Exec2 -->|Loads at Runtime| Lib2[Dynamic Lib file]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "iOS",
+      "Architecture",
+      "Frameworks"
+    ]
+  },
+  {
+    "id": "mobile-dev-47",
+    "question": "Compare Hybrid Apps (Cordova/Ionic) with Native and Cross-Platform.",
+    "answer": "Mobile development approaches can be categorized into three main types based on how they render UI and execute code. **Native Apps** use platform languages (Swift/Kotlin) and UI components, offering maximum performance and full hardware access but requiring dual codebases. **Cross-Platform Apps** (Flutter, React Native) share a single codebase (Dart/JS) and either compile to native components or use a high-performance custom rendering engine, offering near-native performance. **Hybrid Apps** (using frameworks like Apache Cordova or Ionic) run a web application (HTML, CSS, JavaScript) inside a native container called a **WebView** (essentially an embedded browser). Hybrid apps are the easiest to develop for web developers and offer the highest code reuse (you can use your existing website code). However, because they run inside a browser, they have the poorest performance, suffer from clunky UI interactions that don't feel native, and have limited or delayed access to device hardware via plugins. Hybrid approaches are declining in favor of Cross-Platform frameworks like Flutter.\n\n### Tech Stack Comparison\n\n```mermaid\ngraph TD\n    Native[Native] -->|Renders| OEM[Native OEM Widgets]\n    Cross[Cross-Platform] -->|Renders| OEM2[Native Widgets / Canvas]\n    Hybrid[Hybrid] -->|Renders| WV[Browser WebView]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Hybrid",
+      "Webview"
+    ]
+  },
+  {
+    "id": "mobile-dev-48",
+    "question": "What is Grand Central Dispatch (GCD) in iOS?",
+    "answer": "Grand Central Dispatch (GCD) is a low-level C-based API provided by Apple to manage concurrent operations in iOS applications. It abstracts away the complexity of manual thread management by using **Dispatch Queues**. Instead of creating and managing threads directly (which is resource-intensive), developers submit tasks (blocks of code) to dispatch queues, and GCD handles the thread pool execution automatically. There are two types of queues: 1. **Main Queue**: Runs on the main thread and is used exclusively for UI updates. Blocking this queue freezes the app UI. 2. **Global Queues**: Concurrent queues shared by the system, categorized by Quality of Service (QoS) classes like `userInteractive`, `userInitiated`, `utility`, and `background`, depending on the priority of the task. Tasks can be submitted **Synchronously** (blocking the current thread until the task completes) or **Asynchronously** (returning immediately while the task runs in the background). While modern Swift uses `async/await`, GCD remains the underlying engine for concurrency in iOS.\n\n### GCD Queue Execution\n\n```mermaid\ngraph TD\n    MainThread[Main Thread - UI] -->|Dispatch Async| BgQueue[Background Queue]\n    BgQueue --> Task1[Heavy Operation]\n    Task1 -->|Dispatch Async back to Main| UpdateUI[Update UI]\n    UpdateUI --> MainThread\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "iOS",
+      "Concurrency",
+      "GCD"
+    ]
+  },
+  {
+    "id": "mobile-dev-49",
+    "question": "What are Content Providers in Android?",
+    "answer": "Content Providers are one of the four fundamental component types in Android applications. They manage access to a central repository of data. A Content Provider presents data to external applications as one or more tables, similar to a database, and allows other apps to query or modify the data if they have the proper permissions. This is the standard mechanism in Android for sharing data between different applications securely. For example, the system Contacts app uses a Content Provider so that other apps (like WhatsApp or email clients) can read the user's contacts. Content Providers abstract the underlying storage mechanism, which could be a SQLite database, a file, or network storage, and expose data via a standard URI (Uniform Resource Identifier) interface. Apps access Content Providers using a `ContentResolver` object. For security, access can be restricted using custom permissions defined in the manifest.\n\n### Content Provider sharing\n\n```mermaid\ngraph LR\n    AppA[App A] -->|ContentResolver| CP[Content Provider]\n    CP --> DB[(SQLite Database)]\n    AppB[App B] -->|ContentResolver| CP\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Android",
+      "Content Provider",
+      "Data Sharing"
+    ]
+  },
+  {
+    "id": "mobile-dev-50",
+    "question": "Explain App Analytics: Funnels and Cohorts.",
+    "answer": "To measure and improve app performance and user retention, product managers and developers use advanced analytics concepts like Funnels and Cohorts. A **Funnel** analysis tracks a series of sequential steps a user takes towards a specific goal in the app. For example, an e-commerce funnel might be: `App Open -> Product View -> Add to Cart -> Checkout -> Purchase`. By analyzing the funnel, developers can see where the biggest drop-off occurs (e.g., if 80% of users leave at the checkout screen, there is likely a friction point or bug there) and optimize that specific screen. A **Cohort** is a group of users who share a common characteristic or experience within a defined time-span. For example, a cohort could be \"users who installed the app during the Christmas promotion.\" Cohort analysis allows tracking retention over time (e.g., how many users from the Christmas cohort are still active after 30 days compared to the Black Friday cohort). This helps measure the long-term value of marketing campaigns and feature updates.\n\n### Funnel Drop-off\n\n```mermaid\ngraph LR\n    Step1[100% Users Open App] -->|Drop 40%| Step2[60% View Product]\n    Step2 -->|Drop 30%| Step3[30% Add to Cart]\n    Step3 -->|Drop 20%| Step4[10% Complete Purchase]\n    \n    style Step4 fill:#4ade80,color:#fff\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Analytics",
+      "Funnels",
+      "Cohorts"
+    ]
+  },
+  {
+    "id": "mobile-dev-51",
+    "question": "Compare Push Notifications: FCM vs APNs.",
+    "answer": "Push notifications are essential for re-engaging users. Android and iOS use different native services to deliver them. Android uses **FCM (Firebase Cloud Messaging)**, a cross-platform messaging solution that lets you reliably deliver messages at no cost. FCM acts as a hub; you send a message from your server to FCM, and FCM delivers it to the Android device. iOS uses **APNs (Apple Push Notification service)**. APNs is Apple's proprietary service that handles the secure delivery of notifications to iOS devices. While FCM can also send messages to iOS devices (by acting as a wrapper around APNs), iOS apps must still configure APNs certificates or keys in the Firebase console. The key difference is that APNs is strictly for Apple devices and is required for iOS, while FCM is Google's service that supports Android, iOS, and Web. Both services handle device tokens, message payloads, and delivery feedback.\n\n### Push Notification Flow\n\n```mermaid\ngraph LR\n    Server[Backend Server] -->|Send| Hub[FCM Hub]\n    Hub -->|Deliver| Android[Android Device]\n    Hub -->|Forward to| APNs[APNs Service]\n    APNs -->|Deliver| iOS[iOS Device]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Notifications",
+      "FCM",
+      "APNs"
+    ]
+  },
+  {
+    "id": "mobile-dev-52",
+    "question": "What is the difference between Data Binding and View Binding in Android?",
+    "answer": "Both Data Binding and View Binding are features of Android Jetpack designed to replace `findViewById()` and make it easier to interact with views. **View Binding** is the simpler and more lightweight solution. It generates a binding class for each XML layout file, providing direct references to all views with an ID in that layout. It offers null safety and type safety but does not allow binding data directly in the XML. **Data Binding** does everything View Binding does but adds the ability to bind application data directly to the layout components in XML using declarative layout files with the `<layout>` tag. This allows for two-way data binding (e.g., updating a ViewModel property automatically when the user types in an EditText). Data Binding is more powerful but adds more overhead and can make XML harder to debug. For most use cases that don't need direct XML binding, View Binding is preferred for its speed and simplicity.\n\n### Binding Comparison\n\n```mermaid\ngraph TD\n    subgraph View Binding\n        XML1[XML Layout] --> Gen1[Binding Class]\n        Gen1 -->|Direct Ref| Code1[Activity / Fragment]\n    end\n    \n    subgraph Data Binding\n        XML2[XML with layout tag] --> Gen2[Binding Class]\n        Gen2 <-->|Two-way Data| Data[Data Model / ViewModel]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Android",
+      "View Binding",
+      "Data Binding"
+    ]
+  },
+  {
+    "id": "mobile-dev-53",
+    "question": "Explain SwiftUI State Management: @State, @Binding, @ObservedObject.",
+    "answer": "SwiftUI uses a declarative approach to UI development, where the UI is a function of its state. Managing state correctly is crucial for performance and bug-free apps. SwiftUI provides several property wrappers for state management: 1. **@State**: Used for simple, local state that belongs to a single view (like a toggle switch value). It is private to the view and should not be accessed from outside. 2. **@Binding**: Creates a two-way connection between a view and a state property owned by a parent view. It allows a child view to read and modify data owned by the parent without owning it itself. 3. **@ObservedObject**: Used for complex, external data models that conform to the `ObservableObject` protocol. It tells SwiftUI to watch the object for changes (marked with `@Published`) and redraw the view when they occur. Understanding when to use each wrapper ensures that your views update predictably and efficiently.\n\n### SwiftUI State Flow\n\n```mermaid\ngraph TD\n    Parent[Parent View]\n    Child[Child View]\n    \n    Parent -->|Owns @State| State[Local State]\n    Parent -->|Passes as @Binding| Child\n    Child -->|Modifies| State\n    \n    Obj[ObservableObject] -->|Observed by| Parent\n    Obj -->|Observed by| Child\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "iOS",
+      "SwiftUI",
+      "State Management"
+    ]
+  },
+  {
+    "id": "mobile-dev-54",
+    "question": "Explain Jetpack Compose State Management: remember and mutableStateOf.",
+    "answer": "Jetpack Compose, like SwiftUI, is a declarative UI framework. State in Compose is any value that can change over time. To make a composable function stateful and reactive, you use `mutableStateOf` and `remember`. **`mutableStateOf(value)`** creates an observable `MutableState` object. When its value changes, Compose automatically schedules recomposition (redrawing) of any composable functions that read that value. However, during recomposition, the function executes again from the top. If we just use `mutableStateOf`, the state would be reset to its initial value on every recomposition. To prevent this, we wrap it in **`remember`**. `remember` stores the value in the composition tree and remembers it across recompositions. Often used together as `val state = remember { mutableStateOf(initialValue) }` or using property delegation `var state by remember { mutableStateOf(initialValue) }`. For state that needs to survive configuration changes (like screen rotation), `rememberSaveable` is used instead.\n\n### Compose Recomposition\n\n```mermaid\ngraph TD\n    Event[User Interaction] --> Modify[Modify State]\n    Modify -->|Triggers| Recomp[Recomposition]\n    Recomp -->|Reads| State[Remembered State]\n    State -->|Updates| UI[New UI Layout]\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Android",
+      "Jetpack Compose",
+      "State Management"
+    ]
+  },
+  {
+    "id": "mobile-dev-55",
+    "question": "Difference between Mocking and Stubbing in Mobile Testing?",
+    "answer": "When writing unit tests for mobile apps, you often need to isolate the component being tested from its dependencies (like network services or databases). Test doubles are used for this purpose, and the terms Mock and Stub are often confused. A **Stub** is a simple object that provides predetermined answers to calls made during the test. For example, a stubbed network service will always return a successful user profile object without making an actual network call. Stubs are used to provide indirect inputs to the system under test. A **Mock**, on the other hand, is a more advanced object that is pre-programmed with expectations about how it should be called. It verifies that the system under test interacted with the dependency as expected. For example, a mock can verify that the app attempted to call `saveUser()` exactly once when the user clicked the save button. In short: Stubs are for providing data to the test, while Mocks are for verifying behavior.\n\n### Test Doubles\n\n```mermaid\ngraph TD\n    subgraph Stub\n        Test1[Test] -->|Calls| S[Stub Object]\n        S -->|Returns Fixed Data| Test1\n    end\n    \n    subgraph Mock\n        Test2[Test] -->|Performs Action| System[System Under Test]\n        System -->|Calls| M[Mock Object]\n        Test2 -->|Verify Call| M\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing",
+      "Mocks",
+      "Stubs"
+    ]
+  },
+  {
+    "id": "mobile-dev-56",
+    "question": "What is Overdraw in Android and how do you fix it?",
+    "answer": "Overdraw is a performance issue in Android that occurs when the system draws a pixel on the screen multiple times in a single frame. This happens when there are multiple overlapping views, each with its own background color or image. For example, if an Activity has a white background, a layout on top has a white background, and a card view on top of that also has a white background, the system draws that pixel three times. This wastes GPU processing power and can cause frame drops and lag, especially in complex lists. To detect overdraw, Android provides a developer option called **\"Debug GPU Overdraw\"**, which colors the screen based on how many times each pixel was drawn (1x = blue, 2x = green, 3x = pink, 4x = red). To fix overdraw, developers should remove unnecessary backgrounds from layouts, use transparent colors wisely, and use flat view hierarchies to reduce overlapping layers. Modern frameworks like Jetpack Compose naturally reduce overdraw by optimizing the rendering tree.\n\n### Overdraw Visualization\n\n```mermaid\ngraph TD\n    subgraph Screen Pixel\n        Layer1[Window Background] --> Layer2[Layout Background] --> Layer3[Card Background]\n    end\n    Note over Screen Pixel: Drawn 3 times (Overdraw)\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance",
+      "Android",
+      "Overdraw"
+    ]
+  },
+  {
+    "id": "mobile-dev-57",
+    "question": "Explain the iOS App Lifecycle states.",
+    "answer": "An iOS app can be in one of five execution states at any given time, managed by the operating system to optimize resources and battery life: 1. **Not Running**: The app has not been launched or was terminated by the user or the system. 2. **Inactive**: The app is running in the foreground but is not receiving events (for example, when a phone call comes in or the user pulls down the notification center). 3. **Active**: The app is running in the foreground and receiving events. This is the normal interactive state. 4. **Background**: The app is not visible on the screen but is executing code. Apps usually enter this state briefly before being suspended, but apps with background modes (like audio or location) can stay here longer. 5. **Suspended**: The app is in the background but is not executing code. Its memory is preserved, but the system can purge it at any time if it needs memory for other apps. Developers use delegate methods in `AppDelegate` or `SceneDelegate` (or `onChange(of: scenePhase)` in SwiftUI) to respond to these state transitions.\n\n### iOS App States\n\n```mermaid\ngraph TD\n    NotRunning[Not Running] -->|Launch| Inactive\n    Inactive -->|Become Active| Active\n    Active -->|Resign Active| Inactive\n    Inactive -->|Enter Background| Background\n    Background -->|Suspended| Suspended\n    Suspended -->|Terminate| NotRunning\n    Background -->|Wake Up| Inactive\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "iOS",
+      "Lifecycle",
+      "App States"
+    ]
+  },
+  {
+    "id": "mobile-dev-58",
+    "question": "Explain the Android Activity Lifecycle.",
+    "answer": "In Android, an Activity represents a single screen with a user interface. As the user navigates through the app, the activity transitions through different states in its lifecycle. The system calls specific callback methods at each transition: 1. **onCreate()**: Called when the activity is first created. This is where you initialize the UI and load data. 2. **onStart()**: Called when the activity becomes visible to the user. 3. **onResume()**: Called when the activity starts interacting with the user (it has focus). This is where you start animations or camera previews. 4. **onPause()**: Called when another activity comes into the foreground, but this activity is still visible (e.g., a dialog). You should pause heavy operations here. 5. **onStop()**: Called when the activity is no longer visible to the user. You should release resources here. 6. **onDestroy()**: Called before the activity is destroyed (by the user or the system to reclaim memory). Understanding this lifecycle is critical to prevent memory leaks and ensure the app state is preserved when the screen rotates (which destroys and recreates the activity).\n\n### Activity Lifecycle\n\n```mermaid\ngraph TD\n    Created[Created] -->|onCreate| Started[Visible]\n    Started -->|onStart| Resumed[Active / Focused]\n    Resumed -->|onPause| Paused[Partially Visible]\n    Paused -->|onResume| Resumed\n    Paused -->|onStop| Stopped[Hidden]\n    Stopped -->|onDestroy| Destroyed[Destroyed]\n    Stopped -->|onRestart| Started\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Android",
+      "Lifecycle",
+      "Activity"
+    ]
+  },
+  {
+    "id": "mobile-dev-59",
+    "question": "What are Universal Links (iOS) and App Links (Android)?",
+    "answer": "Universal Links (iOS) and App Links (Android) are standard mechanisms that allow a mobile app to handle standard web URLs instead of opening them in a browser. For example, if a user clicks a link to `example.com/product/123` in an email, and they have the Example app installed, the link opens directly in the app showing that product. If the app is not installed, it falls back to opening the website in Safari or Chrome. This provides a seamless user experience. To implement this securely and prevent app hijacking (where a malicious app claims to handle your domain), both platforms require a secure association between the website and the app. In iOS, you place an `apple-app-site-association` (AASA) JSON file on your web server. In Android, you place an `assetlinks.json` file in the `.well-known` directory. The OS fetches these files during app installation or first launch to verify that the app developer actually owns the domain. This ensures that only your authorized app can handle your website's links.\n\n### Link Verification\n\n```mermaid\ngraph TD\n    User[Clicks example.com Link] --> OS[Mobile OS]\n    OS -->|Checks installed apps| App{App handling domain?}\n    App -->|Yes, Verified| OpenApp[Open in App]\n    App -->|No| OpenBrowser[Open in Browser]\n    \n    subgraph Verification at Install\n        Install[App Install] --> Fetch[Fetch assetlinks.json / AASA from Web Server]\n        Fetch --> Verify[Verify App ID matches]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Deep Linking",
+      "Universal Links",
+      "App Links"
+    ]
+  },
+  {
+    "id": "mobile-dev-60",
+    "question": "What is Kotlin Multiplatform (KMP) and how does it work?",
+    "answer": "Kotlin Multiplatform (KMP) is a feature of the Kotlin language that allows developers to share code across different platforms, such as Android, iOS, Web, and Desktop, while still retaining the benefits of native programming. Unlike cross-platform frameworks like Flutter or React Native that share the UI layer, KMP focuses on sharing the **Business Logic** layer (data models, networking, data storage, and processing). The UI layer is still written using native technologies (Jetpack Compose for Android and SwiftUI for iOS). This means you get 100% native performance and full access to platform-specific APIs without the overhead of a bridge or custom rendering engine. KMP works by compiling the shared Kotlin code to platform-specific targets: JVM bytecode for Android and native machine code (via Kotlin/Native) for iOS. It uses an `expect/actual` mechanism that allows shared code to define an interface (expect) and platform-specific modules to provide the implementation (actual) for features that require OS-specific APIs (like bluetooth or file systems).\n\n### KMP Architecture\n\n```mermaid\ngraph TD\n    subgraph Native UI Layer\n        AndUI[Jetpack Compose] \n        iOSUI[SwiftUI]\n    end\n    \n    subgraph Shared KMP Layer\n        Shared[Shared Business Logic - Kotlin]\n        Shared -->|Compiles to| JVM[JVM Bytecode]\n        Shared -->|Compiles to| Native[Native Machine Code]\n    end\n    \n    AndUI --> JVM\n    iOSUI --> Native\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Cross-Platform",
+      "KMP",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "mobile-dev-61",
+    "question": "What is App Store Optimization (ASO)?",
+    "answer": "App Store Optimization (ASO) is the process of improving the visibility and conversion rate of a mobile app within the app stores (Apple App Store and Google Play Store). Similar to SEO for websites, ASO aims to drive more organic downloads. Key components of ASO include: 1. **App Title and Subtitle**: Including relevant keywords that users search for. 2. **Description**: Explaining the app's features and benefits clearly, using keywords naturally (especially important for Google Play). 3. **Keywords Field (iOS)**: A hidden field where developers list search terms. 4. **App Icon**: A visually appealing and memorable icon increases click-through rates. 5. **Screenshots and Video Trailers**: High-quality visuals that showcase the app's UI and main features. 6. **Ratings and Reviews**: Higher ratings and positive reviews improve store ranking and user trust. ASO is an ongoing process that requires monitoring keyword rankings and A/B testing store assets.\n\n### ASO Components\n\n```mermaid\ngraph TD\n    ASO[App Store Optimization] --> Keywords[Keywords & Metadata]\n    ASO --> Visuals[Icon & Screenshots]\n    ASO --> Social[Ratings & Reviews]\n    ASO --> Conversion[Download Conversion]\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Marketing",
+      "ASO",
+      "App Store"
+    ]
+  },
+  {
+    "id": "mobile-dev-62",
+    "question": "How do you handle App Localization and Internationalization?",
+    "answer": "Localization (l10n) and Internationalization (i18n) are the processes of adapting an app to support multiple languages and cultures. **Internationalization** is the engineering work to make the app capable of being localized (e.g., removing hardcoded strings and using resource keys instead). **Localization** is the actual process of translating the strings and adapting content for a specific region. In iOS, this involves using `NSLocalizedString` and `.strings` files. In Android, you use `strings.xml` files in resource folders with language qualifiers (e.g., `values-es/` for Spanish). Beyond text translation, full localization requires: 1. **Date and Time Formatting**: Using system formatters to respect user locale (e.g., DD/MM/YYYY vs MM/DD/YYYY). 2. **Currency and Numbers**: Formatting currency symbols and decimal separators correctly. 3. **RTL Support**: Designing layouts to support Right-to-Left languages like Arabic and Hebrew, ensuring the UI flips correctly.\n\n### Localization Resource Structure\n\n```mermaid\ngraph TD\n    subgraph Android Resources\n        Default[values/strings.xml - English]\n        Spanish[values-es/strings.xml - Spanish]\n        Arabic[values-ar/strings.xml - Arabic]\n    end\n    \n    App[App Code] -->|Requests 'app_name'| OS[Android OS]\n    OS -->|Checks Locale| Spanish\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "UI",
+      "Localization",
+      "i18n"
+    ]
+  },
+  {
+    "id": "mobile-dev-63",
+    "question": "Explain Accessibility in Mobile Apps (VoiceOver and TalkBack).",
+    "answer": "Accessibility ensures that people with disabilities (visual, auditory, physical, or cognitive) can use your mobile app. Both platforms provide built-in screen readers: **VoiceOver** on iOS and **TalkBack** on Android. These tools read aloud the elements on the screen to visually impaired users. To make an app accessible, developers must: 1. **Provide Content Descriptions**: Adding labels to images and buttons that don't have text (e.g., setting `contentDescription` in Android or `accessibilityLabel` in iOS for a trash icon button). 2. **Ensure High Contrast**: Text should be readable against its background. 3. **Support Dynamic Type**: UI should scale gracefully when the user increases the system font size. 4. **Maintain Focus Order**: The screen reader should navigate through elements in a logical reading order. Making an app accessible not only helps disabled users but often improves the code quality and overall user experience for everyone.\n\n### Accessibility Tree\n\n```mermaid\ngraph TD\n    subgraph UI Layout\n        Btn[Image Button]\n        Txt[Title Label]\n    end\n    \n    subgraph Accessibility Tree\n        A_Btn[Label: 'Delete Item', Role: Button]\n        A_Txt[Label: 'Shopping List', Role: Header]\n    end\n    \n    Btn -->|Mapped to| A_Btn\n    Txt -->|Mapped to| A_Txt\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "UI",
+      "Accessibility",
+      "VoiceOver",
+      "TalkBack"
+    ]
+  },
+  {
+    "id": "mobile-dev-64",
+    "question": "How do you detect and fix Memory Leaks in Mobile Apps?",
+    "answer": "A memory leak occurs when an app allocates memory for an object but fails to release it when the object is no longer needed. Over time, leaks accumulate, reducing available memory and eventually causing the app to crash with an **OutOfMemoryError (OOM)**. Common causes include keeping static references to Activities/Views or not canceling background tasks when a screen is destroyed. To detect leaks: 1. **Android**: Use **LeakCanary**, a powerful library that automatically detects memory leaks in debug builds and shows a trace of the leaking objects. Android Studio's Profiler can also be used. 2. **iOS**: Use **Xcode Instruments** (specifically the Leaks and Allocations instruments) and the **Memory Graph Debugger** to visualize object references and find retain cycles. To fix leaks, ensure that you use weak references (`weak` in Swift, `WeakReference` in Java/Kotlin) for delegates and listeners, cancel Rx subscriptions or Coroutine jobs in `onStop` or `onDestroy`, and avoid passing Activity contexts to singleton objects.\n\n### Memory Leak Concept\n\n```mermaid\ngraph TD\n    GC[Garbage Collector] -->|Cannot free| Obj[Leaked Object]\n    Obj -->|Holds reference to| Act[Destroyed Activity]\n    Static[Static Variable] -->|References| Obj\n    \n    style Static fill:#ef4444,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Performance",
+      "Memory Leaks",
+      "Debugging"
+    ]
+  },
+  {
+    "id": "mobile-dev-65",
+    "question": "Explain SSL Certificate Pinning in detail.",
+    "answer": "SSL Certificate Pinning is a security technique used to prevent Man-in-the-Middle (MITM) attacks. By default, a mobile app trusts any server certificate signed by a trusted Certificate Authority (CA) in the device's trust store. However, if an attacker installs a malicious root certificate on the user's device (or compromises a CA), they can intercept and decrypt the app's network traffic. **Certificate Pinning** hardcodes the expected server certificate or its public key hash directly inside the app. When the app makes a network request, it verifies that the certificate provided by the server matches the pinned certificate. If it doesn't match, the connection is aborted. While highly secure, it has a major drawback: if the server certificate expires and is renewed, the app must be updated with the new pin. If users don't update the app, it will stop working. To mitigate this, developers often pin the public key of the intermediate CA or include backup pins in the app.\n\n### SSL Pinning Flow\n\n```mermaid\ngraph TD\n    App[Mobile App] -->|Connects| Server[Server]\n    Server -->|Sends Certificate X| App\n    App -->|Checks| Verify{Certificate X == Pinned Certificate?}\n    Verify -->|Yes| Secure[Allow Connection]\n    Verify -->|No| Fail[Abort Connection]\n    \n    style Verify fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "Networking",
+      "SSL Pinning"
+    ]
+  },
+  {
+    "id": "mobile-dev-66",
+    "question": "iOS Combine Framework vs RxSwift.",
+    "answer": "Both Combine and RxSwift are frameworks for reactive programming in iOS, allowing developers to handle asynchronous events and data streams using declarative operators. **RxSwift** is a mature, open-source framework part of the ReactiveX ecosystem (similar to RxJava). It has been the industry standard for years, works on older iOS versions, and has a vast community and ecosystem of extensions. **Combine** is Apple's native reactive framework introduced in iOS 13. It is built directly into the OS, offering better performance and integration with system APIs, and is the foundation for state management in SwiftUI. Combine uses terms like `Publisher` and `Subscriber`, while RxSwift uses `Observable` and `Observer`. For new projects targeting iOS 13+, Combine is generally preferred as it removes the need for a third-party dependency. However, RxSwift is still widely used in legacy codebases and projects that require its advanced operators or support for older iOS versions.\n\n### Concept Mapping\n\n```mermaid\ngraph LR\n    subgraph RxSwift\n        Obs[Observable] --> Op1[map / filter] --> Obser[Observer]\n    end\n    \n    subgraph Combine\n        Pub[Publisher] --> Op2[map / filter] --> Sub[Subscriber]\n    end\n    \n    Obs -.-> Pub\n    Obser -.-> Sub\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "iOS",
+      "Reactive",
+      "Combine",
+      "RxSwift"
+    ]
+  },
+  {
+    "id": "mobile-dev-67",
+    "question": "What is Dagger Hilt and why is it used in Android?",
+    "answer": "Dependency Injection (DI) is a technique where an object receives other objects that it depends on, rather than creating them itself. This makes code more modular, maintainable, and testable. **Dagger** has long been the standard DI library for Android, known for its compile-time validation and high performance. However, Dagger has a steep learning curve and requires a lot of boilerplate code to set up in Android. To solve this, Google created **Hilt**, a library built on top of Dagger specifically for Android. Hilt simplifies Dagger by providing a standard way to incorporate Dagger DI into an Android application. It automatically generates the boilerplate components that Dagger requires and provides predefined scopes and annotations for Android classes like `@AndroidEntryPoint` for Activities/Fragments and `@HiltViewModel` for ViewModels. This allows developers to get all the benefits of Dagger's performance and safety with a much simpler setup.\n\n### Hilt Dependency Graph\n\n```mermaid\ngraph TD\n    subgraph Hilt Module\n        Provide[Provide NetworkService]\n    end\n    \n    subgraph Android Component\n        View[Activity] -->|Injects| VM[ViewModel]\n        VM -->|Injects| Repo[Repository]\n        Repo -->|Injects| Net[NetworkService]\n    end\n    \n    Provide --> Net\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Android",
+      "DI",
+      "Dagger",
+      "Hilt"
+    ]
+  },
+  {
+    "id": "mobile-dev-68",
+    "question": "How do you handle App Distribution for Beta Testing?",
+    "answer": "Before releasing an app to the general public, it is crucial to distribute it to a limited group of testers (beta testing) to find bugs and gather feedback. Both platforms provide official tools for this. On iOS, you use **TestFlight**. TestFlight allows you to invite up to 10,000 external testers using just their email address or a public link. Testers install the TestFlight app on their device to download your beta builds. Builds remain active for 90 days. On Android, the Google Play Console provides several testing tracks: **Internal Testing** (for quick distribution to up to 100 internal team members), **Closed Testing** (for larger groups of specific testers), and **Open Testing** (anyone on Google Play can join the beta). Alternatively, cross-platform services like **Firebase App Distribution** or Microsoft App Center can be used to distribute both iOS and Android builds to testers outside the official store tracks, which is often faster as it bypasses the initial store review processes.\n\n### Distribution Channels\n\n```mermaid\ngraph TD\n    Build[App Build] --> Firebase[Firebase App Distribution]\n    Build --> TF[Apple TestFlight]\n    Build --> Play[Google Play Console Beta]\n    \n    Firebase --> Testers[QA / Testers]\n    TF --> Testers\n    Play --> Testers\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "DevOps",
+      "Distribution",
+      "Beta Testing"
+    ]
+  },
+  {
+    "id": "mobile-dev-69",
+    "question": "Explain the MVI (Model-View-Intent) architecture.",
+    "answer": "MVI (Model-View-Intent) is a modern architectural pattern for mobile apps, especially popular in reactive environments with Jetpack Compose or SwiftUI. It is based on the idea of **Unidirectional Data Flow (UDF)**. 1. **Intent**: Represents the user's intention to perform an action (e.g., `ClickSearchButton`, `LoadData`). It is sent from the View to the ViewModel. 2. **Model (State)**: Represents the state of the screen at a given time (e.g., `Loading`, `Content(list)`, `Error`). The ViewModel processes the Intent, updates the State, and exposes it as a single stream. 3. **View**: Renders the State. It is a passive component that observes the State stream and updates the UI accordingly. MVI makes state management highly predictable and easy to debug because the state is immutable and comes from a single source of truth. It also makes testing easy, as you can verify that a specific Intent produces the expected State.\n\n### MVI Flow\n\n```mermaid\ngraph LR\n    View[View] -->|Sends Intent| VM[ViewModel]\n    VM -->|Updates| State[State / Model]\n    State -->|Renders| View\n    \n    style View fill:#3b82f6,color:#fff\n    style VM fill:#f59e0b,color:#fff\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "MVI",
+      "UDF"
+    ]
+  },
+  {
+    "id": "mobile-dev-70",
+    "question": "How do you handle Bluetooth Low Energy (BLE) in Mobile Apps?",
+    "answer": "Bluetooth Low Energy (BLE) is used by mobile apps to communicate with IoT devices like smartwatches, heart rate monitors, and smart home appliances. Unlike classic Bluetooth, BLE is designed for low power consumption and small data transfers. Communication in BLE is based on the **GATT (Generic Attribute Profile)** profile. A BLE device acts as a **Peripheral** and exposes services (e.g., Heart Rate Service), which contain characteristics (e.g., Heart Rate Measurement). The mobile app acts as the **Central** device. The app scans for peripherals, connects to them, discovers services, and reads or writes to characteristics. On iOS, you use the `CoreBluetooth` framework. On Android, you use the `android.bluetooth` APIs. Handling BLE is notoriously complex due to permissions (location permission is required for scanning on both platforms), connection instability, and OS-specific threading requirements. Libraries like RxAndroidBle or Bluejay are often used to simplify the callbacks into reactive streams.\n\n### BLE GATT Communication\n\n```mermaid\ngraph LR\n    App[Central App] -->|Scan / Connect| Device[Peripheral Device]\n    Device -->|Exposes| Service[Service]\n    Service -->|Contains| Char[Characteristic]\n    App -->|Read / Write / Notify| Char\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Hardware",
+      "Bluetooth",
+      "BLE"
+    ]
+  },
+  {
+    "id": "mobile-dev-71",
+    "question": "Explain the difference between Deep Links, Universal Links (iOS), and App Links (Android).",
+    "answer": "Deep Linking is a mechanism that allows a mobile app to be opened to a specific page or content via a URL. There are three main types:\n\n1. **Custom URL Schemes**: Traditional deep links (e.g., `myapp://profile`). They are easy to implement but lack security because any app can register the same scheme, leading to conflicts. If the app is not installed, the link fails unless handled by a fallback.\n\n2. **Universal Links (iOS)**: Apple's standard for deep linking. They use standard HTTP/HTTPS links (e.g., `https://mywebsite.com/profile`). The OS verifies ownership of the domain via a `apple-app-site-association` file hosted on the website. If the app is installed, it opens directly without prompting the user. If not, it opens the website in Safari.\n\n3. **App Links (Android)**: Google's equivalent to Universal Links. They also use HTTP/HTTPS links and verify ownership via a Digital Asset Links JSON file hosted on the web server. They provide a seamless user experience and prevent link hijacking.\n\nHere is a diagram showing how the OS handles Universal Links / App Links:\n\n```mermaid\ngraph TD\n    A[User clicks HTTPS Link] --> B{App Installed?}\n    B -- Yes --> C{Domain Verified?}\n    C -- Yes --> D[Open Specific Content in App]\n    C -- No --> E[Open in Browser]\n    B -- No --> E\n    E --> F[Fallback: Suggest App Download]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Deep Linking",
+      "iOS",
+      "Android",
+      "Navigation"
+    ]
+  },
+  {
+    "id": "mobile-dev-72",
+    "question": "How can you optimize the size of a mobile application?",
+    "answer": "Optimizing app size is crucial for improving download and retention rates. Large apps deter users, especially in regions with limited bandwidth. Key strategies include:\n\n1. **Asset Optimization**: Compress images (use WebP format), use vector graphics (SVG/VectorDrawable) instead of multi-density bitmaps, and remove unused assets.\n2. **Code Shrinking and Obfuscation**: Use ProGuard or R8 on Android to remove unused code and resources, and obfuscate the remaining code to reduce size and improve security.\n3. **App Bundles & App Thinning**: Use Android App Bundles (.aab) to deliver optimized APKs tailored to the specific device configuration (ABI, screen density, language). On iOS, leverage App Thinning (Slicing, On-Demand Resources, and Bitcode) to achieve the same result.\n4. **Dynamic Delivery**: Download non-critical features or assets only when needed (Dynamic Features on Android).\n\n```mermaid\ngraph LR\n    A[Source Code & Assets] --> B[R8/ProGuard Shrinking]\n    A --> C[Image Compression WebP]\n    B --> D[App Bundle / App Thinning]\n    C --> D\n    D --> E[Optimized Device APK/IPA]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Optimization",
+      "App Size",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "mobile-dev-73",
+    "question": "Describe the best practices for handling background tasks in Android and iOS.",
+    "answer": "Handling background tasks efficiently is critical for battery life and system performance. Both platforms have strict limits on what can be done in the background.\n\n**Android**:\n- **WorkManager**: The recommended solution for persistent work. It handles constraints (like charging, network availability) and guarantees execution even if the app or device restarts.\n- **Foreground Services**: Used for tasks that the user is actively aware of (e.g., music playback).\n- **AlarmManager**: For precise time-based scheduling.\n\n**iOS**:\n- **Background Tasks Framework**: Allows requesting time from the OS to run tasks in the background (e.g., background app refresh, database cleanup).\n- **Silent Push Notifications**: Wakes up the app to download content in the background.\n\n```mermaid\nsequenceDiagram\n    participant App\n    participant OS\n    participant WorkManager/BGTasks\n    \n    App->>OS: Schedule Background Task (with constraints)\n    OS->>OS: Wait for conditions (e.g., WiFi, Charging)\n    OS->>WorkManager/BGTasks: Trigger Execution\n    WorkManager/BGTasks->>App: Run Task\n    App->>WorkManager/BGTasks: Mark Task Completed\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Background Processing",
+      "Android",
+      "iOS",
+      "Performance"
+    ]
+  },
+  {
+    "id": "mobile-dev-74",
+    "question": "How do you implement secure data storage in a mobile app?",
+    "answer": "Storing sensitive data (like tokens, passwords, or personal info) securely is a fundamental requirement for mobile apps.\n\n**Key Mechanisms**:\n1. **iOS Keychain**: A secure database for storing small chunks of sensitive data. It encrypts data using hardware-backed keys and survives app uninstalls.\n2. **Android Keystore & EncryptedSharedPreferences**: The Keystore system lets you store cryptographic keys securely. `EncryptedSharedPreferences` automatically encrypts keys and values in a standard SharedPreferences file.\n3. **Database Encryption**: For large amounts of data, use encrypted databases like SQLCipher or encrypted Realm.\n\nNever store sensitive data in plain text in standard files, SharedPreferences, or NSUserDefaults.\n\n```mermaid\ngraph TD\n    A[App Request to Store Data] --> B{Sensitive?}\n    B -- Yes --> C[Encrypt Data]\n    C --> D[Store in Keychain / EncryptedSharedPreferences]\n    D --> E[Hardware Backed Security]\n    B -- No --> F[Store in standard SharedPreferences / UserDefaults]\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "Data Storage",
+      "Keychain",
+      "Android Keystore"
+    ]
+  },
+  {
+    "id": "mobile-dev-75",
+    "question": "Explain the workflow of In-App Purchases (IAP) and Receipt Validation.",
+    "answer": "In-App Purchases allow users to buy digital content or subscriptions. The workflow involves the app, the app store (Apple/Google), and ideally, a backend server for verification.\n\n**Workflow**:\n1. App requests product list from the Store.\n2. User initiates a purchase.\n3. Store processes payment and returns a receipt/token to the app.\n4. **Receipt Validation**: To prevent fraud, the app sends the receipt to its backend server.\n5. The backend server verifies the receipt with Apple or Google servers.\n6. If valid, the backend grants the content and notifies the app.\n\n```mermaid\nsequenceDiagram\n    participant User\n    participant App\n    participant App Store\n    participant Backend\n    \n    User->>App: Buy Item\n    App->>App Store: Initiate Purchase\n    App Store->>User: Prompt for Payment\n    User->>App Store: Authorize\n    App Store->>App: Return Receipt\n    App->>Backend: Send Receipt for Validation\n    Backend->>App Store: Verify Receipt\n    App Store->>Backend: Receipt Valid\n    Backend->>App: Grant Content\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "IAP",
+      "Monetization",
+      "Security",
+      "Backend"
+    ]
+  },
+  {
+    "id": "mobile-dev-76",
+    "question": "How do push notifications work in a mobile app architecture?",
+    "answer": "Push notifications allow servers to send information to mobile devices even when the app is not running. They rely on centralized services provided by Apple and Google.\n\n**Components**:\n1. **Provider Server**: Your backend server that generates notifications.\n2. **Push Notification Service**: APNs (Apple Push Notification service) for iOS and FCM (Firebase Cloud Messaging) for Android.\n3. **Client App**: The mobile app that receives the notification.\n\n**Flow**:\n1. App registers for remote notifications and receives a unique device token.\n2. App sends this token to your backend server.\n3. When the backend wants to send a message, it sends it to APNs/FCM along with the device token.\n4. APNs/FCM delivers the message to the device.\n\n```mermaid\ngraph LR\n    A[Backend Server] -->|Send Payload + Token| B[FCM / APNs]\n    B -->|Push Message| C[User Device]\n    C -->|Trigger| D[App / Notification Center]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Notifications",
+      "Push",
+      "FCM",
+      "APNs"
+    ]
+  },
+  {
+    "id": "mobile-dev-77",
+    "question": "What are the common strategies for Offline-First data synchronization?",
+    "answer": "Offline-First apps are designed to work seamlessly without an internet connection, syncing data when connectivity is restored.\n\n**Strategies**:\n1. **Local Database as Source of Truth**: The UI always reads from the local database (e.g., Room, CoreData). Network operations update the local DB.\n2. **Queueing Operations**: User actions performed offline are queued in a local persistent queue and executed when online.\n3. **Conflict Resolution**:\n   - **Last Write Wins**: Simple but can lose data.\n   - **Timestamp-based**: Uses modification times.\n   - **Manual/User Merging**: Prompts the user to resolve conflicts.\n\n```mermaid\ngraph TD\n    A[User Action] --> B[Update Local DB]\n    B --> C[Queue Sync Task]\n    C --> D{Is Online?}\n    D -- Yes --> E[Push to Server]\n    E --> F[Handle Conflicts]\n    D -- No --> G[Wait for Connectivity]\n    G --> D\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Offline-First",
+      "Data Sync",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "mobile-dev-78",
+    "question": "How do you profile and optimize memory usage in a mobile application?",
+    "answer": "Memory profiling is essential to prevent crashes (Out of Memory errors) and ensure smooth performance.\n\n**Steps**:\n1. **Identify Leaks**: Use tools like LeakCanary (Android) or Xcode Memory Graph Debugger to find objects that are not being garbage collected/deallocated.\n2. **Analyze Heap Dumps**: Look for large memory consumers (e.g., bitmaps, cached data).\n3. **Optimize Bitmaps**: Scale images to the required view size, use appropriate color configurations (e.g., ARGB_8888 vs RGB_565), and recycle them when done.\n4. **Avoid Retain Cycles**: In iOS (Swift), use `weak` or `unowned` references in closures to prevent strong reference cycles.\n\n```mermaid\ngraph LR\n    A[Run App with Profiler] --> B[Monitor Memory Graph]\n    B --> C{Look for Growing Baseline}\n    C -- Yes --> D[Capture Heap Dump]\n    D --> E[Identify Retained Objects]\n    E --> F[Fix Reference Leaks]\n    C -- No --> G[Normal Operation]\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Performance",
+      "Memory Management",
+      "Profiling",
+      "Leaks"
+    ]
+  },
+  {
+    "id": "mobile-dev-79",
+    "question": "Discuss the trade-offs between Native development and Cross-Platform frameworks (like Flutter or React Native).",
+    "answer": "Choosing between Native and Cross-Platform is a strategic decision based on project requirements, budget, and timeline.\n\n**Native (Swift/Kotlin)**:\n- **Pros**: Best performance, full access to platform APIs, immediate support for new OS features, superior UX.\n- **Cons**: Separate codebases, higher cost, longer development time.\n\n**Cross-Platform (Flutter/React Native)**:\n- **Pros**: Single codebase for both platforms, faster time to market, lower cost, hot reload.\n- **Cons**: Bridge overhead (React Native), non-native UI look and feel (sometimes), dependency on third-party plugins for native features.\n\n```mermaid\ngraph TD\n    A[Project Requirements] --> B{Need Best Performance & OS Integration?}\n    B -- Yes --> C[Choose Native]\n    B -- No --> D{Need Fast Delivery & Lower Cost?}\n    D -- Yes --> E[Choose Cross-Platform]\n    D -- No --> F[Analyze Further]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Cross-Platform",
+      "Native",
+      "Flutter",
+      "React Native"
+    ]
+  },
+  {
+    "id": "mobile-dev-80",
+    "question": "What is code obfuscation and why is it important for mobile app security?",
+    "answer": "Code obfuscation is the process of modifying the source code or compiled bytecode to make it difficult for humans to understand or reverse-engineer, while preserving its functionality.\n\n**Importance**:\n1. **Prevents Reverse Engineering**: Makes it harder for attackers to understand your proprietary logic, algorithms, or API endpoints.\n2. **Protects Intellectual Property**: Deters competitors from copying your code.\n3. **Enhances Security**: Hides sensitive strings and logic, making it harder to find vulnerabilities or patch security checks.\n\nTools like **ProGuard** and **R8** on Android provide shrinking and obfuscation. iOS relies more on binary stripping and the fact that compiled Swift/Obj-C is harder to decompile than Java bytecode, but advanced obfuscators exist.\n\n```mermaid\ngraph LR\n    A[Original Code: calculatePremium] --> B[Obfuscator]\n    B --> C[Obfuscated Code: a.b.c]\n    C --> D[Harder to Reverse Engineer]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "Obfuscation",
+      "Reverse Engineering",
+      "ProGuard"
+    ]
+  },
+  {
+    "id": "mobile-dev-81",
+    "question": "Explain the principles of Clean Architecture in mobile development.",
+    "answer": "Clean Architecture is a software design philosophy that separates the elements of a design into ring levels. The main rule is that source code dependencies can only point inwards.\n\n**Layers**:\n1. **Entities**: Enterprise wide business rules.\n2. **Use Cases (Domain)**: Application-specific business rules. This layer contains the core logic and is independent of any database or UI.\n3. **Interface Adapters (Presentation)**: Converts data from the use cases to a format convenient for the UI (e.g., ViewModels, Presenters).\n4. **Frameworks & Drivers (Data/UI)**: The outermost layer where the database, UI, network, and device APIs live.\n\n```mermaid\ngraph TD\n    A[UI / DB / Network] --> B[Presenters / ViewModels]\n    B --> C[Use Cases]\n    C --> D[Entities]\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Clean Architecture",
+      "Design Patterns"
+    ]
+  },
+  {
+    "id": "mobile-dev-82",
+    "question": "How do you handle mocking dependencies in mobile unit tests?",
+    "answer": "Mocking is essential for isolating the code under test by replacing real dependencies with controlled objects. This ensures tests are fast, predictable, and don't rely on external factors (like a network).\n\n**Common Tools**:\n- **Android**: MockK (Kotlin first) or Mockito.\n- **iOS**: Cuckoo or manual mocks using protocols.\n\n**Best Practices**:\n1. Use constructor injection to provide dependencies, making them easy to mock.\n2. Mock only what you need for the test.\n3. Verify that specific methods were called on the mock.\n\n```mermaid\ngraph LR\n    A[Unit Test] --> B[Class Under Test]\n    B --> C[Mock Repository]\n    C -->|Return Dummy Data| B\n    B -->|Assert Result| A\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing",
+      "Unit Test",
+      "Mocking",
+      "MockK"
+    ]
+  },
+  {
+    "id": "mobile-dev-83",
+    "question": "What is Fastlane and how does it improve mobile deployment workflows?",
+    "answer": "Fastlane is an open-source platform that automates the tedious tasks of mobile app deployment, such as generating screenshots, dealing with code signing, and releasing builds.\n\n**Key Features**:\n1. **Deliver**: Uploads screenshots, metadata, and the app to the App Store.\n2. **Supply**: Uploads app bundles and metadata to Google Play.\n3. **Match**: Automates iOS code signing by syncing certificates and profiles across your team via a git repo.\n4. **Screengrab/Snapshot**: Automates taking localized screenshots.\n\n```mermaid\ngraph TD\n    A[Code Commit] --> B[CI Server]\n    B --> C[Fastlane]\n    C -->|Match| D[Sync Certs]\n    C -->|Gym/Gradle| E[Build App]\n    C -->|Deliver/Supply| F[Deploy to App Store / Play Store]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "CI/CD",
+      "Fastlane",
+      "Deployment",
+      "Automation"
+    ]
+  },
+  {
+    "id": "mobile-dev-84",
+    "question": "How can you optimize the launch time of a mobile app?",
+    "answer": "App launch time is a critical metric for user experience. Users expect apps to be responsive immediately.\n\n**Types of Launch**:\n- **Cold Launch**: App starts from scratch (longest).\n- **Warm Launch**: App is in memory but needs to redraw.\n\n**Optimization Strategies**:\n1. **Lazy Initialization**: Don't initialize everything at startup. Use lazy loading or initialize on a background thread.\n2. **Minimize Main Thread Work**: Keep the main thread free from disk I/O and network calls.\n3. **Optimize Layouts**: Avoid deep view hierarchies. Use flat layouts.\n4. **Reduce App Size**: Smaller binaries load faster.\n\n```mermaid\ngraph TD\n    A[User Taps App Icon] --> B[OS Loads Binary]\n    B --> C[App.onCreate / application:didFinishLaunching]\n    C --> D[Initialize Core SDKs]\n    D --> E[Inflate First Screen]\n    E --> F[App Ready]\n    style C fill:#f9f,stroke:#333,stroke-width:2px\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Performance",
+      "Optimization",
+      "App Launch"
+    ]
+  },
+  {
+    "id": "mobile-dev-85",
+    "question": "Explain the difference between explicit and implicit intents in Android.",
+    "answer": "Intents are message objects used to request an action from another app component.\n\n1. **Explicit Intents**: Specify the exact component to start by its class name. Typically used to start components within your own app.\n2. **Implicit Intents**: Do not name a specific component. Instead, they declare a general action to perform (e.g., \"pick a contact\" or \"view a webpage\"). The OS finds the best component to handle the request by matching the intent against Intent Filters declared in other apps.\n\n```mermaid\ngraph TD\n    A[App A] -->|Implicit Intent: ACTION_SEND| B[Android OS]\n    B --> C{Find Matching Apps}\n    C -->|App B| D[Gmail]\n    C -->|App C| E[WhatsApp]\n    B -->|Prompt User| F[App Chooser]\n```\n",
+    "difficulty": "Easy",
+    "tags": [
+      "Android",
+      "Intents",
+      "Component Communication"
+    ]
+  },
+  {
+    "id": "mobile-dev-86",
+    "question": "How do you handle permissions in modern Android and iOS apps?",
+    "answer": "Both platforms require apps to request permissions at runtime for sensitive features (camera, location, contacts).\n\n**Best Practices**:\n1. **Ask when needed**: Don't ask for all permissions at startup. Ask when the user tries to use the feature.\n2. **Explain why**: Provide a rationale before showing the system prompt if the permission is critical.\n3. **Handle denial gracefully**: Disable the feature or show a message explaining that permission is required.\n\n```mermaid\ngraph TD\n    A[User Clicks Camera Button] --> B{Permission Granted?}\n    B -- Yes --> C[Open Camera]\n    B -- No --> D{Show Rationale?}\n    D -- Yes --> E[Show Explanation Dialog]\n    E --> F[Request Permission]\n    D -- No --> F\n    F --> G{User Allows?}\n    G -- Yes --> C\n    G -- No --> H[Show Permission Denied State]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Permissions",
+      "Security",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "mobile-dev-87",
+    "question": "What are the best practices for implementing WebViews in mobile apps?",
+    "answer": "WebViews allow displaying web content within a native app. They must be handled carefully for security and performance.\n\n**Best Practices**:\n1. **Disable JavaScript if not needed**: Reduces the attack surface.\n2. **Use HTTPS**: Ensure all content is loaded over a secure connection.\n3. **Handle SSL Errors**: Never ignore SSL certificate errors in production.\n4. **Inject CSS/JS carefully**: Use safe methods for communication between web and native code.\n5. **Consider alternatives**: Use Custom Tabs (Android) or SFSafariViewController (iOS) for a better and safer user experience when viewing external links.\n\n```mermaid\ngraph LR\n    A[App] -->|Load URL| B[WebView]\n    B -->|Execute| C[JavaScript]\n    C -->|Bridge| A\n    style B fill:#fff,stroke:#333,stroke-width:2px\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "WebView",
+      "Security",
+      "Hybrid"
+    ]
+  },
+  {
+    "id": "mobile-dev-88",
+    "question": "What is Jailbreak (iOS) and Root (Android) detection, and why do apps use it?",
+    "answer": "Jailbreaking and Rooting allow users to bypass the OS security model, giving them full control over the file system and system settings.\n\n**Why detect it?**\n1. **Security**: Compromised devices are more vulnerable to malware and data theft.\n2. **Fraud Prevention**: Users can bypass in-app purchase checks or modify app behavior.\n3. **Compliance**: Many banking and enterprise apps require running on unmodified OS versions to ensure data security.\n\nDetection involves checking for the presence of specific files (e.g., Cydia on iOS, su binary on Android) or checking system properties.\n\n```mermaid\ngraph TD\n    A[App Start] --> B[Run Security Checks]\n    B --> C{Device Rooted/Jailbroken?}\n    C -- Yes --> D[Alert User & Terminate / Limit Features]\n    C -- No --> E[Continue Normal Operation]\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Security",
+      "Jailbreak",
+      "Root",
+      "Detection"
+    ]
+  },
+  {
+    "id": "mobile-dev-89",
+    "question": "Explain the concept of 'State' in declarative UI frameworks like Jetpack Compose or SwiftUI.",
+    "answer": "In declarative UI, the UI is a function of state: `UI = f(State)`. When the state changes, the UI automatically updates to reflect the new state.\n\n**Key Concepts**:\n1. **State**: The data that can change over time and affects what is displayed on the screen.\n2. **Recomposition (Compose) / Rerendering (SwiftUI)**: The process of updating the UI when state changes. The framework intelligently updates only the parts of the UI that depend on the changed state.\n3. **State Hoisting**: Moving state up to a common ancestor to share it between components or make components stateless.\n\n```mermaid\ngraph LR\n    A[State] -->|Triggers| B[Recomposition]\n    B -->|Produces| C[Updated UI]\n    C -->|User Interaction| D[Update State]\n    D --> A\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "UI",
+      "Jetpack Compose",
+      "SwiftUI",
+      "State Management"
+    ]
+  },
+  {
+    "id": "mobile-dev-90",
+    "question": "What are the common reasons for app rejection on the App Store and Google Play?",
+    "answer": "Understanding common rejection reasons helps in planning a smooth release.\n\n**Common Reasons**:\n1. **Crashes and Bugs**: Apps must be stable and tested.\n2. **Broken Links**: All links (privacy policy, support) must work.\n3. **Incomplete Information**: Missing demo accounts for review or poor metadata.\n4. **Privacy Violations**: Not having a privacy policy or asking for unnecessary permissions.\n5. **Copycat Apps**: Apps that look too similar to existing popular apps.\n6. **Payment Systems**: Bypassing in-app purchase systems for digital goods on iOS.\n\n```mermaid\ngraph TD\n    A[Submit App] --> B[Review Process]\n    B --> C{Meets Guidelines?}\n    C -- Yes --> D[App Approved]\n    C -- No --> E[App Rejected]\n    E --> F[Fix Issues & Resubmit]\n    F --> B\n```\n",
+    "difficulty": "Easy",
+    "tags": [
+      "App Store",
+      "Google Play",
+      "Guidelines",
+      "Rejection"
+    ]
+  },
+  {
+    "id": "mobile-dev-91",
+    "question": "What is modularization in mobile app development and what are its benefits?",
+    "answer": "Modularization is the practice of breaking a large codebase into smaller, independent, and self-contained modules (e.g., feature modules, core modules, library modules).\n\n**Benefits**:\n1. **Faster Build Times**: Only modified modules need to be recompiled.\n2. **Better Code Ownership**: Teams can work on separate modules without conflicts.\n3. **Reusability**: Common modules can be shared across different apps.\n4. **Dynamic Delivery**: On Android, feature modules can be downloaded on demand.\n\n```mermaid\ngraph TD\n    A[App Module] --> B[Feature A Module]\n    A --> C[Feature B Module]\n    B --> D[Core Network Module]\n    C --> D\n    B --> E[Core UI Module]\n    C --> E\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Modularization",
+      "Build Speed"
+    ]
+  },
+  {
+    "id": "mobile-dev-92",
+    "question": "What is Snapshot Testing and how is it used in mobile development?",
+    "answer": "Snapshot testing (or screenshot testing) is a way to verify that your UI looks exactly as expected. It works by taking a screenshot of a component or screen and comparing it to a reference \"golden\" image stored in the repository.\n\n**Workflow**:\n1. Render the UI component in a test environment.\n2. Take a screenshot (the snapshot).\n3. Compare the snapshot with the reference image.\n4. If they differ, the test fails, indicating a visual regression or an intentional change.\n\nIt is highly effective for catching unintended UI changes.\n\n```mermaid\ngraph LR\n    A[Render UI] --> B[Capture Snapshot]\n    B --> C{Reference Exists?}\n    C -- Yes --> D[Compare Images]\n    D --> E{Match?}\n    E -- Yes --> F[Test Passes]\n    E -- No --> G[Test Fails]\n    C -- No --> H[Save as Reference]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing",
+      "Snapshot Testing",
+      "UI Testing"
+    ]
+  },
+  {
+    "id": "mobile-dev-93",
+    "question": "How do you handle different screen sizes and orientations in mobile apps?",
+    "answer": "Mobile devices come in a vast variety of screen sizes, aspect ratios, and resolutions. Apps must be responsive.\n\n**Strategies**:\n1. **Auto Layout (iOS) / ConstraintLayout (Android)**: Use flexible constraints that adapt to screen size changes.\n2. **Declarative UI**: SwiftUI and Jetpack Compose make responsive design easier with flexible layouts and modifiers.\n3. **Alternative Layouts**: Provide different layout files or composables for tablets vs phones or landscape vs portrait.\n4. **Window Size Classes**: Google's recommended approach to categorize screen sizes (Compact, Medium, Expanded) and adapt UI accordingly.\n\n```mermaid\ngraph TD\n    A[Device Screen] --> B{Check Size Class}\n    B -->|Compact Phone| C[Single Column Layout]\n    B -->|Medium Foldable| D[Adaptive Layout]\n    B -->|Expanded Tablet| E[Master-Detail Layout]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "UI",
+      "Responsive Design",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "mobile-dev-94",
+    "question": "How do you profile frame rate and detect UI jank in mobile apps?",
+    "answer": "UI jank occurs when the app drops frames, resulting in a stuttering or non-fluid experience. To maintain a smooth 60fps (or 120fps), each frame must be rendered in less than 16.6ms (or 8.3ms).\n\n**Tools**:\n- **Android**: Profile HWUI rendering, Systrace, or Perfetto.\n- **iOS**: Instruments (Core Animation template).\n\n**Common Causes**:\n1. Doing heavy work (I/O, parsing) on the main thread.\n2. Overdraw (drawing the same pixel multiple times).\n3. Inefficient layout inflation or measuring.\n\n```mermaid\ngraph LR\n    A[Frame 1] -->|16ms| B[Frame 2]\n    B -->|40ms Jank!| C[Frame 3]\n    C -->|16ms| D[Frame 4]\n    style B fill:#f99,stroke:#333,stroke-width:2px\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Performance",
+      "UI Jank",
+      "Profiling",
+      "Framerate"
+    ]
+  },
+  {
+    "id": "mobile-dev-95",
+    "question": "How do you implement Biometric Authentication in mobile apps?",
+    "answer": "Biometric authentication (Face ID, Touch ID, Fingerprint) provides a secure and convenient way for users to log in.\n\n**Implementation**:\n- **iOS**: Use the LocalAuthentication framework. You evaluate the policy (e.g., `deviceOwnerAuthenticationWithBiometrics`) and handle the success or failure callback.\n- **Android**: Use the BiometricPrompt API. It provides a standard system dialog and handles the hardware interaction.\n\nAlways fallback to a PIN or password if biometrics fail or are unavailable.\n\n```mermaid\ngraph TD\n    A[User requests Login] --> B{Biometrics Available?}\n    B -- Yes --> C[Show Biometric Prompt]\n    C --> D{Success?}\n    D -- Yes --> E[Grant Access]\n    D -- No --> F[Show Error / Fallback]\n    B -- No --> G[Show Password Fallback]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Security",
+      "Biometrics",
+      "Authentication"
+    ]
+  },
+  {
+    "id": "mobile-dev-96",
+    "question": "What is Geofencing and how is it used in mobile apps?",
+    "answer": "Geofencing combines awareness of the user's current location with awareness of the user's proximity to locations that may be of interest.\n\n**How it works**:\n1. Define a circular area (the geofence) with a latitude, longitude, and radius.\n2. The app registers the geofence with the OS.\n3. The OS monitors the device's location and triggers an event when the device enters, exits, or dwells in the geofence area.\n4. The app handles the event (e.g., sends a notification or updates state).\n\n```mermaid\ngraph TD\n    A[Define Geofence Center & Radius] --> B[Register with OS]\n    B --> C{User Enters Area?}\n    C -- Yes --> D[Trigger Event / Notification]\n    C -- No --> E[Continue Monitoring]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Location",
+      "Geofencing",
+      "Sensors"
+    ]
+  },
+  {
+    "id": "mobile-dev-97",
+    "question": "Explain the role of Feature Flags and Remote Configuration in mobile apps.",
+    "answer": "Feature Flags (or toggles) allow you to enable or disable features remotely without releasing a new version of the app. Remote Configuration goes a step further by allowing you to change app behavior and appearance dynamically.\n\n**Benefits**:\n1. **Gradual Rollouts**: Enable a feature for a small percentage of users to test stability.\n2. **A/B Testing**: Show different variations of a feature to different groups to measure performance.\n3. **Kill Switch**: Quickly disable a buggy feature in production.\n\n```mermaid\ngraph LR\n    A[App Starts] --> B[Fetch Remote Config]\n    B --> C{Feature X Enabled?}\n    C -- Yes --> D[Show Feature X]\n    C -- No --> E[Hide Feature X]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Analytics",
+      "Feature Flags",
+      "Remote Config"
+    ]
+  },
+  {
+    "id": "mobile-dev-98",
+    "question": "What are the key points of the App Store Review Guidelines regarding safety and user privacy?",
+    "answer": "Apple and Google have strict guidelines to protect users.\n\n**Key Points**:\n1. **User Safety**: Apps must not contain offensive or harmful content. They must have a way to report objectionable content in user-generated content apps.\n2. **Privacy**: Apps must have a privacy policy. They must explain why they need permissions. iOS apps must use the App Tracking Transparency (ATT) framework to ask permission to track users across other apps and websites.\n3. **Data Collection**: Apps should only collect data necessary for their core function.\n\n```mermaid\ngraph TD\n    A[App Store Guidelines] --> B[Safety]\n    A --> C[Privacy]\n    B --> D[Content Moderation]\n    C --> E[Data Minimization]\n    C --> F[User Consent ATT]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "App Store",
+      "Guidelines",
+      "Privacy",
+      "Safety"
+    ]
+  },
+  {
+    "id": "mobile-dev-99",
+    "question": "Compare CocoaPods, Carthage, and Swift Package Manager (SPM) for iOS dependency management.",
+    "answer": "Managing dependencies is crucial for code reuse.\n\n1. **CocoaPods**: The oldest and most popular. It modifies the Xcode project file and creates a workspace. It is centralized and easy to use but can be slow.\n2. **Carthage**: A decentralized manager. It builds dependencies into frameworks but requires manual integration into the project. It doesn't modify the project file.\n3. **Swift Package Manager (SPM)**: Apple's official tool. Integrated directly into Xcode. It is the future of iOS dependency management, being fast and easy to use, though some older libraries may not support it yet.\n\n```mermaid\ngraph TD\n    A[iOS Project] --> B{Choose Manager}\n    B -->|CocoaPods| C[Podfile -> Workspace]\n    B -->|Carthage| D[Cartfile -> Manual Frameworks]\n    B -->|SPM| E[Package.swift -> Xcode Integrated]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "iOS",
+      "Dependency Management",
+      "CocoaPods",
+      "SPM"
+    ]
+  },
+  {
+    "id": "mobile-dev-100",
+    "question": "How do you implement on-device AI/Machine Learning in mobile apps?",
+    "answer": "On-device ML allows running models directly on the user's device, offering benefits like low latency, offline availability, and enhanced privacy.\n\n**Frameworks**:\n- **iOS**: Core ML. It integrates with on-device hardware (Neural Engine) for acceleration. You can convert models from TensorFlow or PyTorch to Core ML format.\n- **Android**: ML Kit (Google's solution for common tasks) and TensorFlow Lite (for custom models).\n\n**Common Use Cases**:\n- Image labeling, text recognition (OCR), face detection, and natural language processing.\n\n```mermaid\ngraph LR\n    A[Input Data: Image/Text] --> B[On-Device Model]\n    B -->|Inference| C[Result: Label/Prediction]\n    C --> D[Update UI]\n```\n",
+    "difficulty": "Hard",
+    "tags": [
+      "AI",
+      "Machine Learning",
+      "CoreML",
+      "ML Kit"
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "cyber-96",
+    "question": "How is Artificial Intelligence (AI) used in both offensive and defensive cybersecurity?",
+    "answer": "### AI in Cybersecurity\n\nArtificial Intelligence and Machine Learning (ML) are transforming cybersecurity, acting as both a powerful tool for defenders and a dangerous weapon for attackers.\n\n#### 1. Defensive Use of AI\n*   **Threat Detection:** AI can analyze vast amounts of data (logs, traffic) to identify patterns indicative of a cyberattack, often finding subtle anomalies that humans miss.\n*   **Automated Response:** AI can automate responses to common threats, such as isolating a compromised host or blocking a malicious IP address (SOAR).\n*   **Phishing Detection:** AI can analyze the content, tone, and sender behavior of emails to identify phishing attempts with high accuracy.\n*   **Vulnerability Management:** AI can help prioritize vulnerabilities based on the likelihood of them being exploited.\n\n#### 2. Offensive Use of AI (by Attackers)\n*   **AI-Generated Phishing:** Attackers use LLMs (like ChatGPT) to generate highly convincing, grammatically correct phishing emails at scale, often tailored to specific individuals.\n*   **Automated Vulnerability Discovery:** Attackers use AI to scan code and find zero-day vulnerabilities faster than human researchers.\n*   **Polymorphic Malware:** AI can be used to mutate malware code dynamically, changing its signature to evade traditional antivirus detection while keeping its malicious function.\n*   **Deepfakes:** Creating synthetic audio or video to impersonate executives for social engineering (vishing/CEO fraud).\n\n#### Mermaid Diagram: AI in Cyber Conflict\n\n```mermaid\ngraph TD\n    subgraph Defenders [AI Defense]\n        ML[Anomaly Detection] -->|Identifies| TA[Threat Actor]\n        Auto[Automated Blocking] -->|Stops| Exp[Exploit]\n    end\n    subgraph Attackers [AI Offense]\n        LLM[LLM/GenAI] -->|Generates| Phish[Convincing Phishing]\n        Mut[Malware Mutation] -->|Evades| AV[Antivirus]\n    end\n    \n    Phish -->|Targets| User[User]\n    Exp -->|Targets| Sys[System]\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "AI",
+      "Machine Learning",
+      "Phishing",
+      "Threat Detection"
+    ]
+  },
+  {
+    "id": "cyber-97",
+    "question": "What are the primary security challenges of the Internet of Things (IoT)?",
+    "answer": "### Internet of Things (IoT) Security\n\nIoT devices (smart home devices, industrial sensors, medical equipment) are often connected to the internet but lack the security controls found in traditional computers.\n\n#### Primary Challenges\n\n1.  **Limited Resources:** Many IoT devices have low processing power and memory, making it impossible to run traditional security software or use strong encryption.\n2.  **Hardcoded/Default Passwords:** Many devices ship with default passwords that are never changed, making them easy targets for brute-force attacks (e.g., the Mirai botnet).\n3.  **Lack of Update Mechanisms:** Many devices cannot be easily updated to patch vulnerabilities, or vendors stop supporting them quickly.\n4.  **Insecure Communication:** Data is often transmitted in cleartext or with weak encryption.\n5.  **Physical Accessibility:** Devices placed in public or unmonitored areas can be physically tampered with.\n\n#### Mermaid Diagram: IoT Attack Surface\n\n```mermaid\ngraph TD\n    User[User] -->|Control| App[Mobile App/Cloud]\n    App -->|Command| Device[IoT Device]\n    Device -->|Sensors| Physical[Physical World]\n    \n    Attacker((Attacker)) -->|1. Brute Force| Device\n    Attacker -->|2. Intercept| App\n    Attacker -->|3. Tamper| Physical\n    \n    Device -->|Compromised| Botnet[Botnet/DDoS]\n```\n\n#### Best Practices\n\n*   **Change Default Passwords:** Mandate changing passwords during setup.\n*   **Network Segmentation:** Put IoT devices on a separate VLAN, isolated from critical business systems.\n*   **Disable Unused Services:** Turn off protocols like Telnet or UPnP if not needed.\n*   **Regular Audits:** Monitor for unauthorized devices connecting to the network.\n",
+    "difficulty": "Medium",
+    "tags": [
+      "IoT",
+      "Network Security",
+      "Botnet"
+    ]
+  },
+  {
+    "id": "cyber-98",
+    "question": "What is the OWASP API Security Top 10, and why is it separate from the web top 10?",
+    "answer": "### OWASP API Security Top 10\n\nAs APIs (Application Programming Interfaces) became the backbone of modern web and mobile applications, OWASP realized that traditional web vulnerabilities didn't fully cover the unique risks associated with APIs. Thus, they created a specific list for APIs.\n\n#### Why a Separate List?\n\nTraditional web applications render HTML on the server. APIs, however, expose raw data directly (usually JSON or XML) and rely on the client (browser or app) to render it. This shifts the attack surface from page rendering to data manipulation and authorization.\n\n#### Top 3 Vulnerabilities (from 2023 list)\n\n1.  **API1:2023 Broken Object Level Authorization (BOLA):** Attackers exploit endpoints that do not check if the user is authorized to access the specific object requested (e.g., changing `/api/user/123` to `/api/user/124` and seeing another user's data).\n2.  **API2:2023 Broken Authentication:** Poor implementation of authentication mechanisms, allowing attackers to compromise tokens or exploit implementation flaws.\n3.  **API3:2023 Broken Object Property Level Authorization:** Exposing sensitive data properties that the user shouldn't see or allowing them to modify properties they shouldn't (e.g., changing a `role` property in a request).\n\n#### Mermaid Diagram: BOLA Attack\n\n```mermaid\nsequenceDiagram\n    participant Attacker\n    participant API\n    participant DB\n    \n    Attacker->>API: GET /api/account/123 (Valid Token)\n    API->>DB: Fetch Account 123\n    DB-->>API: Data\n    API-->>Attacker: Account 123 Data\n    \n    Attacker->>API: GET /api/account/124 (Same Token)\n    Note over API: Fails to check if Attacker owns Account 124\n    API->>DB: Fetch Account 124\n    DB-->>API: Data\n    API-->>Attacker: Account 124 Data (Vulnerability!)\n```\n\n#### Defense Focus\n\nAPI security relies heavily on **strict authorization checks** at the object level, proper authentication (JWT/OAuth), and rate limiting to prevent automated scraping.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "API Security",
+      "OWASP",
+      "BOLA",
+      "Authorization"
+    ]
+  },
+  {
+    "id": "cyber-99",
+    "question": "What is BGP Hijacking, and how does it affect internet routing security?",
+    "answer": "### BGP Hijacking\n\nBorder Gateway Protocol (BGP) is the routing protocol used to exchange routing information between autonomous systems (AS) on the internet. It is the postal system of the internet, deciding the best path for data to travel.\n\n#### The Problem with BGP\n\nBGP was designed without built-in security. It relies on trust. Routers assume that when an AS announces it owns a certain range of IP addresses (a prefix), it is telling the truth.\n\n#### What is BGP Hijacking?\n\nBGP Hijacking occurs when an attacker (or a misconfigured router) maliciously announces ownership of IP prefixes that it does not actually control. This causes traffic intended for the legitimate owner to be routed to the attacker instead.\n\n#### Mermaid Diagram: BGP Hijacking\n\n```mermaid\ngraph TD\n    User[User] -->|Traffic| GoodISP[Legitimate ISP]\n    GoodISP -->|Routes to| RealServer[Target Website]\n    \n    BadISP[Attacker ISP] -->|False BGP Announcement| GoodISP\n    GoodISP -->|Misrouted Traffic| BadISP\n    BadISP -->|Sniffs/Drops| Attacker[Attacker Server]\n    \n    style BadISP fill:#f9f,stroke:#333,stroke-width:2px\n```\n\n#### Consequences\n\n*   **Data Interception:** Attackers can sniff traffic, including credentials and sensitive data, before forwarding it to the real destination (Man-in-the-Middle).\n*   **Denial of Service (DoS):** Traffic is routed to a black hole and dropped.\n*   **Spam/Phishing:** Using hijacked IP space to send spam or host phishing sites with a good reputation.\n\n#### Defenses\n\n*   **RPKI (Resource Public Key Infrastructure):** A cryptographic method for binding a resource holder's IP address block to their public key. Routers can use RPKI to verify if a BGP announcement is authorized.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "BGP",
+      "Network Security",
+      "Routing",
+      "RPKI"
+    ]
+  },
+  {
+    "id": "cyber-100",
+    "question": "What are the common security vulnerabilities in Blockchain and Smart Contracts?",
+    "answer": "### Blockchain & Smart Contract Security\n\nWhile blockchain technology is inherently secure against tampering due to its cryptographic nature and consensus mechanisms, the applications built on top of it (like smart contracts) are often vulnerable.\n\n#### Common Smart Contract Vulnerabilities (Ethereum/Solidity)\n\n1.  **Reentrancy:** A vulnerability where a function makes an external call to an untrusted contract before it resolves its own state. The untrusted contract can call back into the original function recursively, draining funds.\n2.  **Integer Overflow/Underflow:** (In older Solidity versions) When an arithmetic operation exceeds the storage size, causing numbers to wrap around.\n3.  **Front-Running (MEV):** Since transactions are visible in the mempool before being mined, an attacker can broadcast a transaction with a higher gas price to get their transaction processed first, profiting from the state change.\n\n#### Mermaid Diagram: Reentrancy Attack\n\n```mermaid\nsequenceDiagram\n    participant VictimContract\n    participant AttackerContract\n    \n    AttackerContract->>VictimContract: withdraw()\n    VictimContract->>AttackerContract: send funds\n    Note over AttackerContract: fallback() function triggers\n    AttackerContract->>VictimContract: withdraw() again!\n    Note over VictimContract: State not updated yet!\n    VictimContract->>AttackerContract: send funds again\n```\n\n#### Defenses\n\n*   **Audits:** Professional security audits of smart contract code before deployment are mandatory due to the immutable nature of blockchain.\n*   **Checks-Effects-Interactions Pattern:** Always update the contract state (e.g., balance) *before* making external calls.\n*   **Use Established Libraries:** Use libraries like OpenZeppelin which provide audited implementations of common patterns.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Blockchain",
+      "Smart Contract",
+      "Reentrancy",
+      "Solidity"
+    ]
+  }
+]

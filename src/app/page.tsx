@@ -1,65 +1,85 @@
-import Image from "next/image";
+import React from 'react';
+import roadmapData from '@/data/roadmap-data.json';
+import TopicCard from '@/components/TopicCard';
+import { DomainData } from '@/types/roadmap';
 
 export default function Home() {
+  const domains = roadmapData as DomainData[];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="space-y-20 pb-20">
+      {/* Hero Section */}
+      <section className="text-center py-20 relative overflow-hidden">
+        <div className="relative z-10 space-y-6">
+          <div className="inline-block px-4 py-1.5 rounded-full bg-neonCyan/10 border border-neonCyan/20 text-neonCyan text-xs font-bold tracking-widest uppercase animate-pulse">
+            Updated for 2026 Engineering Standards
+          </div>
+          <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-tight">
+            MASTER THE <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonCyan via-white to-electricPurple">
+              FUTURE OF TECH
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl leading-relaxed">
+            Autonomous Roadmaps & The Ultimate Interview Vault. <br className="hidden md:block" />
+            Designed for high-performance engineers entering the Agentic era.
           </p>
+          <div className="flex items-center justify-center gap-4 pt-4">
+            <a href="#domains" className="px-8 py-4 bg-neonCyan text-background font-bold rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,242,255,0.4)] inline-block">
+              Start Learning
+            </a>
+            <a href="#domains" className="px-8 py-4 glass border-white/10 font-bold rounded-2xl hover:bg-white/10 transition-all inline-block">
+              View All Topics
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Grid Section */}
+      <section id="domains">
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <h2 className="text-3xl font-bold">Select Your Domain</h2>
+            <p className="text-gray-500 mt-1">Deep dives into the tech stacks that matter in 2026.</p>
+          </div>
+          <div className="hidden sm:flex gap-2">
+            <div className="w-2 h-2 rounded-full bg-neonCyan" />
+            <div className="w-2 h-2 rounded-full bg-white/20" />
+            <div className="w-2 h-2 rounded-full bg-white/20" />
+          </div>
         </div>
-      </main>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {domains.map((domain, index) => {
+            const simplifiedDomain = {
+              id: domain.id,
+              slug: domain.slug,
+              name: domain.name,
+              description: domain.description,
+              icon: domain.icon,
+              vaultCount: domain.interviewVault.length
+            };
+            return <TopicCard key={domain.id} domain={simplifiedDomain} index={index} />;
+          })}
+        </div>
+      </section>
+
+      {/* Trust Banner / Stats */}
+      <section className="glass rounded-[40px] p-12 text-center border-white/5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {[
+            { label: 'Domains', value: '5+' },
+            { label: 'Questions', value: '500+' },
+            { label: '2026 Trends', value: 'Active' },
+            { label: 'Uptime', value: '99.9%' }
+          ].map((stat, i) => (
+            <div key={i} className="space-y-1">
+              <div className="text-4xl font-black text-white">{stat.value}</div>
+              <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

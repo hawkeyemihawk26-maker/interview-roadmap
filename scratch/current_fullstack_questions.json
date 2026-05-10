@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fs-1",
+    "question": "What is the difference between HTTP and HTTPS?"
+  },
+  {
+    "id": "fs-2",
+    "question": "How does CORS (Cross-Origin Resource Sharing) work?"
+  },
+  {
+    "id": "fs-3",
+    "question": "Explain the OWASP Top 10 vulnerability: SQL Injection."
+  },
+  {
+    "id": "fs-4",
+    "question": "What is the difference between JWT and Session-based authentication?"
+  },
+  {
+    "id": "fs-5",
+    "question": "How does a DNS resolution work?"
+  },
+  {
+    "id": "fs-6",
+    "question": "What happens when you type a URL in the browser?"
+  },
+  {
+    "id": "fs-7",
+    "question": "What is the difference between REST and GraphQL?"
+  },
+  {
+    "id": "fs-8",
+    "question": "Explain the CAP Theorem."
+  },
+  {
+    "id": "fs-9",
+    "question": "What is the difference between TCP and UDP?"
+  },
+  {
+    "id": "fs-10",
+    "question": "How do WebSockets work compared to long polling?"
+  },
+  {
+    "id": "fs-11",
+    "question": "How do load balancers distribute traffic?"
+  },
+  {
+    "id": "fs-12",
+    "question": "What is a database index and how does it speed up queries?"
+  },
+  {
+    "id": "fs-13",
+    "question": "Explain Cache-aside vs Write-through caching."
+  },
+  {
+    "id": "fs-14",
+    "question": "Compare Microservices and Monolith architectures."
+  },
+  {
+    "id": "fs-15",
+    "question": "How do containers (Docker) differ from Virtual Machines?"
+  },
+  {
+    "id": "fs-16",
+    "question": "What are the stages of a standard CI/CD pipeline?"
+  },
+  {
+    "id": "fs-17",
+    "question": "What is the difference between Authentication and Authorization?"
+  },
+  {
+    "id": "fs-18",
+    "question": "Explain ACID properties in database transactions."
+  },
+  {
+    "id": "fs-19",
+    "question": "What is XSS and how to prevent it?"
+  },
+  {
+    "id": "fs-20",
+    "question": "How do CDNs improve performance?"
+  }
+]

@@ -4,8 +4,8 @@
   --color-background: #0a0a0a;
   --color-foreground: #ededed;
   
-  --color-neon-cyan: #00f2ff;
-  --color-electric-purple: #bc13fe;
+  --color-neonCyan: #00f2ff;
+  --color-electricPurple: #bc13fe;
   
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -36,6 +36,10 @@
   .neon-glow-purple {
     box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

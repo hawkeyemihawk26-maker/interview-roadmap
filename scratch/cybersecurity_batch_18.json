@@ -1,0 +1,61 @@
+[
+  {
+    "id": "cyber-86",
+    "question": "What are the common types of Phishing attacks, and how do they differ?",
+    "answer": "### Types of Phishing Attacks\n\nPhishing is a form of social engineering where attackers deceive users into revealing sensitive information or installing malware. While the core concept is the same, the execution methods vary.\n\n#### Common Types\n\n1.  **Phishing (Bulk):** Mass emails sent to a large number of people, hoping a small percentage will fall for the scam (e.g., fake invoice or login alert).\n2.  **Spear Phishing:** Highly targeted attacks aimed at a specific individual or organization. Attackers use personal or professional information to make the email seem legitimate.\n3.  **Whaling:** A type of spear phishing targeting high-profile executives (CEOs, CFOs). The goal is often to steal large sums of money or highly sensitive corporate data.\n4.  **Vishing (Voice Phishing):** Phishing conducted over the phone. Attackers often impersonate bank officials or technical support.\n5.  **Smishing (SMS Phishing):** Phishing conducted via text messages.\n\n#### Mermaid Diagram: Phishing Attack Taxonomy\n\n```mermaid\ngraph TD\n    P[Social Engineering] --> Ph[Phishing]\n    Ph --> Bulk[Bulk Phishing<br>Wide net, generic]\n    Ph --> Spear[Spear Phishing<br>Targeted, personalized]\n    Spear --> Whaling[Whaling<br>Targeting Execs]\n    Ph --> Channel[By Channel]\n    Channel --> Email[Email]\n    Channel --> Vishing[Vishing<br>Voice/Phone]\n    Channel --> Smishing[Smishing<br>SMS/Text]\n```\n\n#### Defenses\n\n*   **Security Awareness Training:** Educating users on how to spot phishing indicators.\n*   **Email Authentication:** Implementing SPF, DKIM, and DMARC.\n*   **Multi-Factor Authentication (MFA):** Preventing access even if credentials are stolen.\n*   **Endpoint Security:** Detecting and blocking malicious links and attachments.\n",
+    "difficulty": "Easy",
+    "tags": [
+      "Phishing",
+      "Social Engineering",
+      "Email Security"
+    ]
+  },
+  {
+    "id": "cyber-87",
+    "question": "Explain common cybersecurity compliance frameworks like GDPR, HIPAA, and PCI-DSS.",
+    "answer": "### Cybersecurity Compliance Frameworks\n\nCompliance frameworks provide a structured set of guidelines and best practices for organizations to manage risk and protect data.\n\n#### Common Frameworks\n\n1.  **GDPR (General Data Protection Regulation):**\n    *   **Scope:** European Union citizens' data, regardless of where the organization is located.\n    *   **Focus:** Privacy, consent, right to be forgotten, and data breach notification.\n    *   **Penalties:** Can be extremely high (up to 4% of annual global turnover).\n\n2.  **HIPAA (Health Insurance Portability and Accountability Act):**\n    *   **Scope:** US healthcare organizations and their business associates.\n    *   **Focus:** Protecting Protected Health Information (PHI).\n    *   **Key Rules:** Privacy Rule, Security Rule, and Breach Notification Rule.\n\n3.  **PCI-DSS (Payment Card Industry Data Security Standard):**\n    *   **Scope:** Any organization that accepts, processes, stores, or transmits credit card information.\n    *   **Focus:** Securing cardholder data.\n    *   **Requirements:** Maintaining a secure network, protecting cardholder data, maintaining a vulnerability management program, etc.\n\n#### Mermaid Diagram: Compliance Overlap\n\n```mermaid\ngraph TD\n    subgraph GDPR [GDPR - EU Privacy]\n        A[Consent]\n        B[Breach Notification]\n        C[Data Minimization]\n    end\n    subgraph HIPAA [HIPAA - US Healthcare]\n        D[PHI Protection]\n        B2[Breach Notification]\n        E[Access Controls]\n    end\n    subgraph PCIDSS [PCI-DSS - Payments]\n        F[Card Data Security]\n        E2[Access Controls]\n        G[Network Security]\n    end\n    \n    style B fill:#f9f,stroke:#333,stroke-width:2px\n    style B2 fill:#f9f,stroke:#333,stroke-width:2px\n    style E fill:#ccf,stroke:#333,stroke-width:2px\n    style E2 fill:#ccf,stroke:#333,stroke-width:2px\n```\n\n#### Importance of Compliance\n\nCompliance is often required by law or contract. It helps organizations build trust with customers, avoid fines, and improve their overall security posture.\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Compliance",
+      "GDPR",
+      "HIPAA",
+      "PCI-DSS",
+      "Privacy"
+    ]
+  },
+  {
+    "id": "cyber-88",
+    "question": "What is a Zero-Day Vulnerability, and how are they handled?",
+    "answer": "### Zero-Day Vulnerability\n\nA Zero-Day vulnerability is a software flaw that is unknown to the vendor or those responsible for patching it. It's called \"Zero-Day\" because the vendor has had zero days to fix it once it's discovered by the public or exploited in the wild.\n\n#### The Lifecycle of a Zero-Day\n\n1.  **Creation:** A flaw is introduced during software development.\n2.  **Discovery:** An attacker or researcher finds the flaw before the vendor does.\n3.  **Exploitation:** Attackers create an exploit to take advantage of the flaw.\n4.  **Discovery by Vendor:** The vendor becomes aware of the flaw (often due to it being used in attacks).\n5.  **Patching:** The vendor develops and releases a patch.\n6.  **Application:** Users apply the patch (no longer a zero-day).\n\n#### Mermaid Diagram: Zero-Day Timeline\n\n```mermaid\ntimeline\n    title Zero-Day Vulnerability Timeline\n    Vulnerability Introduced : Flaw created in code\n    Discovered by Attacker : Vulnerability found secretly\n    Exploit in the Wild : Attacks occur using the flaw\n    Vendor Discovered : Vendor learns of the flaw\n    Patch Released : Vendor fixes the flaw\n    System Patched : User applies the fix\n```\n\n#### Handling Zero-Days\n\n*   **For Vendors:** Rapid response teams, incident handling, and developing patches quickly.\n*   **For Organizations:**\n    *   **Defense-in-Depth:** Having layers of security (like network segmentation or EDR) that can block attacks even if a zero-day is used.\n    *   **Threat Intelligence:** Monitoring for indicators of compromise (IOCs) related to zero-day attacks.\n    *   **Virtual Patching:** Using WAFs or IPS rules to block the exploit traffic before a software patch is available.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Zero-Day",
+      "Vulnerability",
+      "Patch Management",
+      "Exploit"
+    ]
+  },
+  {
+    "id": "cyber-89",
+    "question": "What is Identity Governance and Administration (IGA)?",
+    "answer": "### Identity Governance and Administration (IGA)\n\nIGA is a policy-based approach to IAM that helps organizations manage user access across systems. It combines Identity Governance (segregation of duties, role management, logging, analytics) with Identity Administration (account provisioning, password management).\n\n#### Core Functions\n\n1.  **Access Certification:** Periodic review of user access rights by managers to ensure they are still appropriate.\n2.  **Provisioning/Deprovisioning:** Automatically creating or removing user accounts based on HR triggers (e.g., new hire or termination).\n3.  **Role-Based Access Control (RBAC):** Assigning permissions based on job roles rather than individual users.\n4.  **Separation of Duties (SoD):** Ensuring that no single person has enough access to execute a malicious act without collusion (e.g., the person who requests a purchase cannot also approve it).\n\n#### Mermaid Diagram: IGA Lifecycle\n\n```mermaid\ngraph TD\n    HR[HR System] -->|New Hire| IGA[IGA System]\n    IGA -->|Provision| App1[Application 1]\n    IGA -->|Provision| App2[Application 2]\n    \n    Mgr[Manager] -->|Access Review| IGA\n    IGA -->|Revoke Excess| App2\n    \n    HR -->|Termination| IGA\n    IGA -->|Deprovision| App1\n    IGA -->|Deprovision| App2\n```\n\n#### Benefits of IGA\n\n*   **Compliance:** Providing audit trails to prove compliance with regulations.\n*   **Security:** Reducing the risk of insider threats and orphaned accounts (active accounts for former employees).\n*   **Efficiency:** Automating manual access request processes.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "IAM",
+      "IGA",
+      "Compliance",
+      "Access Control"
+    ]
+  },
+  {
+    "id": "cyber-90",
+    "question": "What is a Bug Bounty Program, and what is Responsible Disclosure?",
+    "answer": "### Bug Bounty Programs & Responsible Disclosure\n\nThese are mechanisms for organizations to harness the skills of the global security research community to find vulnerabilities in their systems.\n\n#### Bug Bounty Program\n\nA program where an organization pays ethical hackers (security researchers) a reward (bounty) for finding and reporting valid security vulnerabilities in their systems.\n*   **Platforms:** Bugcrowd, HackerOne, or self-hosted programs.\n*   **Benefits:** Diverse testing, cost-effective (pay for results), and identifies flaws before malicious attackers do.\n\n#### Responsible Disclosure (Coordinated Disclosure)\n\nA process where security researchers agree to report vulnerabilities directly to the affected organization first, giving them a reasonable amount of time to fix the flaw before making it public.\n\n#### Mermaid Diagram: Responsible Disclosure Process\n\n```mermaid\nsequenceDiagram\n    participant Researcher\n    participant Vendor\n    participant Public\n    \n    Researcher->>Vendor: 1. Discovers & Reports Vulnerability (Private)\n    Vendor->>Vendor: 2. Verifies & Fixes Vulnerability\n    Vendor->>Researcher: 3. Confirms Fix & Rewards (Optional)\n    Vendor->>Public: 4. Releases Patch & Advisory\n    Researcher->>Public: 5. Publishes Write-up (Optional)\n```\n\n#### Why it Matters\n\nIrresponsible disclosure (publishing a vulnerability before a patch exists) puts users at risk because attackers can immediately exploit the flaw. Responsible disclosure ensures that users are protected by a patch when they learn about the vulnerability.\n",
+    "difficulty": "Easy",
+    "tags": [
+      "Bug Bounty",
+      "Vulnerability Disclosure",
+      "Ethical Hacking"
+    ]
+  }
+]

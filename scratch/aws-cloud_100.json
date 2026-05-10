@@ -1,0 +1,903 @@
+[
+  {
+    "id": "aws-cloud-1",
+    "question": "What is AWS Bedrock Nova and how does it support agentic workflows?",
+    "answer": "A family of multi-modal models with long-context support and native tool-use integration.",
+    "difficulty": "Medium",
+    "tags": [
+      "AWS",
+      "AI"
+    ]
+  },
+  {
+    "id": "aws-cloud-2",
+    "question": "Explain the significance of AWS CDK v3 in 2026.",
+    "answer": "Enhanced support for cross-cloud abstractions and AI-native resource management.",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC"
+    ]
+  },
+  {
+    "id": "aws-cloud-3",
+    "question": "What is S3 'Intelligent-Tiering'?",
+    "answer": "A storage class that automatically moves data to the most cost-effective tier based on access patterns.",
+    "difficulty": "Easy",
+    "tags": [
+      "S3"
+    ]
+  },
+  {
+    "id": "aws-cloud-4",
+    "question": "Difference between S3 'Bucket Policy' and 'IAM Policy'?",
+    "answer": "Bucket policy is attached to the bucket; IAM policy is attached to the user/role.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-5",
+    "question": "What is 'S3 Select'?",
+    "answer": "Allows retrieving only a subset of data from an S3 object using SQL queries, reducing bandwidth.",
+    "difficulty": "Medium",
+    "tags": [
+      "S3"
+    ]
+  },
+  {
+    "id": "aws-cloud-6",
+    "question": "Explain VPC 'Peering' vs 'Transit Gateway'.",
+    "answer": "Peering is point-to-point (n^2 complexity); Transit Gateway is a hub-and-spoke model.",
+    "difficulty": "Medium",
+    "tags": [
+      "VPC"
+    ]
+  },
+  {
+    "id": "aws-cloud-7",
+    "question": "What is an AWS 'Direct Connect'?",
+    "answer": "A dedicated network connection from on-premise to AWS, bypassing the public internet.",
+    "difficulty": "Hard",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-8",
+    "question": "Explain 'Lambda' scaling model.",
+    "answer": "Scales automatically based on incoming request volume; limited by account concurrency limits.",
+    "difficulty": "Easy",
+    "tags": [
+      "Serverless"
+    ]
+  },
+  {
+    "id": "aws-cloud-9",
+    "question": "What is 'Lambda Layers'?",
+    "answer": "A way to package libraries and dependencies separately from the function code.",
+    "difficulty": "Easy",
+    "tags": [
+      "Serverless"
+    ]
+  },
+  {
+    "id": "aws-cloud-10",
+    "question": "Explain 'Provisioned Concurrency' in Lambda.",
+    "answer": "Keeps functions initialized and ready to respond in double-digit milliseconds (mitigates cold starts).",
+    "difficulty": "Medium",
+    "tags": [
+      "Serverless"
+    ]
+  },
+  {
+    "id": "aws-cloud-11",
+    "question": "What is AWS 'Step Functions'?",
+    "answer": "A serverless orchestrator for building complex workflows and state machines.",
+    "difficulty": "Medium",
+    "tags": [
+      "Serverless"
+    ]
+  },
+  {
+    "id": "aws-cloud-12",
+    "question": "Explain 'DynamoDB' scaling: On-demand vs Provisioned.",
+    "answer": "On-demand is pay-per-request; Provisioned is fixed capacity (with optional auto-scaling).",
+    "difficulty": "Easy",
+    "tags": [
+      "DynamoDB"
+    ]
+  },
+  {
+    "id": "aws-cloud-13",
+    "question": "What is 'DAX' in DynamoDB?",
+    "answer": "DynamoDB Accelerator, a fully managed, in-memory cache for DynamoDB.",
+    "difficulty": "Medium",
+    "tags": [
+      "Caching"
+    ]
+  },
+  {
+    "id": "aws-cloud-14",
+    "question": "Explain 'DynamoDB Streams'.",
+    "answer": "A time-ordered sequence of item-level changes in a table, used for triggers (Lambda).",
+    "difficulty": "Medium",
+    "tags": [
+      "DynamoDB"
+    ]
+  },
+  {
+    "id": "aws-cloud-15",
+    "question": "What is 'Global Tables' in DynamoDB?",
+    "answer": "Fully managed, multi-region, multi-active database replication.",
+    "difficulty": "Hard",
+    "tags": [
+      "DynamoDB"
+    ]
+  },
+  {
+    "id": "aws-cloud-16",
+    "question": "Difference between 'RDS' and 'Aurora'?",
+    "answer": "RDS is managed traditional DB; Aurora is cloud-native, highly available, and faster.",
+    "difficulty": "Easy",
+    "tags": [
+      "RDS"
+    ]
+  },
+  {
+    "id": "aws-cloud-17",
+    "question": "What is 'Aurora Serverless v2'?",
+    "answer": "Scales instantly to hundreds of thousands of transactions in a fraction of a second.",
+    "difficulty": "Medium",
+    "tags": [
+      "RDS"
+    ]
+  },
+  {
+    "id": "aws-cloud-18",
+    "question": "Explain 'RDS Proxy'.",
+    "answer": "A database proxy that handles connection pooling and improves failover times.",
+    "difficulty": "Medium",
+    "tags": [
+      "RDS"
+    ]
+  },
+  {
+    "id": "aws-cloud-19",
+    "question": "What is AWS 'IAM Role' vs 'User'?",
+    "answer": "User is a permanent identity; Role is a temporary identity assumed by users/services.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-20",
+    "question": "Explain 'Service Control Policies' (SCPs).",
+    "answer": "Organization-level policies to restrict permissions across multiple accounts.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-21",
+    "question": "What is AWS 'CloudTrail'?",
+    "answer": "A service that logs every API call in your account for auditing and security.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-22",
+    "question": "Explain 'CloudWatch' Metrics vs Logs.",
+    "answer": "Metrics are numerical data (CPU/RAM); Logs are textual records of events.",
+    "difficulty": "Easy",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-23",
+    "question": "What is 'CloudWatch Alarms'?",
+    "answer": "Triggers actions based on metric thresholds (e.g., scale up, send SNS).",
+    "difficulty": "Easy",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-24",
+    "question": "Explain 'EventBridge' (formerly CloudWatch Events).",
+    "answer": "A serverless event bus that connects applications with data from various sources.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-25",
+    "question": "What is AWS 'Route 53' routing policies?",
+    "answer": "Simple, Weighted, Latency, Failover, Geolocation, Geoproximity, Multi-value.",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-26",
+    "question": "Explain 'CloudFront' behavior and TTL.",
+    "answer": "TTL (Time To Live) controls how long content stays in edge cache.",
+    "difficulty": "Easy",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-27",
+    "question": "What is AWS 'WAF'?",
+    "answer": "Web Application Firewall that protects against common web exploits (SQLi, XSS).",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-28",
+    "question": "Explain 'AWS Shield' Standard vs Advanced.",
+    "answer": "Standard (free) handles common DDoS; Advanced provides 24/7 support and cost protection.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-29",
+    "question": "What is 'AWS Artifact'?",
+    "answer": "A portal for on-demand access to AWS compliance reports (PCI, SOC, etc.).",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-30",
+    "question": "Explain 'AWS Config'.",
+    "answer": "Audits and records the configuration of your AWS resources over time.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-31",
+    "question": "What is 'AWS KMS' (Key Management Service)?",
+    "answer": "Managed service to create and control cryptographic keys.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-32",
+    "question": "Explain 'KMS Key Rotation' types.",
+    "answer": "Automatic (AWS-managed) vs Manual (user-managed).",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-33",
+    "question": "What is 'AWS Secrets Manager' vs 'Parameter Store'?",
+    "answer": "Secrets Manager handles rotation and is paid; Parameter Store is free/low-cost and simpler.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-34",
+    "question": "Explain 'AWS EKS' (Elastic Kubernetes Service).",
+    "answer": "Managed Kubernetes control plane.",
+    "difficulty": "Medium",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "aws-cloud-35",
+    "question": "What is 'AWS Fargate'?",
+    "answer": "Serverless compute engine for containers (ECS/EKS). No server management.",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "aws-cloud-36",
+    "question": "Difference between 'ECS' and 'EKS'?",
+    "answer": "ECS is AWS-native/simpler; EKS is standard Kubernetes.",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "aws-cloud-37",
+    "question": "Explain 'AWS Glue' and 'ETL'.",
+    "answer": "Managed ETL service for cataloging and transforming data for analytics.",
+    "difficulty": "Medium",
+    "tags": [
+      "Analytics"
+    ]
+  },
+  {
+    "id": "aws-cloud-38",
+    "question": "What is 'Amazon Athena'?",
+    "answer": "Serverless interactive query service that analyzes data in S3 using standard SQL.",
+    "difficulty": "Easy",
+    "tags": [
+      "Analytics"
+    ]
+  },
+  {
+    "id": "aws-cloud-39",
+    "question": "Explain 'Amazon Redshift'.",
+    "answer": "Fully managed, petabyte-scale data warehouse service.",
+    "difficulty": "Medium",
+    "tags": [
+      "Analytics"
+    ]
+  },
+  {
+    "id": "aws-cloud-40",
+    "question": "What is 'AWS Lake Formation'?",
+    "answer": "Simplifies setting up, securing, and managing a data lake.",
+    "difficulty": "Hard",
+    "tags": [
+      "Analytics"
+    ]
+  },
+  {
+    "id": "aws-cloud-41",
+    "question": "Explain 'AWS Organizations'.",
+    "answer": "Policy-based management for multiple AWS accounts.",
+    "difficulty": "Easy",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-42",
+    "question": "What is 'AWS Control Tower'?",
+    "answer": "Simplifies setting up a secure, multi-account AWS environment (landing zone).",
+    "difficulty": "Hard",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-43",
+    "question": "Explain 'FinOps' in AWS.",
+    "answer": "Practice of managing cloud costs through accountability and optimization.",
+    "difficulty": "Medium",
+    "tags": [
+      "Cost"
+    ]
+  },
+  {
+    "id": "aws-cloud-44",
+    "question": "What is 'AWS Cost Explorer'?",
+    "answer": "Tool to visualize, understand, and manage your AWS costs and usage.",
+    "difficulty": "Easy",
+    "tags": [
+      "Cost"
+    ]
+  },
+  {
+    "id": "aws-cloud-45",
+    "question": "Explain 'Reserved Instances' vs 'Savings Plans'.",
+    "answer": "RIs are for specific instances; Savings Plans are more flexible (hourly spend commit).",
+    "difficulty": "Easy",
+    "tags": [
+      "Cost"
+    ]
+  },
+  {
+    "id": "aws-cloud-46",
+    "question": "What is 'Spot Instances'?",
+    "answer": "Spare compute capacity at up to 90% discount; can be interrupted with 2-min notice.",
+    "difficulty": "Easy",
+    "tags": [
+      "Cost"
+    ]
+  },
+  {
+    "id": "aws-cloud-47",
+    "question": "Explain 'AWS CDK' Constructs.",
+    "answer": "L1 (CFN resources), L2 (AWS-best-practice defaults), L3 (patterns).",
+    "difficulty": "Medium",
+    "tags": [
+      "IaC"
+    ]
+  },
+  {
+    "id": "aws-cloud-48",
+    "question": "What is 'CloudFormation' Drift Detection?",
+    "answer": "Identifies if resources have been modified outside of the stack template.",
+    "difficulty": "Easy",
+    "tags": [
+      "IaC"
+    ]
+  },
+  {
+    "id": "aws-cloud-49",
+    "question": "Explain 'AWS App Runner'.",
+    "answer": "Fully managed service to deploy containerized web apps directly from source code.",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "aws-cloud-50",
+    "question": "What is 'AWS Amplify'?",
+    "answer": "A set of tools to build and deploy full-stack mobile and web apps.",
+    "difficulty": "Easy",
+    "tags": [
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "aws-cloud-51",
+    "question": "Explain 'AWS AppSync'.",
+    "answer": "Managed GraphQL service with real-time and offline capabilities.",
+    "difficulty": "Medium",
+    "tags": [
+      "API"
+    ]
+  },
+  {
+    "id": "aws-cloud-52",
+    "question": "What is 'AWS Batch'?",
+    "answer": "Easily and efficiently runs hundreds of thousands of batch computing jobs.",
+    "difficulty": "Medium",
+    "tags": [
+      "Compute"
+    ]
+  },
+  {
+    "id": "aws-cloud-53",
+    "question": "Explain 'AWS Elastic Beanstalk'.",
+    "answer": "Easy-to-use service for deploying and scaling web apps in familiar languages (Java, .NET, etc.).",
+    "difficulty": "Easy",
+    "tags": [
+      "Compute"
+    ]
+  },
+  {
+    "id": "aws-cloud-54",
+    "question": "What is 'AWS Lightsail'?",
+    "answer": "Simpler way to launch virtual private servers (VPS) for small scale apps.",
+    "difficulty": "Easy",
+    "tags": [
+      "Compute"
+    ]
+  },
+  {
+    "id": "aws-cloud-55",
+    "question": "Explain 'AWS Outposts'.",
+    "answer": "Extends AWS infrastructure and services to on-premise locations.",
+    "difficulty": "Hard",
+    "tags": [
+      "Hybrid"
+    ]
+  },
+  {
+    "id": "aws-cloud-56",
+    "question": "What is 'AWS Local Zones'?",
+    "answer": "Deployment locations that place compute/storage closer to end-users in specific cities.",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-57",
+    "question": "Explain 'AWS Wavelength'.",
+    "answer": "Infrastructure for ultra-low latency apps on 5G networks.",
+    "difficulty": "Hard",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-58",
+    "question": "What is 'AWS Global Accelerator'?",
+    "answer": "Uses AWS global network to improve availability and performance for user traffic.",
+    "difficulty": "Medium",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-59",
+    "question": "Explain 'AWS PrivateLink'.",
+    "answer": "Privately connects VPCs to AWS services without exposing traffic to the internet.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-60",
+    "question": "What is 'AWS RAM' (Resource Access Manager)?",
+    "answer": "Shares AWS resources across accounts in an organization.",
+    "difficulty": "Medium",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-61",
+    "question": "Explain 'AWS DataSync'.",
+    "answer": "Online data transfer service that simplifies migrating data to/from AWS storage.",
+    "difficulty": "Medium",
+    "tags": [
+      "Migration"
+    ]
+  },
+  {
+    "id": "aws-cloud-62",
+    "question": "What is 'AWS Transfer Family'?",
+    "answer": "Managed support for SFTP, FTPS, and FTP transfers directly into S3 or EFS.",
+    "difficulty": "Easy",
+    "tags": [
+      "Migration"
+    ]
+  },
+  {
+    "id": "aws-cloud-63",
+    "question": "Explain 'AWS Storage Gateway' types.",
+    "answer": "File Gateway, Volume Gateway, Tape Gateway.",
+    "difficulty": "Medium",
+    "tags": [
+      "Hybrid"
+    ]
+  },
+  {
+    "id": "aws-cloud-64",
+    "question": "What is 'AWS Snowball'?",
+    "answer": "Physical device for moving petabytes of data into/out of AWS.",
+    "difficulty": "Easy",
+    "tags": [
+      "Migration"
+    ]
+  },
+  {
+    "id": "aws-cloud-65",
+    "question": "Explain 'AWS Managed Services' (AMS).",
+    "answer": "AWS operates your environment on your behalf for compliance and security.",
+    "difficulty": "Hard",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-66",
+    "question": "What is 'AWS Support' tiers?",
+    "answer": "Basic, Developer, Business, Enterprise On-Ramp, Enterprise.",
+    "difficulty": "Easy",
+    "tags": [
+      "Support"
+    ]
+  },
+  {
+    "id": "aws-cloud-67",
+    "question": "Explain 'Well-Architected Framework' pillars.",
+    "answer": "Operational Excellence, Security, Reliability, Performance, Cost, Sustainability.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "aws-cloud-68",
+    "question": "What is 'AWS IQ'?",
+    "answer": "Connects you with AWS-certified third-party experts for project-based work.",
+    "difficulty": "Easy",
+    "tags": [
+      "Support"
+    ]
+  },
+  {
+    "id": "aws-cloud-69",
+    "question": "Explain 'AWS Marketplace'.",
+    "answer": "Digital catalog for finding and buying software that runs on AWS.",
+    "difficulty": "Easy",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-70",
+    "question": "What is 'AWS Resource Groups'?",
+    "answer": "Allows managing and automating tasks on large numbers of resources at once.",
+    "difficulty": "Easy",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-71",
+    "question": "Explain 'AWS Tagging' best practices.",
+    "answer": "Consistent naming, required tags for cost tracking, and security-based tagging.",
+    "difficulty": "Easy",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-72",
+    "question": "What is 'AWS CloudShell'?",
+    "answer": "Browser-based shell for managing AWS resources directly from the console.",
+    "difficulty": "Easy",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-73",
+    "question": "Explain 'AWS Cloud9'?",
+    "answer": "Cloud-based IDE for writing, running, and debugging code.",
+    "difficulty": "Easy",
+    "tags": [
+      "Compute"
+    ]
+  },
+  {
+    "id": "aws-cloud-74",
+    "question": "What is 'AWS CodeCommit'?",
+    "answer": "Managed source control service that hosts private Git repos.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "aws-cloud-75",
+    "question": "Explain 'AWS CodeBuild' vs 'CodeDeploy'.",
+    "answer": "CodeBuild compiles/tests; CodeDeploy automates deployment to compute services.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "aws-cloud-76",
+    "question": "What is 'AWS CodePipeline'?",
+    "answer": "Orchestrator for automated release pipelines.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "aws-cloud-77",
+    "question": "Explain 'AWS CodeStar'.",
+    "answer": "Unified UI for developing and deploying apps on AWS with integrated tools.",
+    "difficulty": "Easy",
+    "tags": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "aws-cloud-78",
+    "question": "What is 'AWS X-Ray'?",
+    "answer": "Service for analyzing and debugging distributed applications.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-79",
+    "question": "Explain 'AWS Health Dashboard'.",
+    "answer": "Provides status updates on AWS service health and personalized account alerts.",
+    "difficulty": "Easy",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-80",
+    "question": "What is 'AWS Trusted Advisor'?",
+    "answer": "Provides recommendations to follow AWS best practices for cost, security, etc.",
+    "difficulty": "Easy",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-81",
+    "question": "Explain 'AWS Systems Manager' (SSM).",
+    "answer": "Centralized hub for managing AWS and on-premise infrastructure.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-82",
+    "question": "What is 'SSM Session Manager'?",
+    "answer": "Allows secure shell access to EC2 without SSH keys or bastion hosts.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-83",
+    "question": "Explain 'SSM Patch Manager'.",
+    "answer": "Automates the process of patching managed instances with security updates.",
+    "difficulty": "Medium",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-84",
+    "question": "What is 'AWS Firewall Manager'?",
+    "answer": "Centralizes firewall rule management across your organization.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-85",
+    "question": "Explain 'AWS GuardDuty'.",
+    "answer": "Intelligent threat detection service that monitors for malicious activity.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-86",
+    "question": "What is 'AWS Inspector'?",
+    "answer": "Automated security assessment service for EC2 and ECR images.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-87",
+    "question": "Explain 'AWS Macie'.",
+    "answer": "Uses ML to discover and protect sensitive data in S3.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-88",
+    "question": "What is 'AWS Security Hub'?",
+    "answer": "Aggregates security alerts from multiple AWS services into a single view.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-89",
+    "question": "Explain 'AWS Detective'.",
+    "answer": "Helps analyze and investigate security findings using graph theory.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-90",
+    "question": "What is 'AWS Network Firewall'?",
+    "answer": "Managed firewall service for your VPC to filter traffic at layers 3-7.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-91",
+    "question": "Explain 'AWS Client VPN'.",
+    "answer": "Managed client-based VPN service to access AWS resources and your on-premise network.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-92",
+    "question": "What is 'AWS Site-to-Site VPN'?",
+    "answer": "Connects your VPC to your on-premise network via encrypted tunnels.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-93",
+    "question": "Explain 'AWS Transit Gateway' Network Manager.",
+    "answer": "Provides a central dashboard for monitoring your global network.",
+    "difficulty": "Hard",
+    "tags": [
+      "Networking"
+    ]
+  },
+  {
+    "id": "aws-cloud-94",
+    "question": "What is 'AWS Private CA'?",
+    "answer": "Managed private certificate authority for issuing private SSL certificates.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-95",
+    "question": "Explain 'AWS CloudHSM'?",
+    "answer": "Dedicated hardware security module for regulatory compliance.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "aws-cloud-96",
+    "question": "What is 'AWS Resource Explorer'?",
+    "answer": "A search tool to find resources across regions in your account.",
+    "difficulty": "Easy",
+    "tags": [
+      "Ops"
+    ]
+  },
+  {
+    "id": "aws-cloud-97",
+    "question": "Explain 'AWS Service Catalog'?",
+    "answer": "Allows organizations to create and manage catalogs of IT services that are approved for use.",
+    "difficulty": "Hard",
+    "tags": [
+      "Governance"
+    ]
+  },
+  {
+    "id": "aws-cloud-98",
+    "question": "What is 'AWS Backup'?",
+    "answer": "Centralized backup service for various AWS resources (EBS, RDS, S3, etc.).",
+    "difficulty": "Easy",
+    "tags": [
+      "Storage"
+    ]
+  },
+  {
+    "id": "aws-cloud-99",
+    "question": "Explain 'AWS Elastic File System' (EFS)?",
+    "answer": "Managed NFS file system that can be shared across multiple EC2 instances.",
+    "difficulty": "Easy",
+    "tags": [
+      "Storage"
+    ]
+  },
+  {
+    "id": "aws-cloud-100",
+    "question": "What is 'AWS FSx'?",
+    "answer": "Managed high-performance file systems (Windows, Lustre, NetApp, OpenZFS).",
+    "difficulty": "Medium",
+    "tags": [
+      "Storage"
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "cyber-81",
+    "question": "What is a Buffer Overflow, and how do modern operating systems defend against it?",
+    "answer": "### Buffer Overflow\n\nA Buffer Overflow occurs when a program writes more data to a buffer than it can hold, causing the excess data to overflow into adjacent memory. This can corrupt data, crash the program, or, most dangerously, allow an attacker to execute arbitrary code (Remote Code Execution).\n\n#### How it Works\n\nIn C/C++, which lack automatic bounds checking, a function might read input into a fixed-size stack buffer without checking the size. An attacker can provide input that fills the buffer and overwrites the **Return Address** on the stack, pointing it to malicious code (shellcode) they injected.\n\n#### Mermaid Diagram: Stack Buffer Overflow\n\n```mermaid\ngraph TD\n    subgraph Normal Stack\n        B[Buffer Space] --> R[Return Address] --> S[Saved Frame Pointer]\n    end\n    subgraph Overflowed Stack\n        A[Attacker Data] -->|Fills| B2[Buffer Space]\n        A -->|Overwrites| R2[Malicious Return Address]\n        R2 -->|Points to| SC[Shellcode in Buffer]\n    end\n```\n\n#### OS Defenses\n\n1.  **ASLR (Address Space Layout Randomization):** Randomizes the memory locations of the stack, heap, and libraries every time the program runs. This makes it hard for attackers to predict target addresses.\n2.  **DEP (Data Execution Prevention) / NX (No-Execute):** Marks certain areas of memory (like the stack) as non-executable. If the CPU tries to execute code in these areas, the program crashes.\n3.  **Stack Canaries:** Small, random values placed on the stack before the return address. The system checks if the canary is intact before returning from a function. If it's overwritten (by an overflow), the system terminates the program.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Buffer Overflow",
+      "Memory Safety",
+      "ASLR",
+      "DEP",
+      "C/C++"
+    ]
+  },
+  {
+    "id": "cyber-82",
+    "question": "Explain Side-Channel Attacks with examples like Spectre and Meltdown.",
+    "answer": "### Side-Channel Attacks\n\nA Side-Channel Attack is any attack based on information gained from the physical implementation of a computer system, rather than weaknesses in the implemented algorithm itself. Examples include timing information, power consumption, or electromagnetic leaks.\n\n#### Spectre and Meltdown (Hardware Vulnerabilities)\n\nThese are critical vulnerabilities discovered in 2018 that affect almost all modern processors. They exploit **Speculative Execution**, a performance optimization where the CPU guesses which instructions will be executed next and processes them in advance.\n\n*   **Meltdown:** Breaks the isolation between user applications and the operating system. It allows a malicious program to access the memory of other programs and the OS.\n*   **Spectre:** Breaks the isolation between different applications. It allows an attacker to trick a program into revealing its secrets by exploiting speculative execution.\n\n#### Mermaid Diagram: Speculative Execution & Spectre\n\n```mermaid\nsequenceDiagram\n    participant CPU\n    participant Cache\n    participant Attacker\n    \n    CPU->>CPU: 1. Branch Prediction (Guessing)\n    CPU->>CPU: 2. Speculative Execution (Accessing secret memory)\n    CPU->>Cache: 3. Leaves trace in Cache (Microarchitectural state)\n    CPU->>CPU: 4. Guess was wrong! Revert state.\n    Attacker->>Cache: 5. Side-Channel: Measure access time to infer secret\n```\n\n#### Mitigation\n\nMitigating these attacks often requires software patches (which can degrade performance) or hardware microcode updates. Modern CPUs are being designed with hardware-level fixes to prevent speculative execution leaks.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Side-Channel",
+      "Spectre",
+      "Meltdown",
+      "Hardware Security"
+    ]
+  },
+  {
+    "id": "cyber-83",
+    "question": "What are Honeypots and Deception Technology in cybersecurity?",
+    "answer": "### Honeypots and Deception Technology\n\nA **Honeypot** is a controlled, isolated security resource (decoy) designed to be probed, attacked, or compromised. It has no production value, so any activity interacting with it is likely malicious.\n\n#### Purposes of Honeypots\n\n1.  **Early Warning:** Detect attacks before they reach production systems.\n2.  **Intelligence Gathering:** Study attacker techniques, tools, and motives.\n3.  **Diversion:** Waste attacker time and resources on a decoy.\n\n#### Deception Technology\n\nDeception technology takes honeypots a step further by automating the deployment and management of thousands of decoys (files, credentials, networks, Active Directory objects) across the enterprise.\n\n#### Mermaid Diagram: Honeypot in a Network\n\n```mermaid\ngraph TD\n    Internet((Internet)) --> Firewall[Firewall]\n    Firewall --> DMZ[DMZ]\n    DMZ --> Web[Web Server]\n    DMZ --> HP[Honeypot]\n    Firewall --> Internal[Internal Network]\n    \n    Attacker((Attacker)) -->|Probes| Internet\n    Attacker -->|Attacks| HP\n    HP -->|Alerts| SIEM[Security Team / SIEM]\n```\n\n#### Types of Honeypots\n\n*   **Low-Interaction:** Emulate only certain services (e.g., a fake SSH port). Easy to deploy but less realistic.\n*   **High-Interaction:** Real operating systems and applications. Harder to maintain and riskier if compromised, but gather more detailed intelligence.\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Honeypot",
+      "Deception",
+      "Threat Detection",
+      "Network Security"
+    ]
+  },
+  {
+    "id": "cyber-84",
+    "question": "Compare SIEM and SOAR in security operations.",
+    "answer": "### SIEM vs. SOAR\n\nBoth SIEM and SOAR are critical tools in a modern Security Operations Center (SOC), but they serve different primary purposes.\n\n#### 1. SIEM (Security Information and Event Management)\n*   **Primary Function:** Data aggregation and correlation.\n*   **How it works:** Collects logs and event data from across the enterprise (servers, firewalls, endpoints), correlates them, and generates alerts for suspicious activity.\n*   **Key Value:** Visibility and compliance.\n\n#### 2. SOAR (Security Orchestration, Automation, and Response)\n*   **Primary Function:** Automation and workflow management.\n*   **How it works:** Takes alerts from SIEM or other tools and automates the response using **Playbooks** (e.g., automatically blocking an IP or isolating a machine).\n*   **Key Value:** Efficiency and speed (reducing MTTR).\n\n#### Mermaid Diagram: SIEM and SOAR Integration\n\n```mermaid\ngraph TD\n    Logs[Logs & Events] --> SIEM[SIEM]\n    SIEM -->|Correlates & Generates| Alert[Alert]\n    Alert --> SOAR[SOAR]\n    SOAR -->|Orchestrates| Action[Automated Actions]\n    Action -->|Block IP| Firewall[Firewall]\n    Action -->|Isolate Host| EDR[EDR]\n    Action -->|Open Ticket| ITSM[Jira/ServiceNow]\n```\n\n#### Summary of Differences\n\n| Feature | SIEM | SOAR |\n| :--- | :--- | :--- |\n| **Focus** | Detection & Visibility | Automation & Response |\n| **Input** | Raw Logs & Events | Alerts from SIEM/Security tools |\n| **Output** | Alerts for analysts | Automated actions & playbooks |\n",
+    "difficulty": "Medium",
+    "tags": [
+      "SIEM",
+      "SOAR",
+      "SOC",
+      "Automation"
+    ]
+  },
+  {
+    "id": "cyber-85",
+    "question": "What are the common Penetration Testing Methodologies?",
+    "answer": "### Penetration Testing Methodologies\n\nA penetration test (pentest) is a simulated cyberattack against your computer system to check for exploitable vulnerabilities. To ensure thoroughness and consistency, testers follow established methodologies.\n\n#### Common Methodologies\n\n1.  **OWASP (Open Web Application Security Project):** The gold standard for web application security. The OWASP Top 10 lists the most critical web application vulnerabilities.\n2.  **OSSTMM (Open Source Security Testing Methodology Manual):** A peer-reviewed methodology for security testing, covering operational security, trust, and metrics.\n3.  **PTES (Penetration Testing Execution Standard):** Defines a standard for penetration testing, covering 7 phases from pre-engagement to reporting.\n4.  **NIST SP 800-115:** Technical guide to information security testing and assessment by the US National Institute of Standards and Technology.\n\n#### Mermaid Diagram: PTES Penetration Testing Phases\n\n```mermaid\ngraph TD\n    1[Pre-engagement Interactions] --> 2[Intelligence Gathering]\n    2 --> 3[Threat Modeling]\n    3 --> 4[Vulnerability Analysis]\n    4 --> 5[Exploitation]\n    5 --> 6[Post Exploitation]\n    6 --> 7[Reporting]\n```\n\n#### Key Phases Explained\n\n*   **Intelligence Gathering:** Reconnaissance to gather information about the target (OSINT, scanning).\n*   **Vulnerability Analysis:** Identifying flaws that could be exploited.\n*   **Exploitation:** Safely attempting to compromise systems based on identified vulnerabilities.\n*   **Post Exploitation:** Determining the value of the compromised machine and maintaining control for further analysis.\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Penetration Testing",
+      "Methodology",
+      "OWASP",
+      "PTES"
+    ]
+  }
+]

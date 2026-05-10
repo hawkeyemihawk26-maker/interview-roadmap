@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ai-ml-1",
+    "question": "Explain the concept of 'Stateful Agents' in LangGraph and why they are preferred over stateless chains for complex tasks.",
+    "answer": "Stateful agents maintain a persistent memory (state) that tracks progress, tool outputs, and user corrections throughout a conversation. \n\n#### Why they are preferred:\n1. **Loops & Recursion**: Unlike linear chains, stateful graphs can cycle back to previous steps if a tool output is invalid.\n2. **Human-in-the-loop**: State can be 'checkpointed', allowing a human to review and edit the agent's plan before execution.\n3. **Parallelism**: Multiple nodes can execute in parallel and merge their state back into the shared 'Super-State'.\n\n```mermaid\ngraph LR\n    A[Start] --> B{Agent Node}\n    B -->|Tool Call| C[Tool Node]\n    C --> B\n    B -->|Finish| D[End]\n```",
+    "difficulty": "Hard",
+    "tags": ["Agents", "LangGraph"]
+  },
+  {
+    "id": "ai-ml-2",
+    "question": "What is 'Partial Prerendering' in the context of LLM-based web apps, and how does it affect Time to First Token (TTFT)?",
+    "answer": "Partial Prerendering (PPR) allows static shells of a page to be served immediately while the dynamic LLM generation is streamed into placeholders. \n\n- **Impact**: It significantly reduces TTFT because the user sees the UI layout instantly, while the 'thinking' part of the agent streams in via server actions.\n- **Implementation**: In Next.js 16, this is handled by wrapping agent-heavy components in `<Suspense>`.",
+    "difficulty": "Medium",
+    "tags": ["Frontend-AI", "Performance"]
+  },
+  {
+    "id": "ai-ml-3",
+    "question": "How do you handle 'Hallucination' in a RAG pipeline specifically for financial or medical data?",
+    "answer": "For high-stakes domains, we use a **Multi-Stage Validation Pipeline**:\n\n1. **Self-Correction**: Prompting the LLM to verify its answer against the retrieved chunks (Self-RAG).\n2. **NLI (Natural Language Inference)**: Using a smaller, specialized model to check if the generated answer is logically entailed by the source documents.\n3. **Citation Check**: Forcing the agent to provide specific paragraph/page references for every claim.\n4. **Structured Output**: Using Pydantic or Zod to enforce a schema that separates 'Facts' from 'Inference'.",
+    "difficulty": "Hard",
+    "tags": ["RAG", "Reliability"]
+  },
+  {
+    "id": "ai-ml-4",
+    "question": "Explain the 'Needle In A Haystack' test and how long-context models like Bedrock Nova (2M tokens) change RAG strategies.",
+    "answer": "The 'Needle In A Haystack' test measures a model's ability to retrieve a specific fact buried deep within a massive context. \n\n**Impact on RAG:**\nIn 2026, with 2M+ token windows, we move from **'Surgical RAG'** (retrieving 3-5 small chunks) to **'Context-Heavy RAG'** (feeding entire books or repos into the prompt). This reduces retrieval errors but increases costs and latency, requiring a balance between 'Big Context' and 'Smart Chunking'.",
+    "difficulty": "Medium",
+    "tags": ["LLM", "AWS"]
+  },
+  {
+    "id": "ai-ml-5",
+    "question": "What are 'Agentic Loops' and how do you prevent an agent from getting stuck in an infinite recursion?",
+    "answer": "Agentic loops occur when an agent repeatedly calls a tool or re-plans without progress. \n\n#### Prevention Strategies:\n1. **Recursion Limit**: Hard-coding a `max_iterations` parameter in the orchestrator.\n2. **Progress Monitoring**: Comparing the state at step `N` vs `N-1`. If the 'delta' is zero, force a termination or human intervention.\n3. **Reflection Node**: A separate node that evaluates the 'quality' of the current trajectory and can steer the agent back on track.",
+    "difficulty": "Hard",
+    "tags": ["Agents", "Design-Patterns"]
+  },
+  {
+    "id": "ai-ml-6",
+    "question": "What is the difference between 'Dense' and 'Sparse' embeddings, and when should you use 'Hybrid Search'?",
+    "answer": "1. **Dense Embeddings**: Capture semantic meaning (e.g., 'cat' and 'kitten' are close). Good for fuzzy queries.\n2. **Sparse Embeddings (BM25)**: Capture exact keyword matches. Good for technical terms or SKU numbers.\n\n**Hybrid Search** combines both scores to ensure that if a user searches for a specific part number like `AX-900`, the system finds the exact match (Sparse) while still understanding the context (Dense).",
+    "difficulty": "Medium",
+    "tags": ["Search", "RAG"]
+  },
+  {
+    "id": "ai-ml-7",
+    "question": "Explain 'Model Distillation' and how it helps in deploying agents on edge devices.",
+    "answer": "Distillation involves training a smaller 'Student' model (like Llama-3-8B) to mimic the logic and reasoning of a 'Teacher' model (like GPT-4o or Nova Pro). \n\nIn 2026, this is critical for agents because we can distill 'Agentic Reasoning' into models that run locally on mobile/IoT, reducing latency and privacy risks while maintaining 90% of the performance.",
+    "difficulty": "Hard",
+    "tags": ["Edge-AI", "Optimization"]
+  },
+  {
+    "id": "ai-ml-8",
+    "question": "How does 'Tool Use' (Function Calling) work under the hood in models like Bedrock Nova?",
+    "answer": "1. **Schema Definition**: The model is given a JSON schema of the tool.\n2. **Thought Process**: The model realizes it needs external data.\n3. **Stop Sequence**: The model outputs a specific JSON block and 'stops' generating.\n4. **Execution**: The orchestrator parses the JSON, runs the code, and appends the result back to the conversation.\n5. **Resumption**: The model reads the tool output and continues generating.",
+    "difficulty": "Medium",
+    "tags": ["Tools", "AWS"]
+  },
+  {
+    "id": "ai-ml-9",
+    "question": "What is 'Reranking' in a RAG pipeline and why is it necessary even with a good vector DB?",
+    "answer": "Vector databases return results based on distance (cosine similarity), which isn't always the same as 'relevance'. \n\n**Reranking** takes the top 20-50 results from the vector search and uses a more expensive 'Cross-Encoder' model to precisely rank them by actual query-document relevance. This significantly improves the accuracy of the final answer.",
+    "difficulty": "Medium",
+    "tags": ["RAG", "Ranking"]
+  },
+  {
+    "id": "ai-ml-10",
+    "question": "Explain 'Graph RAG' and how it improves retrieval for multi-hop queries.",
+    "answer": "Standard RAG treats documents as isolated chunks. **Graph RAG** extracts entities and relationships (e.g., `Person A` --`Worked At`--> `Company B`) to build a knowledge graph.\n\n**Why it's better**: If a user asks 'Who founded the company where Person X works?', Graph RAG can traverse the edges to find the answer, whereas vector RAG might fail if the chunks aren't perfectly aligned.",
+    "difficulty": "Hard",
+    "tags": ["GraphRAG", "Advanced-AI"]
+  }
+]

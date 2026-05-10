@@ -1,0 +1,904 @@
+[
+  {
+    "id": "frontend-1",
+    "question": "How does the React Compiler (React Forget) change manual memoization?",
+    "answer": "**React Compiler (React Forget)** fundamentally changes React by automatically generating memoization code during the build step, eliminating the need for manual `useMemo`, `useCallback`, and `React.memo`.\n\n### Before vs After React Compiler\n\n```mermaid\ngraph TB\n    subgraph \"Before (Manual)\"\n        M1[\"Developer writes<br/>useMemo / useCallback\"] --> M2[\"Developer manages<br/>dependency arrays\"]\n        M2 --> M3[\"Risk of stale closures<br/>or missing deps\"]\n    end\n    subgraph \"After (React Compiler)\"\n        C1[\"Developer writes<br/>plain React code\"] --> C2[\"Compiler analyzes<br/>data flow & reactivity\"]\n        C2 --> C3[\"Compiler automatically<br/>caches values/components\"]\n    end\n    style M1 fill:#ef4444,color:#fff\n    style C1 fill:#10b981,color:#fff\n```\n\n### How It Works\nThe compiler understands React's rules and JavaScript semantics. It determines exactly which values change and when, wrapping them in a `useMemoCache` hook internally.\n\n**Impact:**\n1. **Cleaner Code**: No more cognitive overhead trying to decide what to memoize.\n2. **Fewer Bugs**: No stale closures or exhaustive-deps lint errors.\n3. **Better Default Performance**: Everything that *can* be safely memoized *is* memoized.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-2",
+    "question": "What is the primary benefit of Tailwind CSS v4's engine?",
+    "answer": "**Tailwind CSS v4** introduced a massive rewrite of its core engine (Project Oxide), prioritizing performance, developer experience, and modern CSS features.\n\n### Key Benefits\n\n```mermaid\ngraph LR\n    T4[Tailwind v4] --> S[\"Speed<br/>Up to 10x faster\"]\n    T4 --> D[\"Zero Config<br/>No tailwind.config.js needed\"]\n    T4 --> C[\"CSS-first<br/>Variables & native CSS\"]\n    T4 --> M[\"Modern Web<br/>@layer, nesting, etc.\"]\n    style T4 fill:#6366f1,color:#fff\n    style S fill:#10b981,color:#fff\n```\n\n### What Changed\n- **Performance**: Written in Rust, it uses a unified engine that removes the dependency on PostCSS plugins for core functionality.\n- **CSS-Driven Configuration**: Instead of a heavy JavaScript configuration file, v4 uses CSS variables for theming:\n  ```css\n  @theme {\n    --color-primary: #3b82f6;\n  }\n  ```\n- **Automatic Content Detection**: It statically analyzes the project graph to find utility classes without needing a `content` array in config.\n- **Lightning Fast Builds**: Sub-millisecond rebuilds in watch mode.",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS",
+      "Tailwind"
+    ]
+  },
+  {
+    "id": "frontend-3",
+    "question": "Explain 'Partial Prerendering' (PPR) in Next.js.",
+    "answer": "**Partial Prerendering (PPR)** is an advanced Next.js feature that combines the benefits of static rendering (speed) and dynamic rendering (freshness) in the same route.\n\n### How PPR Works\n\n```mermaid\ngraph TB\n    subgraph \"Server Response (PPR)\"\n        S[\"Static Shell<br/>(Navbar, Sidebar, Layout)\"] -->|Served Instantly<br/>from CDN/Edge| C[\"Client\"]\n        D[\"Dynamic Content<br/>(Cart, User Profile)\"] -->|Streamed later<br/>via React Suspense| C\n    end\n    style S fill:#10b981,color:#fff\n    style D fill:#f59e0b,color:#fff\n```\n\n### The Mechanism\n1. **Build Time**: Next.js prerenders the static parts of the page, leaving \"holes\" where dynamic components (wrapped in `<Suspense>`) belong.\n2. **Request Time**: The static shell is served instantly from the cache, providing an extremely fast initial payload.\n3. **Streaming**: While the shell is rendering on the client, the server executes the dynamic components and streams the results into the \"holes\".\n\n### Why It Matters\nHistorically, you had to choose between SSG (fast, stale) and SSR (slow, fresh) for an entire page. PPR gives you a fast Time to First Byte (TTFB) while still displaying highly personalized, dynamic data.",
+    "difficulty": "Hard",
+    "tags": [
+      "Next.js",
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-4",
+    "question": "What are React Server Components (RSC) and how do they differ from Client Components?",
+    "answer": "**React Server Components (RSC)** represent a paradigm shift where components render exclusively on the server, sending HTML and a proprietary UI description to the client instead of JavaScript bundles.\n\n### RSC vs Client Components\n\n| Feature | Server Components (`default`) | Client Components (`\"use client\"`) |\n|---------|---------------------------------|--------------------------------------|\n| Execution Environment | Server only | Server (SSR) AND Client (hydration) |\n| Access to DB/Filesystem | ✅ Direct access allowed | ❌ API calls required |\n| State/Lifecycle | ❌ No `useState` or `useEffect` | ✅ Full React hooks support |\n| Event Listeners | ❌ No `onClick`, `onChange` | ✅ Full interactivity |\n| Bundle Size Impact | **Zero** bytes sent to client | Adds JS to the bundle |\n\n### The \"use client\" Directive\nIt creates a boundary between the server and the client. You can interleave them: a Server Component can import a Client Component, and a Client Component can accept a Server Component as a `children` prop.\n\n### Benefits\n- Smaller JavaScript bundles.\n- Direct backend access without APIs.\n- Better SEO and initial page load performance.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-5",
+    "question": "Explain the 'App Router' vs 'Pages Router' in Next.js.",
+    "answer": "The **Next.js App Router** (introduced in v13) is a complete rewrite of the routing system compared to the older **Pages Router**, designed natively for React Server Components.\n\n### Key Differences\n\n```mermaid\ngraph TB\n    subgraph \"Pages Router\"\n        P1[\"File = Route<br/>pages/about.js\"]\n        P2[\"Data Fetching<br/>getServerSideProps\"]\n        P3[\"Components<br/>All are Client by default\"]\n    end\n    subgraph \"App Router\"\n        A1[\"Folder = Route<br/>app/about/page.js\"]\n        A2[\"Data Fetching<br/>Async Server Components\"]\n        A3[\"Components<br/>Server by default\"]\n    end\n    style P3 fill:#ef4444,color:#fff\n    style A3 fill:#10b981,color:#fff\n```\n\n### App Router Paradigms\n1. **Nested Layouts**: Shared UI across routes that doesn't re-render on navigation (`layout.tsx`).\n2. **Server-First**: Every component is a Server Component unless explicitly marked with `\"use client\"`.\n3. **Data Fetching**: Native `async/await` in components instead of proprietary Next.js APIs.\n4. **Special Files**: Built-in handling for loading states (`loading.tsx`), errors (`error.tsx`), and not found (`not-found.tsx`).",
+    "difficulty": "Easy",
+    "tags": [
+      "Next.js"
+    ]
+  },
+  {
+    "id": "frontend-6",
+    "question": "What is 'Server Actions' and how do they handle form submissions?",
+    "answer": "**Server Actions** are asynchronous functions executed on the server that can be called directly from Client Components or passed to forms in Server Components, eliminating the need to manually build API endpoints.\n\n### How They Work\n\n```mermaid\ngraph LR\n    C[\"Client Component<br/>(Button Click / Form Submit)\"] -->|RPC Call<br/>(hidden fetch)| S[\"Server Action<br/>('use server')\"]\n    S --> DB[\"Database Mutation\"]\n    DB --> S\n    S -->|Revalidate Path /<br/>Return Data| C\n    style C fill:#6366f1,color:#fff\n    style S fill:#10b981,color:#fff\n```\n\n### Example\n```tsx\n// actions.ts\n'use server'\nexport async function createPost(formData: FormData) {\n  const title = formData.get('title');\n  await db.posts.insert({ title });\n  revalidatePath('/posts'); // Automatically refresh the UI\n}\n\n// component.tsx\nimport { createPost } from './actions';\nexport default function Form() {\n  return <form action={createPost}><input name=\"title\" /><button>Submit</button></form>;\n}\n```\n\n### Benefits\n- **Progressive Enhancement**: Forms work even before JavaScript loads on the client.\n- **Type Safety**: End-to-end types without generating API contracts.\n- **Less Boilerplate**: No need to write `fetch`, manage loading states manually, or create dedicated API route files.",
+    "difficulty": "Medium",
+    "tags": [
+      "Next.js"
+    ]
+  },
+  {
+    "id": "frontend-7",
+    "question": "How does 'Hydration' work in React?",
+    "answer": "**Hydration** is the process where React attaches event listeners and state to the static HTML rendered by the server (SSR), turning it into a fully interactive application.\n\n### The Hydration Process\n\n```mermaid\ngraph TB\n    S[\"Server\"] -->|1. Renders HTML| B[\"Browser\"]\n    B -->|2. Displays Static HTML| UI[\"User sees page<br/>(Not interactive yet)\"]\n    S -->|3. Sends JS Bundle| B\n    B -->|4. React Boots Up| H[\"Hydration Phase\"]\n    H -->|5. Attaches Event Listeners| UI2[\"User sees page<br/>(Fully interactive)\"]\n    style S fill:#6366f1,color:#fff\n    style UI fill:#f59e0b,color:#fff\n    style UI2 fill:#10b981,color:#fff\n```\n\n### The Hydration Mismatch Error\nA common error occurs when the initial HTML generated by the server differs from what the client tries to render on its first pass (e.g., using `Date.now()` or rendering different UI based on `window.innerWidth`).\n\n### Solutions to Mismatch\n1. Use `useEffect` to delay client-specific rendering.\n2. Use `suppressHydrationWarning` for safe discrepancies (like timestamps).\n3. Ensure server and client deterministic rendering.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-8",
+    "question": "What is 'Streaming SSR'?",
+    "answer": "**Streaming SSR** is a rendering strategy that allows a server to send parts of a web page to the browser as soon as they are ready, rather than waiting for the entire page's data to load.\n\n### Traditional SSR vs Streaming\n\n```mermaid\ngraph TB\n    subgraph \"Traditional SSR\"\n        T1[\"Wait for ALL data\"] --> T2[\"Render ALL HTML\"]\n        T2 --> T3[\"Send to Client\"]\n        T3 --> T4[\"User sees blank screen until end\"]\n    end\n    subgraph \"Streaming SSR (React Suspense)\"\n        S1[\"Send static shell HTML\"] --> S2[\"User sees layout & spinners\"]\n        S2 --> S3[\"Data A ready -> Stream chunk\"]\n        S3 --> S4[\"Data B ready -> Stream chunk\"]\n    end\n    style T4 fill:#ef4444,color:#fff\n    style S2 fill:#10b981,color:#fff\n```\n\n### How it Works in React\nUsing `<Suspense>` boundaries, React knows which components need to wait for asynchronous data.\n1. The server renders everything outside of `Suspense` boundaries and sends it immediately.\n2. The server keeps the HTTP connection open.\n3. When a Suspense boundary's data resolves, the server streams the generated HTML chunk and an inline `<script>` tag to insert it into the correct place in the DOM.\n\n### Benefits\n- Drastically reduces Time To First Byte (TTFB) and First Contentful Paint (FCP).\n- Prevents slow database queries from blocking the entire page render.",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-9",
+    "question": "Explain 'Web Vitals' and why they matter.",
+    "answer": "**Core Web Vitals** are a set of standardized metrics established by Google that measure real-world user experience regarding loading performance, interactivity, and visual stability.\n\n### The Big Three (2026 Standards)\n\n| Metric | Name | What it Measures | Good Target |\n|--------|------|------------------|-------------|\n| **LCP** | Largest Contentful Paint | **Loading**: How fast does the main content appear? | < 2.5s |\n| **INP** | Interaction to Next Paint | **Interactivity**: How quickly does the page respond to clicks/taps? | < 200ms |\n| **CLS** | Cumulative Layout Shift | **Visual Stability**: Does the UI jump around while loading? | < 0.1 |\n\n### Why They Matter\n1. **SEO Impact**: Google uses Core Web Vitals as an official ranking factor in search results.\n2. **User Retention**: Sites meeting Web Vitals thresholds have significantly lower bounce rates.\n3. **Conversion Rates**: Faster, more stable sites directly correlate with higher e-commerce conversion and engagement.\n\n*(Note: INP replaced First Input Delay (FID) in March 2024 as the standard interactivity metric)*",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-10",
+    "question": "What is 'LCP' (Largest Contentful Paint)?",
+    "answer": "**Largest Contentful Paint (LCP)** measures the time it takes for the largest image or text block within the user's viewport to become fully visible.\n\n### Optimizing LCP\n\n```mermaid\ngraph LR\n    LCP[LCP Optimization] --> R[\"Resource Load Time\"]\n    LCP --> T[\"TTFB (Server Speed)\"]\n    LCP --> RDT[\"Resource Render Time\"]\n    \n    R --> R1[\"Preload hero images\"]\n    R --> R2[\"Optimize image formats (WebP/AVIF)\"]\n    \n    T --> T1[\"CDN / Edge caching\"]\n    T --> T2[\"Streaming SSR\"]\n    \n    RDT --> RDT1[\"Avoid client-side rendering for LCP element\"]\n    style LCP fill:#6366f1,color:#fff\n    style R1 fill:#10b981,color:#fff\n    style T1 fill:#10b981,color:#fff\n```\n\n### Common LCP Elements\n- Hero images or banners (`<img>`, `<image>`, `video`)\n- Large text blocks (e.g., `<h1>` tags)\n- Background images loaded via CSS `url()`\n\n### LCP Anti-Patterns\n- Relying on JavaScript to mount the hero image (Client-side rendering).\n- Lazy loading the LCP image (The LCP element should *never* have `loading=\"lazy\"`).\n- Serving unoptimized, massive image files.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-11",
+    "question": "What is 'CLS' (Cumulative Layout Shift)?",
+    "answer": "**Cumulative Layout Shift (CLS)** measures visual stability — how much the content on a page jumps around unpredictably as resources load.\n\n### Causes of High CLS\n1. **Images without dimensions**: If width/height aren't specified, the browser doesn't reserve space. When the image loads, it pushes content down.\n2. **Web Fonts**: FOIT (Flash of Invisible Text) or FOUT (Flash of Unstyled Text) causing text to reflow.\n3. **Ad banners or iframes**: Injecting content dynamically above existing content.\n\n### Solutions\n\n```mermaid\ngraph TB\n    P[\"Problem\"] --> S[\"Solution\"]\n    P1[\"Images pushing text\"] --> S1[\"Always use width/height attributes or CSS aspect-ratio\"]\n    P2[\"Font swapping shifts layout\"] --> S2[\"Use size-adjust in CSS or font-display: optional\"]\n    P3[\"Dynamic ads\"] --> S3[\"Reserve fixed min-height containers for ad slots\"]\n    style S1 fill:#10b981,color:#fff\n    style S2 fill:#10b981,color:#fff\n    style S3 fill:#10b981,color:#fff\n```\n\n### Calculation\n```\nLayout Shift Score = Impact Fraction × Distance Fraction\n```\nIf a 50% height element moves down by 25% of the viewport, the score is `0.50 × 0.25 = 0.125`. Target CLS is < 0.1.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-12",
+    "question": "Explain 'INP' (Interaction to Next Paint).",
+    "answer": "**Interaction to Next Paint (INP)** assesses a page's overall responsiveness to user interactions (clicks, taps, keyboard inputs) by observing the latency of all interactions during a user's visit.\n\n### INP vs The Old Metric (FID)\nWhile First Input Delay (FID) only measured the *delay* of the *very first* interaction, INP measures the *entire latency* (delay + processing time + presentation delay) of *all* interactions, taking the worst (or near-worst) score.\n\n### The Interaction Pipeline\n\n```mermaid\ngraph LR\n    I[\"User Clicks\"] --> D[\"Input Delay<br/>(Main thread blocked?)\"]\n    D --> P[\"Processing Time<br/>(Your JS executing)\"]\n    P --> PR[\"Presentation Delay<br/>(Browser rendering frame)\"]\n    PR --> F[\"Next Paint visible\"]\n    style I fill:#6366f1,color:#fff\n    style F fill:#10b981,color:#fff\n```\n\n### How to Improve INP\n1. **Yield to the Main Thread**: Break up long, heavy JavaScript tasks using `setTimeout` or `scheduler.yield()`.\n2. **Minimize DOM size**: Large DOMs take longer to recalculate styles and layout.\n3. **Avoid framework overhead**: Reduce unnecessary re-renders in React/Vue.\n4. **Optimistic UI**: Provide immediate visual feedback (e.g., a spinner or toggle state) before waiting for heavy network or processing tasks.",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-13",
+    "question": "What is 'TypeScript 5.x' significance for frontend?",
+    "answer": "**TypeScript 5.x** brought significant improvements to compilation speed, strictness, and modern JavaScript syntax support.\n\n### Key Features\n1. **Decorators (Stage 3)**: Official support for ECMAScript decorators, replacing the legacy experimental decorators. Ideal for frameworks like Angular or dependency injection setups.\n2. **`const` Type Parameters**: \n   ```typescript\n   // Before: T inferred as string\n   function get<T>(arg: T) { ... } \n   // After: T inferred as literal \"hello\"\n   function get<const T>(arg: T) { ... }\n   ```\n3. **`bundler` Module Resolution**: A new `moduleResolution: \"bundler\"` setting that aligns TS with how modern bundlers (Vite, esbuild, Webpack) actually resolve imports, handling package.json `exports` correctly.\n4. **Performance**: Massive optimizations in memory usage and parsing speed, making tsc significantly faster.\n\n### Impact on Frontend\nThese updates mean less configuration boilerplate for modern Vite/Next.js projects, safer literal type inference, and faster IDE feedback.",
+    "difficulty": "Medium",
+    "tags": [
+      "TypeScript"
+    ]
+  },
+  {
+    "id": "frontend-14",
+    "question": "How do you handle 'State Management' in 2026?",
+    "answer": "**State Management in 2026** has heavily shifted away from massive global stores (like Redux) toward specialized, decentralized solutions.\n\n### The Modern State Management Landscape\n\n```mermaid\ngraph TB\n    SM[State Management] --> S[Server State]\n    SM --> C[Client/UI State]\n    SM --> F[Form State]\n    SM --> U[URL State]\n    \n    S --> TQ[\"TanStack Query / Apollo / SWR<br/>Handles caching, refetching, deduping\"]\n    C --> Z[\"Zustand / Jotai / Signals<br/>Lightweight, atomic, no boilerplate\"]\n    F --> RHF[\"React Hook Form / Conform<br/>Uncontrolled, performant validation\"]\n    U --> NU[\"Nuqs / Next.js Routers<br/>Query params as truth\"]\n    \n    style TQ fill:#10b981,color:#fff\n    style Z fill:#6366f1,color:#fff\n```\n\n### Key Trends\n1. **Server State is Not UI State**: 80% of what used to go in Redux was just cached API data. That is now handled entirely by tools like TanStack Query or React Server Components.\n2. **Atomic / Signal-based State**: Tools like Jotai, Preact Signals, and Zustand allow for granular updates without re-rendering the entire component tree.\n3. **URL as State**: Storing filter, pagination, and modal states in the URL so links are shareable.",
+    "difficulty": "Easy",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-15",
+    "question": "Explain 'React Query' (TanStack Query) benefits.",
+    "answer": "**React Query (TanStack Query)** is a powerful asynchronous state management tool primarily used for data fetching, caching, synchronization, and updating server state.\n\n### Why It's Better Than `useEffect` + `useState`\n\n| Feature | `useEffect` Data Fetching | React Query |\n|---------|-----------------------------|-------------|\n| **Caching** | ❌ Manual/None | ✅ Automatic, time-based |\n| **Deduping** | ❌ Multiple requests | ✅ Combines identical requests |\n| **Background Updates**| ❌ Manual | ✅ Stale-while-revalidate |\n| **Loading/Error States**| ❌ Boilerplate needed | ✅ Built-in `isLoading`, `isError` |\n| **Mutations** | ❌ Manual cache invalidation | ✅ Optimistic updates & auto-refetch |\n\n### The \"Stale-While-Revalidate\" Concept\nWhen a user requests data:\n1. React Query instantly serves stale data from the cache (if available).\n2. It silently fetches fresh data in the background.\n3. It updates the UI with the fresh data when it arrives.\n\nThis provides an incredibly snappy user experience without sacrificing data accuracy.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-16",
+    "question": "What is 'Zustand' and why is it preferred over Redux?",
+    "answer": "**Zustand** is a small, fast, and scalable bearbones state-management solution that uses simplified Flux principles. It has largely replaced Redux for client-side state in modern React apps.\n\n### Zustand vs Redux\n\n```mermaid\ngraph LR\n    subgraph \"Redux\"\n        R1[\"Actions\"] --> R2[\"Dispatch\"]\n        R2 --> R3[\"Reducers\"]\n        R3 --> R4[\"Provider Wrapper\"]\n        R4 --> R5[\"Store\"]\n    end\n    subgraph \"Zustand\"\n        Z1[\"Hooks\"] <--> Z2[\"Store\"]\n    end\n    style R4 fill:#ef4444,color:#fff\n    style Z1 fill:#10b981,color:#fff\n```\n\n### Why Developers Prefer Zustand\n1. **Zero Boilerplate**: No actions, reducers, or dispatchers required. You just define state and functions to mutate it.\n2. **No Provider Wrapper**: Zustand stores are hooks (`useStore`) that can be used anywhere, avoiding \"Provider Hell\" in the root component.\n3. **Performance**: It uses selector functions to subscribe components to *specific* pieces of state, avoiding unnecessary re-renders.\n4. **Non-React environments**: The store can be accessed and mutated outside of React components (e.g., in utility files or websockets).",
+    "difficulty": "Easy",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-17",
+    "question": "Explain 'Compound Components' pattern.",
+    "answer": "The **Compound Components** pattern is a React design pattern where multiple components work together to form a cohesive UI, sharing implicit state behind the scenes.\n\n### Example: `<Select>` Component\nInstead of passing a massive configuration object:\n```tsx\n// ANTI-PATTERN: Giant props object\n<Select options={[{label: 'A', value: 'a'}]} onChange={...} />\n```\n\nCompound components provide an intuitive, declarative API:\n```tsx\n// COMPOUND PATTERN\n<Select>\n  <Select.Trigger>Choose an option</Select.Trigger>\n  <Select.List>\n    <Select.Option value=\"a\">Option A</Select.Option>\n    <Select.Option value=\"b\">Option B</Select.Option>\n  </Select.List>\n</Select>\n```\n\n### How It Works\nUsually implemented using React Context. The parent `<Select>` component creates a Context Provider. The children (`<Select.Trigger>`, `<Select.Option>`) consume this context to read/update the selected value and open/close state.\n\n### Benefits\n- Highly flexible: Users can change the DOM structure, add icons, or reorder elements without changing the library's code.\n- Avoids \"Prop Drilling\".",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-18",
+    "question": "What is 'Render Props' and is it still relevant?",
+    "answer": "**Render Props** is a React pattern where a component receives a function returning a React element as a prop, allowing it to share logic and state without dictating the UI.\n\n### The Pattern\n```tsx\n// The component handles logic (mouse tracking)\n<MouseTracker render={(mousePosition) => (\n  // The consumer defines the UI\n  <div>The mouse is at {mousePosition.x}, {mousePosition.y}</div>\n)} />\n```\n\n### Is it still relevant?\n**Mostly No, but sometimes Yes.**\nSince the introduction of Custom Hooks, the need for Render Props to share *state logic* has almost disappeared. A custom hook is much cleaner:\n```tsx\nconst mousePosition = useMouseTracker();\nreturn <div>The mouse is at {mousePosition.x}, {mousePosition.y}</div>;\n```\n\n**Modern Use Cases:**\nRender props are still highly useful for **Inversion of Control** in UI components. For example, a Virtualized List component that needs to render 1000 items, but allows you to define what each item looks like:\n```tsx\n<VirtualList items={data}>\n  {(item) => <MyCustomRow data={item} />}\n</VirtualList>\n```\n",
+    "difficulty": "Easy",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-19",
+    "question": "Explain 'Higher Order Components' (HOC).",
+    "answer": "**Higher-Order Components (HOCs)** are functions that take a component and return a new component with injected props or added logic. They were React's original composition pattern.\n\n### The Pattern\n```tsx\n// HOC Definition\nfunction withAuth(WrappedComponent) {\n  return function EnhancedComponent(props) {\n    const isAuthenticated = checkAuth();\n    if (!isAuthenticated) return <Redirect to=\"/login\" />;\n    return <WrappedComponent {...props} user={user} />;\n  };\n}\n\n// Usage\nconst SecureProfile = withAuth(ProfileComponent);\n```\n\n### Decline in Popularity\nLike Render Props, HOCs have largely been replaced by Custom Hooks.\nProblems with HOCs:\n1. **Prop Collision**: If two HOCs inject a prop with the same name, they overwrite each other.\n2. **Wrapper Hell**: Deeply nested trees in React DevTools.\n3. **Static Typing**: Extremely difficult to type correctly with TypeScript.\n\n### Modern Equivalents\nToday, we handle cross-cutting concerns using Context, Custom Hooks, or Layouts (in Next.js/Remix), making HOCs a rare sight in modern codebases.",
+    "difficulty": "Easy",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-20",
+    "question": "What is 'Portal' in React?",
+    "answer": "**React Portals** provide a first-class way to render children into a DOM node that exists outside the DOM hierarchy of the parent component.\n\n### The Problem it Solves\n```mermaid\ngraph TB\n    subgraph \"The Problem (CSS Contexts)\"\n        A[\"<div overflow='hidden' z-index='1'>\"] --> B[\"<Modal>\"]\n        B -.->|\"Cut off by overflow!<br/>Trapped by z-index!\"| X[\"Broken UI\"]\n    end\n    subgraph \"The Solution (Portals)\"\n        R[\"React Root\"] --> C[\"Component Tree\"]\n        C --> D[\"<Modal> logic\"]\n        D ==>|createPortal| DB[\"document.body\"]\n        DB --> U[\"UI renders safely at end of body\"]\n    end\n    style X fill:#ef4444,color:#fff\n    style U fill:#10b981,color:#fff\n```\n\n### Implementation\n```tsx\nimport { createPortal } from 'react-dom';\n\nfunction Modal({ children }) {\n  // Logic remains in the React tree (events still bubble up in React!)\n  // But DOM renders in document.body\n  return createPortal(\n    <div className=\"modal-overlay\">{children}</div>,\n    document.body\n  );\n}\n```\n\n### Common Use Cases\n- Modals and Dialogs\n- Tooltips and Popovers\n- Toast notifications\n- Dropdown menus\nPortals guarantee these elements break out of any `overflow: hidden` or `z-index` trapping from their parent containers.",
+    "difficulty": "Easy",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-21",
+    "question": "How do you optimize images in modern web apps?",
+    "answer": "**Image Optimization** is crucial for modern web apps, as images often account for >60% of downloaded bytes. Proper optimization directly impacts LCP and overall Core Web Vitals.\n\n### Modern Strategies (2026)\n\n```mermaid\ngraph TB\n    IO[Image Optimization] --> F[Format]\n    IO --> S[Sizing]\n    IO --> D[Delivery]\n    \n    F --> F1[\"AVIF (Primary)<br/>WebP (Fallback)\"]\n    S --> S1[\"Responsive srcset<br/>Intrinsic width/height\"]\n    D --> D1[\"Native lazy loading<br/>loading='lazy'\"]\n    D --> D2[\"Fetch Priority<br/>fetchpriority='high'\"]\n    style F1 fill:#10b981,color:#fff\n    style S1 fill:#10b981,color:#fff\n    style D2 fill:#f59e0b,color:#fff\n```\n\n### Key Techniques\n1. **Next-Gen Formats**: Use AVIF (compresses 30-50% better than WebP) with WebP/JPEG fallbacks via the `<picture>` element.\n2. **Prioritization**:\n   - Above-the-fold (Hero images): `fetchpriority=\"high\"`, NO lazy loading.\n   - Below-the-fold: `loading=\"lazy\"`, `decoding=\"async\"`.\n3. **Responsive Images**: Use `srcset` and `sizes` so mobile devices don't download 4K desktop images.\n4. **Image CDNs**: Use services (Cloudinary, Imgix) or framework components (`next/image`) for on-the-fly resizing, format negotiation, and caching.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-22",
+    "question": "What is 'Tree Shaking'?",
+    "answer": "**Tree Shaking** is a dead-code elimination technique applied by modern bundlers (like Rollup, esbuild, Webpack) to remove unused code from the final bundle.\n\n### How it Works\nIt relies entirely on the static structure of ES2015 modules (`import` and `export`).\n\n```mermaid\ngraph LR\n    subgraph \"Your Code\"\n        A[\"import { goodFunction } from './utils'\"]\n    end\n    subgraph \"utils.js\"\n        G[\"export const goodFunction = () => { ... }\"]\n        B[\"export const unusedFunction = () => { ... }\"]\n    end\n    subgraph \"Bundler (Tree Shaking)\"\n        C[\"Includes goodFunction\"]\n        D[\"Drops unusedFunction 🗑️\"]\n    end\n    A --> C\n    G --> C\n    B --> D\n    style C fill:#10b981,color:#fff\n    style D fill:#ef4444,color:#fff\n```\n\n### Why it Fails\nTree shaking fails if the bundler cannot guarantee that removing a piece of code is safe. This happens due to **Side Effects**.\nIf a module mutates a global variable or prototype when imported, the bundler *must* include it, even if its exports aren't used.\n\n**Best Practice:**\nEnsure your `package.json` includes `\"sideEffects\": false` (if true) so bundlers know they can aggressively prune your library.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-23",
+    "question": "Explain 'Code Splitting'.",
+    "answer": "**Code Splitting** is the practice of dividing your application's JavaScript into smaller \"chunks\" that can be loaded on demand, rather than serving a single massive `bundle.js`.\n\n### Why Code Split?\nA 2MB JavaScript bundle will block the main thread and delay interactivity (ruining INP/TTI). By splitting the code, you only load what is necessary for the current view.\n\n### Types of Code Splitting\n\n```mermaid\ngraph TB\n    CS[Code Splitting] --> R[\"Route-based\"]\n    CS --> C[\"Component-based\"]\n    CS --> V[\"Vendor-based\"]\n    \n    R --> R1[\"Only load /dashboard<br/>code on dashboard\"]\n    C --> C1[\"Lazy load heavy Modal<br/>only when clicked\"]\n    V --> V1[\"Split React/libraries<br/>into separate chunk (cacheable)\"]\n    style R1 fill:#10b981,color:#fff\n    style C1 fill:#f59e0b,color:#fff\n```\n\n### Implementation in React\nUsing Dynamic Imports and Suspense:\n```tsx\nimport { lazy, Suspense } from 'react';\n// This component won't be in the main bundle!\nconst HeavyChart = lazy(() => import('./HeavyChart'));\n\nfunction Dashboard() {\n  return (\n    <Suspense fallback={<Spinner />}>\n      <HeavyChart />\n    </Suspense>\n  );\n}\n```\nFrameworks like Next.js handle route-based splitting automatically.",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-24",
+    "question": "What is 'Micro-Frontends'?",
+    "answer": "**Micro-Frontends** is an architectural style where a single, large frontend application is decomposed into smaller, independently deliverable frontend apps.\n\n### Architecture Comparison\n\n```mermaid\ngraph TB\n    subgraph \"Monolith Frontend\"\n        M[\"Single React App<br/>(One codebase, one team,<br/>one deployment)\"]\n    end\n    subgraph \"Micro-Frontends\"\n        S[\"App Shell\"] --> TeamA[\"Header / Auth<br/>(React)\"]\n        S --> TeamB[\"Product Catalog<br/>(Vue)\"]\n        S --> TeamC[\"Shopping Cart<br/>(React)\"]\n    end\n    style S fill:#6366f1,color:#fff\n    style TeamA fill:#10b981,color:#fff\n    style TeamB fill:#10b981,color:#fff\n    style TeamC fill:#10b981,color:#fff\n```\n\n### Implementation Techniques\n1. **Module Federation (Webpack / Rspack)**: Dynamically load code from another build at runtime. (The industry standard).\n2. **Iframes**: High isolation, terrible UX/performance.\n3. **Web Components**: Framework-agnostic wrappers.\n\n### Pros & Cons\n| Pros | Cons |\n|------|------|\n| Independent deployments | Complex CI/CD and orchestration |\n| Autonomous, decoupled teams | Redundant dependencies (larger total size) |\n| Framework agnostic | Inconsistent UX / Styling challenges |\n*(Note: Micro-frontends are overkill for 95% of companies. They solve organizational scaling problems, not technical ones.)*",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "frontend-25",
+    "question": "Explain 'Shadow DOM' and its role in Web Components.",
+    "answer": "The **Shadow DOM** is a Web standard that allows developers to attach a hidden, encapsulated DOM tree to an element. It is the core technology behind Web Components.\n\n### What it Solves: Encapsulation\n\n```mermaid\ngraph TB\n    subgraph \"Global DOM (No Shadow)\"\n        S1[\"h1 { color: red; }\"] --> E1[\"Global h1 is red\"]\n        S1 --> E2[\"Component h1 is accidentally red!\"]\n    end\n    subgraph \"Shadow DOM\"\n        S2[\"h1 { color: red; }\"] --> E3[\"Global h1 is red\"]\n        SD[\"Shadow Root<br/>h1 { color: blue; }\"] --> E4[\"Component h1 is safely blue\"]\n        S2 -.->|Blocked| SD\n    end\n    style E2 fill:#ef4444,color:#fff\n    style SD fill:#10b981,color:#fff\n```\n\n### How it Works\nWhen a Shadow DOM is attached to a host element, CSS and JavaScript are scoped:\n1. **CSS Scoping**: Global CSS doesn't bleed in (mostly), and internal CSS doesn't bleed out.\n2. **DOM Encapsulation**: `document.querySelector` won't find elements inside a Shadow Root.\n\nNative HTML elements like `<video>` and `<input type=\"range\">` have used the Shadow DOM internally for years to hide their complex UI controls from developers.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web Components"
+    ]
+  },
+  {
+    "id": "frontend-26",
+    "question": "What is 'CSS Variables' (Custom Properties)?",
+    "answer": "**CSS Variables (Custom Properties)** are entities defined by CSS authors that contain specific values to be reused throughout a document.\n\n### Syntax and Cascade\nUnlike preprocessor variables (Sass/LESS) which compile away to static values, CSS Variables are living properties parsed by the browser.\n\n```css\n:root {\n  --primary-color: #3b82f6; /* Global scope */\n}\n.dark-mode {\n  --primary-color: #1d4ed8; /* Overridden in scope! */\n}\n.button {\n  background-color: var(--primary-color);\n}\n```\n\n### Why They Are Powerful\n\n```mermaid\ngraph LR\n    A[\"JavaScript\"] -->|style.setProperty| B[\"CSS Variable\"]\n    B --> C[\"Instantly updates<br/>all UI elements\"]\n    B --> D[\"Triggers smooth<br/>CSS transitions\"]\n    style A fill:#f59e0b,color:#fff\n    style B fill:#6366f1,color:#fff\n    style C fill:#10b981,color:#fff\n```\n\n1. **Dynamic updates**: They can be manipulated by JavaScript in real-time without rewriting inline styles on hundreds of elements.\n2. **Theming**: They make dark mode and user-customizable themes trivial to implement.\n3. **No Build Step**: Native to the browser.",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-27",
+    "question": "Difference between 'Flexbox' and 'Grid'?",
+    "answer": "**Flexbox** and **CSS Grid** are the two primary layout systems in modern CSS. While they can overlap, they are designed for different core purposes.\n\n### The Fundamental Difference\n\n```mermaid\ngraph TB\n    subgraph \"Flexbox (1-Dimensional)\"\n        F1[\"Row OR Column\"]\n        F2[\"Content dictates the layout\"]\n    end\n    subgraph \"CSS Grid (2-Dimensional)\"\n        G1[\"Rows AND Columns simultaneously\"]\n        G2[\"Layout dictates the content placement\"]\n    end\n    style F1 fill:#6366f1,color:#fff\n    style G1 fill:#10b981,color:#fff\n```\n\n### When to Use Which\n\n| Scenario | Use Flexbox | Use Grid |\n|----------|-------------|----------|\n| **Navigation Bar** | ✅ (Aligning items in a row) | ❌ (Overkill) |\n| **Centering an icon**| ✅ (Align-items/justify-content) | ✅ (place-items: center) |\n| **Photo Gallery** | ❌ (Wrapping gets messy) | ✅ (Perfect rigid columns) |\n| **Full Page Layout** | ❌ (Hackish with calc) | ✅ (Header, Main, Sidebar, Footer) |\n\n**Modern Best Practice:** Combine them! Use Grid for the macro-layout (the skeleton of the page) and Flexbox for the micro-layout (aligning elements within a specific container).",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-28",
+    "question": "What is 'CSS-in-JS' and its pros/cons?",
+    "answer": "**CSS-in-JS** is a pattern where CSS is composed using JavaScript, tightly coupling styles to their specific React/JS components (e.g., Styled Components, Emotion).\n\n### The Evolution of CSS\n\n```mermaid\ngraph LR\n    S[\"1. Global CSS<br/>(Conflicts, Specificity wars)\"] --> B[\"2. BEM / CSS Modules<br/>(Scoped classes)\"]\n    B --> C[\"3. CSS-in-JS<br/>(Runtime dynamic styling)\"]\n    C --> T[\"4. Utility CSS / Zero-Runtime<br/>(Tailwind, Vanilla Extract)\"]\n    style C fill:#f59e0b,color:#fff\n    style T fill:#10b981,color:#fff\n```\n\n### Pros and Cons of CSS-in-JS (Runtime)\n| Pros | Cons |\n|------|------|\n| True scoping, no class name collisions | **Performance hit**: Browser must parse JS to inject styles at runtime |\n| Dynamic styling based on JS variables | Blocks React Server Components (RSC) |\n| Everything in one file (colocation) | Larger JavaScript bundles |\n\n### The 2026 Shift\nRuntime CSS-in-JS is largely considered a legacy pattern now because it is incompatible with Server Components. The industry has shifted heavily toward **Tailwind CSS** or **Zero-Runtime CSS-in-JS** (like Vanilla Extract or Panda CSS), which provide the DX of CSS-in-JS but compile down to static `.css` files at build time.",
+    "difficulty": "Medium",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-29",
+    "question": "Explain 'Accessibility' (A11y) basics.",
+    "answer": "**Accessibility (A11y)** ensures that web applications are usable by everyone, including people with visual, auditory, motor, or cognitive disabilities.\n\n### Core Principles (POUR)\n\n```mermaid\ngraph TB\n    A11y[Web Accessibility] --> P[\"Perceivable\"]\n    A11y --> O[\"Operable\"]\n    A11y --> U[\"Understandable\"]\n    A11y --> R[\"Robust\"]\n    \n    P --> P1[\"Alt text, high contrast\"]\n    O --> O1[\"Keyboard navigation (Tab)\"]\n    U --> U1[\"Clear error states, readable text\"]\n    R --> R1[\"Semantic HTML, screen reader support\"]\n    \n    style P fill:#6366f1,color:#fff\n    style O fill:#10b981,color:#fff\n    style U fill:#f59e0b,color:#fff\n    style R fill:#ef4444,color:#fff\n```\n\n### Quick Wins & Best Practices\n1. **Semantic HTML**: Use `<button>` instead of `<div onClick>`. Use `<nav>`, `<main>`, `<aside>`.\n2. **Focus Management**: Ensure elements have a visible `:focus-visible` state. Never outline: none without a replacement.\n3. **Color Contrast**: Text must have a contrast ratio of at least 4.5:1 against its background.\n4. **Forms**: Every `<input>` must have an associated `<label>`.\n5. **Alt Text**: Informative images need `alt=\"description\"`. Decorative images need `alt=\"\"` so screen readers skip them.",
+    "difficulty": "Easy",
+    "tags": [
+      "A11y"
+    ]
+  },
+  {
+    "id": "frontend-30",
+    "question": "What is 'ARIA' and when should you use it?",
+    "answer": "**ARIA (Accessible Rich Internet Applications)** is a set of attributes that define ways to make web content and web applications more accessible to people with disabilities using assistive technologies.\n\n### The First Rule of ARIA\n**No ARIA is better than bad ARIA.**\nNative HTML semantics should always be preferred. Only use ARIA when native HTML falls short (e.g., custom tabs, modals, accordions).\n\n### Key ARIA Concepts\n\n| Attribute Type | Examples | Purpose |\n|----------------|----------|---------|\n| **Roles** | `role=\"dialog\"`, `role=\"tablist\"` | Tells the screen reader WHAT the element is |\n| **Properties** | `aria-label`, `aria-describedby` | Gives the element an accessible name or description |\n| **States** | `aria-expanded=\"true\"`, `aria-hidden` | Tells the screen reader the CURRENT STATE of the element |\n\n### Common Use Case: A Custom Checkbox\nIf you build a custom toggle switch using a `<div>`:\n```html\n<!-- Without ARIA: Screen reader just says \"div\" -->\n<div class=\"toggle\"></div>\n\n<!-- With ARIA: Screen reader says \"Notifications, Switch, On\" -->\n<div role=\"switch\" aria-checked=\"true\" aria-label=\"Notifications\" tabindex=\"0\"></div>\n```\n*(But you should have just used `<input type=\"checkbox\">`!)*",
+    "difficulty": "Medium",
+    "tags": [
+      "A11y"
+    ]
+  },
+  {
+    "id": "frontend-31",
+    "question": "How do you test frontend applications in 2026?",
+    "answer": "**Frontend Testing in 2026** is characterized by a heavy reliance on End-to-End (E2E) testing and integration testing, rather than obsessing over isolated unit tests.\n\n### The Testing Trophy\n\n```mermaid\ngraph BT\n    S[\"Static Analysis<br/>(TypeScript, ESLint)\"] \n    U[\"Unit Tests<br/>(Vitest) - Pure logic/utils\"]\n    I[\"Integration Tests<br/>(React Testing Library) - Components\"]\n    E[\"E2E Tests<br/>(Playwright) - User Flows\"]\n    \n    S --> U\n    U --> I\n    I --> E\n    \n    style E fill:#10b981,color:#fff\n    style I fill:#6366f1,color:#fff\n```\n\n### Modern Philosophy\n\"Write tests. Not too many. Mostly integration.\" (Guillermo Rauch)\n\n1. **E2E (Playwright/Cypress)**: Test the critical business flows (Login, Checkout) in a real browser. Gives the highest confidence.\n2. **Integration (Testing Library)**: Test how components interact and render together. Focus on accessibility and user interactions, not implementation details (don't test state variables).\n3. **Visual Regression**: Use tools like Percy or Chromatic to catch unintended CSS changes.",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "frontend-32",
+    "question": "What is 'Vitest'?",
+    "answer": "**Vitest** is a blazing fast, modern unit testing framework powered by Vite. It has largely replaced Jest in the modern frontend ecosystem.\n\n### Why Vitest Replaced Jest\n\n```mermaid\ngraph LR\n    subgraph \"Jest (Legacy)\"\n        J1[\"Babel/Webpack config\"] --> J2[\"Slow startup\"]\n        J2 --> J3[\"CJS/ESM friction\"]\n    end\n    subgraph \"Vitest (Modern)\"\n        V1[\"Vite pipeline\"] --> V2[\"Instant startup (HMR)\"]\n        V2 --> V3[\"Native ESM support\"]\n    end\n    style J1 fill:#ef4444,color:#fff\n    style V1 fill:#10b981,color:#fff\n```\n\n### Key Features\n1. **Shared Configuration**: It uses the exact same `vite.config.ts` as your application, meaning you don't have to duplicate aliases, plugins, or build steps for your testing environment.\n2. **Speed**: It uses Vite's dev server and esbuild for transforming files, resulting in significantly faster test execution, especially in watch mode.\n3. **Jest Compatible**: It implements a Jest-compatible API (`describe`, `it`, `expect`), making migration nearly painless.\n4. **Out-of-the-box TypeScript**: No need to configure `ts-jest` or Babel.",
+    "difficulty": "Easy",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "frontend-33",
+    "question": "Explain 'Playwright' advantages.",
+    "answer": "**Playwright** (by Microsoft) is the industry-standard End-to-End (E2E) testing framework, widely considered superior to Cypress for modern web applications.\n\n### Playwright vs Cypress\n\n| Feature | Playwright | Cypress |\n|---------|------------|---------|\n| **Architecture** | Out-of-process (WebSocket) | In-process (runs inside the browser) |\n| **Multi-Tab/Window**| ✅ Full support | ❌ Cannot test multi-tab flows |\n| **Iframes** | ✅ Native, easy support | ⚠️ Historically difficult |\n| **Browsers** | All (Webkit, Chromium, Firefox) | Chrome, Firefox (No true Safari) |\n| **Speed/Parallelism**| Extremely fast, native parallel | Slower, parallel requires paid tier |\n\n### Key Advantages\n1. **Auto-waiting**: It automatically waits for elements to be actionable (visible, enabled, stable) before interacting, eliminating flaky `setTimeout` calls.\n2. **Codegen**: It can record your browser actions and automatically generate the test code.\n3. **Network Interception**: Easily mock APIs, modify responses, or block analytics scripts during tests.",
+    "difficulty": "Medium",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "frontend-34",
+    "question": "What is 'Storybook' and why use it?",
+    "answer": "**Storybook** is a frontend workshop environment used for developing UI components in isolation, outside of the main application logic or routing.\n\n### Why Use Storybook?\n\n```mermaid\ngraph TB\n    S[Storybook Benefits] --> D[\"Development<br/>Build UI without backend APIs\"]\n    S --> T[\"Testing<br/>Visual regression & Interaction tests\"]\n    S --> C[\"Documentation<br/>Living style guide for teams\"]\n    \n    style D fill:#6366f1,color:#fff\n    style T fill:#10b981,color:#fff\n    style C fill:#f59e0b,color:#fff\n```\n\n### Core Concepts\nInstead of navigating through your app to trigger a specific error state on a specific modal, you write a \"Story\" that represents that exact state:\n```tsx\nexport const ErrorState = {\n  args: {\n    isOpen: true,\n    title: 'Payment Failed',\n    errorMessage: 'Insufficient funds'\n  }\n};\n```\n\n### Impact\n- **Design Systems**: It is the standard tool for building and documenting corporate Design Systems.\n- **Component Driven Development**: Encourages developers to build dumb, pure presentational components rather than tightly coupling UI to business logic.",
+    "difficulty": "Easy",
+    "tags": [
+      "Testing"
+    ]
+  },
+  {
+    "id": "frontend-35",
+    "question": "Explain 'PWA' (Progressive Web Apps).",
+    "answer": "**Progressive Web Apps (PWAs)** are web applications that use modern web APIs to deliver a native-app-like experience to users, functioning reliably across different network conditions.\n\n### The 3 Pillars of a PWA\n\n```mermaid\ngraph LR\n    PWA[PWA] --> C[\"Capable<br/>Web APIs (Bluetooth, Push, File System)\"]\n    PWA --> R[\"Reliable<br/>Works offline & on poor networks\"]\n    PWA --> I[\"Installable<br/>Add to Home Screen, standalone window\"]\n    style C fill:#6366f1,color:#fff\n    style R fill:#10b981,color:#fff\n    style I fill:#f59e0b,color:#fff\n```\n\n### Technical Requirements\n1. **HTTPS**: Required for security and Service Worker registration.\n2. **Web App Manifest**: A JSON file (`manifest.json`) providing metadata like the app name, icons, and display mode (standalone).\n3. **Service Worker**: A background script that intercepts network requests to serve cached assets, enabling offline functionality.\n\n### 2026 Context\nPWAs are widely supported on Android/Chrome. On iOS, Apple historically crippled PWAs (like blocking Push Notifications), but regulatory pressure (EU DMA) has forced iOS to gradually adopt better PWA standards.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-36",
+    "question": "What is a 'Service Worker'?",
+    "answer": "A **Service Worker** is a JavaScript script that your browser runs in the background, separate from a web page. It acts as a network proxy between the web app, the browser, and the network.\n\n### The Service Worker Lifecycle\n\n```mermaid\ngraph TB\n    R[\"Register\"] --> I[\"Install<br/>(Cache static assets)\"]\n    I --> W[\"Waiting<br/>(Old worker still active)\"]\n    W --> A[\"Activate<br/>(Clean old caches)\"]\n    A --> F[\"Fetch / Listen<br/>(Intercept network requests)\"]\n    \n    style I fill:#6366f1,color:#fff\n    style A fill:#f59e0b,color:#fff\n    style F fill:#10b981,color:#fff\n```\n\n### Key Capabilities\n1. **Offline Support**: It can intercept HTTP requests (`fetch` event) and return responses from the local Cache API instead of the network.\n2. **Background Sync**: Can defer actions (like sending a message) until the user has a stable internet connection.\n3. **Push Notifications**: Can receive push messages from a server even when the web app is closed.\n\n*(Note: Service Workers have NO access to the DOM. They communicate with the main thread via the postMessage API.)*",
+    "difficulty": "Hard",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-37",
+    "question": "Explain 'WebAssembly' (Wasm) in the browser.",
+    "answer": "**WebAssembly (Wasm)** is a binary instruction format designed as a portable compilation target for programming languages (like Rust, C++, Go), allowing them to run on the web at near-native speed.\n\n### What Wasm IS and ISN'T\n- **IS**: A complement to JavaScript for heavy computational tasks.\n- **ISN'T**: A replacement for JavaScript or the DOM.\n\n### How it Fits Together\n\n```mermaid\ngraph LR\n    subgraph \"Browser\"\n        JS[\"JavaScript<br/>(UI, DOM, APIs)\"] <-->|Interop| W[\"WebAssembly<br/>(Heavy Math, Video, Games)\"]\n        JS --> DOM[\"DOM\"]\n    end\n    style W fill:#6366f1,color:#fff\n    style JS fill:#f59e0b,color:#fff\n```\n\n### Key Use Cases\n1. **Porting Desktop Apps**: Figma (C++), AutoCAD, and Photoshop run in the browser via Wasm.\n2. **High Performance**: Video/audio encoding, complex data visualization, 3D rendering engines, and cryptographic hashing.\n3. **AI in the Browser**: Running ONNX models or local LLMs directly in the browser without server calls.",
+    "difficulty": "Hard",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-38",
+    "question": "What is 'WebGPU'?",
+    "answer": "**WebGPU** is the modern successor to WebGL, providing web applications with low-level, high-performance access to the device's Graphics Processing Unit (GPU) for both graphics and compute tasks.\n\n### WebGL vs WebGPU\n\n| Feature | WebGL (Legacy) | WebGPU (Modern) |\n|---------|----------------|-----------------|\n| **Basis** | OpenGL (1990s architecture) | Vulkan, Metal, Direct3D 12 |\n| **Overhead** | High CPU overhead | Low CPU overhead |\n| **Compute** | Hacky (rendering to textures) | First-class Compute Shaders |\n| **Multithreading**| Poor | Excellent |\n\n### Why it's a Game Changer\nHistorically, the web could only use the GPU for drawing pixels (graphics). WebGPU introduces **Compute Shaders**, allowing developers to utilize the massive parallel processing power of the GPU for general-purpose math.\n\n**Impact:**\nThis is the technology enabling sophisticated physics simulations, massive data processing, and **running AI/Machine Learning models (like Transformers/LLMs) natively in the browser** at incredible speeds.",
+    "difficulty": "Hard",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-39",
+    "question": "Explain 'HTTP/3' and its impact on frontend.",
+    "answer": "**HTTP/3** is the latest major version of the Hypertext Transfer Protocol. Its defining feature is that it discards TCP in favor of **QUIC**, a new transport protocol built on top of UDP.\n\n### The Head-of-Line Blocking Problem\n\n```mermaid\ngraph TB\n    subgraph \"HTTP/2 (TCP)\"\n        TCP[\"TCP Connection\"]\n        TCP --> P1[\"Packet 1 (Lost) ❌\"]\n        TCP --> P2[\"Packet 2 (Blocked) ⏳\"]\n        TCP --> P3[\"Packet 3 (Blocked) ⏳\"]\n    end\n    subgraph \"HTTP/3 (QUIC/UDP)\"\n        QUIC[\"QUIC Connection\"]\n        QUIC --> Q1[\"Stream A: Packet 1 (Lost) ❌\"]\n        QUIC --> Q2[\"Stream B: Packet 2 (Arrives) ✅\"]\n        QUIC --> Q3[\"Stream C: Packet 3 (Arrives) ✅\"]\n    end\n    style TCP fill:#ef4444,color:#fff\n    style QUIC fill:#10b981,color:#fff\n```\n\n### Key Benefits for Frontend\n1. **Zero Round-Trip Time (0-RTT)**: Subsequent connections to a server require zero handshake delays, making page loads noticeably faster.\n2. **No Head-of-Line Blocking**: In HTTP/2 (TCP), if one packet is lost, the entire connection halts until it's retransmitted. In HTTP/3 (UDP), streams are independent; a lost image packet won't delay the CSS packet.\n3. **Connection Migration**: If a user switches from WiFi to Cellular, the connection survives without dropping (because it tracks a Connection ID, not an IP address).",
+    "difficulty": "Medium",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-40",
+    "question": "What is 'Brotli' compression?",
+    "answer": "**Brotli** (`.br`) is a modern data compression algorithm developed by Google, designed specifically to replace Gzip for text compression on the web.\n\n### Brotli vs Gzip\n\n| Metric | Gzip | Brotli |\n|--------|------|--------|\n| **Compression Ratio** | Baseline | **15-20% smaller** files |\n| **Compression Speed** | Fast | Slower (at max settings) |\n| **Decompression Speed**| Fast | **Faster** than Gzip |\n| **Browser Support** | Universal | Modern browsers (HTTPS only) |\n\n### Why It's Better for the Web\nBrotli uses a built-in static dictionary containing tens of thousands of common HTML, CSS, and JavaScript keywords and phrases. When it sees `<script type=\"text/javascript\">`, it compresses it down to a tiny reference, resulting in significantly smaller JS/CSS bundles.\n\n### Best Practice\nBecause compressing with Brotli at its maximum setting (level 11) is slow, you should:\n1. Pre-compress static assets (HTML/JS/CSS) with Brotli at build time.\n2. Let the CDN/Server serve the `.br` files to compatible browsers, falling back to Gzip for older ones.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-41",
+    "question": "How do you handle 'Authentication' on the frontend?",
+    "answer": "Using JWTs or Session Cookies. NextAuth.js (Auth.js) is standard for Next.js.",
+    "difficulty": "Medium",
+    "tags": [
+      "Auth"
+    ]
+  },
+  {
+    "id": "frontend-42",
+    "question": "What is 'OAuth2' flow?",
+    "answer": "A protocol for authorization that allows third-party apps to access data without seeing passwords.",
+    "difficulty": "Medium",
+    "tags": [
+      "Auth"
+    ]
+  },
+  {
+    "id": "frontend-43",
+    "question": "Difference between 'Session' and 'JWT'?",
+    "answer": "Sessions are stored on the server; JWTs are stateless and stored on the client.",
+    "difficulty": "Medium",
+    "tags": [
+      "Auth"
+    ]
+  },
+  {
+    "id": "frontend-44",
+    "question": "What is 'CSRF' and how to prevent it?",
+    "answer": "Cross-Site Request Forgery. Prevent with Anti-CSRF tokens, SameSite cookies, and Origin checks.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "frontend-45",
+    "question": "What is 'XSS' and how to prevent it?",
+    "answer": "Cross-Site Scripting. Prevent by escaping data, using CSP, and avoiding `dangerouslySetInnerHTML`.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "frontend-46",
+    "question": "Explain 'CSP' (Content Security Policy).",
+    "answer": "A security layer that helps detect and mitigate certain types of attacks, including XSS and data injection.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "frontend-47",
+    "question": "What is 'SORS' (CORS)?",
+    "answer": "Cross-Origin Resource Sharing. A browser mechanism that allows/denies requests to a different domain.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "frontend-48",
+    "question": "How to handle 'Dark Mode' in Tailwind?",
+    "answer": "Using the `dark:` prefix or a strategy based on the `class` on the `html` element.",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-49",
+    "question": "What is 'Container Queries'?",
+    "answer": "Allows styling elements based on the size of their parent container rather than the viewport.",
+    "difficulty": "Medium",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-50",
+    "question": "Explain 'CSS Subgrid'.",
+    "answer": "Allows a nested grid to inherit the rows/columns of its parent grid.",
+    "difficulty": "Medium",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-51",
+    "question": "What is 'Layer' in CSS?",
+    "answer": "Using `@layer` to explicitly control the cascade and override order without increasing specificity.",
+    "difficulty": "Medium",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-52",
+    "question": "Explain 'Islands Architecture' (Astro).",
+    "answer": "Static HTML by default with 'islands' of interactivity (JS) loaded only where needed.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "frontend-53",
+    "question": "What is 'Qwik' and 'Resumability'?",
+    "answer": "A framework that avoids hydration by serialized state into HTML, allowing the app to 'resume' instantly.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "frontend-54",
+    "question": "Explain 'Signals' in modern frameworks (Solid, Vue, Preact).",
+    "answer": "A reactive primitive that tracks dependencies automatically and updates the UI surgically.",
+    "difficulty": "Hard",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-55",
+    "question": "Does React have 'Signals'?",
+    "answer": "Not natively, but useMemo/useEffect are similar. Many argue RSCs and the Compiler reduce the need for them.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-56",
+    "question": "What is 'TanStack Start'?",
+    "answer": "A new full-stack framework from the TanStack team that aims to compete with Next.js using Vite.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "frontend-57",
+    "question": "Explain 'Vite' vs 'Webpack'.",
+    "answer": "Vite uses native ESM for dev (instant) and Rollup for build. Webpack bundles everything in dev (slow).",
+    "difficulty": "Easy",
+    "tags": [
+      "Tools"
+    ]
+  },
+  {
+    "id": "frontend-58",
+    "question": "What is 'HMR' (Hot Module Replacement)?",
+    "answer": "The ability to update a component in the browser without a full page reload.",
+    "difficulty": "Easy",
+    "tags": [
+      "Tools"
+    ]
+  },
+  {
+    "id": "frontend-59",
+    "question": "Explain 'TurboRepo'.",
+    "answer": "A high-performance build system for JS/TS monorepos that uses remote caching.",
+    "difficulty": "Medium",
+    "tags": [
+      "Monorepo"
+    ]
+  },
+  {
+    "id": "frontend-60",
+    "question": "What is 'Monorepo' and why use it?",
+    "answer": "Storing multiple projects in one repo. Simplifies dependency management and code sharing.",
+    "difficulty": "Medium",
+    "tags": [
+      "Monorepo"
+    ]
+  },
+  {
+    "id": "frontend-61",
+    "question": "What is the difference between npm, yarn, and pnpm in 2026?",
+    "answer": "### Package Managers Comparison\n\nIn modern frontend development, package managers dictate how dependencies are resolved, installed, and linked.\n\n```mermaid\nflowchart TD\n    A[Package Managers] --> B(npm)\n    A --> C(Yarn)\n    A --> D(pnpm)\n    \n    B --> B1[Flat Node Modules]\n    B --> B2[Default, widely used]\n    \n    C --> C1[Plug'n'Play PnP]\n    C --> C2[Workspaces pioneer]\n    \n    D --> D1[Content-addressable store]\n    D --> D2[Symlinked strict mode]\n    D --> D3[Extremely fast]\n```\n\n**Key Differences:**\n\n1.  **npm (Node Package Manager)**: The default standard. Uses a flattened `node_modules` structure to prevent deeply nested paths. While it has improved with `npm ci` and workspaces, it is generally slower and uses more disk space than modern alternatives.\n2.  **Yarn**: Introduced lockfiles and offline caching. Modern Yarn (Berry) uses Plug'n'Play (PnP) to bypass `node_modules` entirely by pointing Node directly to global cache zips. It is fast but can cause compatibility issues with tools that expect `node_modules`.\n3.  **pnpm (Performant npm)**: The modern standard of choice. It uses a single global content-addressable store. Packages in project `node_modules` are just **hard links/symlinks** to the global store. This saves massive amounts of disk space and ensures strict dependency isolation (you can only require what is in your `package.json`).\n\n**2026 Standard**: `pnpm` is the preferred choice for monorepos (Turborepo/Nx) due to its speed, strictness, and disk-space efficiency.",
+    "difficulty": "Easy",
+    "tags": [
+      "Tools"
+    ]
+  },
+  {
+    "id": "frontend-62",
+    "question": "What is Bun and how does it change the JS ecosystem?",
+    "answer": "### Understanding Bun\n\nBun is a fast all-in-one toolkit designed to act as a drop-in replacement for Node.js, npm, and Webpack/esbuild.\n\n```mermaid\narchitecture-beta\n    group bun(Bun Ecosystem)\n    service runtime(Runtime - Zig/JSC)\n    service pm(Package Manager)\n    service bundler(Bundler/Transpiler)\n    service runner(Test Runner)\n    \n    bun:runtime --> bun:pm\n    bun:pm --> bun:bundler\n    bun:bundler --> bun:runner\n```\n\n**Core Capabilities:**\n\n1.  **Runtime Engine**: Unlike Node.js and Deno which use V8, Bun uses **JavaScriptCore** (the engine powering Safari). This allows for incredibly fast startup times.\n2.  **Package Manager**: `bun install` can be up to 30x faster than npm by leveraging global caching and low-level system calls.\n3.  **Transpiler & Bundler**: Bun natively supports TypeScript and JSX out of the box. You can execute `.ts` or `.tsx` files directly without a compilation step (like `ts-node`).\n4.  **Standard Library**: Offers highly optimized built-in APIs for file I/O (`Bun.file()`), HTTP servers (`Bun.serve()`), and password hashing, significantly outperforming Node's native equivalents.\n\n**2026 Context**: Bun has moved from a trendy alternative to a production-ready runtime, especially favored for microservices, serverless edge computing, and ultra-fast CI/CD pipelines.",
+    "difficulty": "Medium",
+    "tags": [
+      "Tools"
+    ]
+  },
+  {
+    "id": "frontend-63",
+    "question": "Explain Deno and its security model.",
+    "answer": "### Deno: Secure by Default Runtime\n\nDeno is a modern JavaScript/TypeScript runtime built on V8 and Rust, created by Ryan Dahl (the original creator of Node.js) to address Node's fundamental design flaws.\n\n```mermaid\nflowchart LR\n    A[App Execution] --> B{Permission Check}\n    B -- `--allow-net` --> C[Network Access]\n    B -- `--allow-read` --> D[File System]\n    B -- No Flags --> E[Sandbox\nExecution blocked]\n```\n\n**Core Features:**\n\n1.  **Security Model**: By default, Deno executes code in a strict sandbox. A script cannot access the network, read/write files, or access environment variables unless explicitly granted via CLI flags (e.g., `deno run --allow-net --allow-env app.ts`).\n2.  **Native TypeScript**: Executes `.ts` files directly without needing `tsconfig.json` setups or transpilations.\n3.  **Web Standard APIs**: Deno adopts standard web APIs instead of inventing proprietary ones. It uses `fetch`, `WebSocket`, and `Web Crypto API` natively.\n4.  **No Package.json**: Historically, Deno imported modules via direct URLs (e.g., `import { serve } from \"https://deno.land/std@0.100.0/http/server.ts\"`). In 2026, it fully supports `npm:` specifiers and `package.json` for seamless Node ecosystem compatibility.\n\n**2026 Context**: Deno is heavily utilized for Edge functions (Deno Deploy, Netlify Edge) due to its instant startup time and standards compliance.",
+    "difficulty": "Medium",
+    "tags": [
+      "Tools"
+    ]
+  },
+  {
+    "id": "frontend-64",
+    "question": "How do you optimize Web Font loading to prevent Layout Shifts?",
+    "answer": "### Font Loading Optimization\n\nPoor font loading causes Flash of Unstyled Text (FOUT) or Flash of Invisible Text (FOIT), heavily penalizing Cumulative Layout Shift (CLS) and First Contentful Paint (FCP).\n\n```mermaid\nsequenceDiagram\n    participant Browser\n    participant Network\n    Browser->>Network: Request HTML\n    Network-->>Browser: Return HTML\n    Browser->>Network: Request CSS\n    Browser->>Browser: Parse CSS & Discover Font\n    Browser->>Network: Request Font File (.woff2)\n    Note over Browser: FOIT / FOUT occurs here\n    Network-->>Browser: Return Font\n    Browser->>Browser: Swap Font & Paint\n```\n\n**Optimization Strategies:**\n\n1.  **Use `font-display: swap`**: Ensures text is immediately visible using a system fallback font until the custom font loads (prevents FOIT, but causes FOUT).\n2.  **Preload Critical Fonts**: Add `<link rel=\"preload\" href=\"font.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>` to the `<head>`. This tells the browser to fetch the font before it even parses the CSS.\n3.  **Variable Fonts**: Use modern variable fonts. A single variable font file contains all font weights and styles, reducing HTTP requests.\n4.  **Size-Adjust & Font Metrics Override**: To prevent layout shift (CLS) when the fallback font swaps to the web font, use `@font-face { size-adjust: 98%; ascent-override: 105%; }` to ensure the fallback font perfectly matches the exact dimensions of the web font.\n5.  **Next.js Integration**: `next/font` automates this entirely by self-hosting fonts and automatically calculating the zero-layout-shift `size-adjust` overrides.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-65",
+    "question": "What is Critical CSS and how does it improve FCP?",
+    "answer": "### Critical CSS Architecture\n\nCritical CSS is the technique of extracting and inlining the CSS necessary to render the above-the-fold content of a webpage directly into the `<head>` of the HTML.\n\n```mermaid\nflowchart TD\n    A[Server Request] --> B[Generate HTML]\n    B --> C[Extract Above-The-Fold CSS]\n    C --> D[Inline CSS in HTML Head]\n    D --> E[Send to Client]\n    E --> F[Instant First Paint]\n    F --> G[Async load rest of CSS]\n```\n\n**How it Improves Performance:**\nBy default, external stylesheets (`<link rel=\"stylesheet\">`) are **render-blocking**. The browser halts page rendering until the CSS is downloaded and parsed. If a CSS file is large, users stare at a blank white screen.\n\nBy inlining the \"Critical\" CSS, the browser can immediately paint the visible portion of the page as soon as the HTML arrives, significantly improving **First Contentful Paint (FCP)**.\n\n**Implementation in 2026:**\n1.  **Modern Frameworks**: Next.js, Nuxt, and SvelteKit handle critical CSS extraction automatically during the build or SSR phase.\n2.  **Tailwind CSS**: Because Tailwind generates highly optimized, minimal utility classes (and Tailwind v4 does this instantly in Rust), the entire generated CSS file is often small enough to be considered \"critical\" and can be inlined or loaded very quickly without complex extraction logic.",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-66",
+    "question": "Explain Image Lazy Loading and modern image optimization techniques.",
+    "answer": "### Image Lazy Loading & Optimization\n\nImages often account for the largest payload on a webpage. Optimizing them is critical for LCP (Largest Contentful Paint) and bandwidth preservation.\n\n```mermaid\nflowchart LR\n    A[User Scrolls] --> B{Intersection Observer}\n    B -- Not in Viewport --> C[Show Placeholder/Blur]\n    B -- Enters Viewport --> D[Fetch High-Res Image]\n    D --> E[Swap Image]\n```\n\n**Lazy Loading:**\nDelaying the loading of images that are not initially visible on the screen (below the fold) until the user scrolls near them.\n*   **Native Approach**: Use `<img src=\"image.jpg\" loading=\"lazy\" />`. Supported universally in modern browsers.\n*   **Eager Loading for LCP**: Never lazy-load the \"hero\" image above the fold. The LCP image must be loaded with `fetchpriority=\"high\"` and `loading=\"eager\"`.\n\n**Modern Optimization Techniques (2026):**\n1.  **Formats**: Use `WebP` or `AVIF`. AVIF provides superior compression over WebP.\n2.  **Responsive Images**: Use `srcset` and `sizes` attributes so mobile devices download smaller image resolutions.\n3.  **Blur-up Placeholders**: Serve a tiny base64 encoded blur image inline with the HTML to immediately show the image outline, swapping it when the real image loads.\n4.  **Next.js / Nuxt Image**: Use framework-specific components like `<Image>` which automate resizing, WebP/AVIF generation, layout shift prevention (forcing width/height), and lazy-loading.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-67",
+    "question": "What is SVG and what are its performance advantages?",
+    "answer": "### Scalable Vector Graphics (SVG)\n\nSVG is an XML-based vector image format for two-dimensional graphics. Unlike raster images (JPEG, PNG) which use pixels, SVGs use math (coordinates, lines, shapes) to draw the image.\n\n```mermaid\nflowchart TD\n    A[Image Formats] --> B(Raster / Pixels)\n    A --> C(Vector / Math)\n    \n    B --> D[PNG, JPEG, WebP]\n    B --> E[Resolution Dependent\nBlurry when scaled]\n    \n    C --> F[SVG]\n    C --> G[Resolution Independent\nInfinite scaling]\n    C --> H[DOM Manipulatable\nCSS & JS accessible]\n```\n\n**Advantages:**\n1.  **Infinite Scalability**: SVGs remain perfectly sharp at any screen size or pixel density (Retina/4K displays) without increasing file size.\n2.  **Small File Size**: Since they are text-based, SVGs compress incredibly well with Brotli/Gzip and are significantly smaller than equivalent high-res PNGs.\n3.  **DOM Integration & Animation**: SVGs are part of the DOM. You can target SVG paths with CSS to change colors (e.g., `fill: currentColor;`) or animate them using CSS or JS (Framer Motion).\n4.  **Accessibility**: SVGs can contain `<title>` and `<desc>` tags, making them accessible to screen readers.\n\n**Best Practices**: Use SVGs for logos, icons, and simple illustrations. Use raster images (AVIF/WebP) for complex photographs.",
+    "difficulty": "Easy",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-68",
+    "question": "How to handle errors gracefully in React (Error Boundaries)?",
+    "answer": "### Error Boundaries in React\n\nAn unhandled error in a React component will unmount the entire component tree, resulting in a blank white screen. Error Boundaries catch JavaScript errors anywhere in their child component tree, log those errors, and display a fallback UI.\n\n```mermaid\nflowchart TD\n    A[App Component] --> B[Global Error Boundary]\n    B --> C[Navigation]\n    B --> D[Dashboard]\n    D --> E[Widget Error Boundary]\n    E --> F[Graph Component - CRASH]\n    F -.-> G{Error Caught by Widget Boundary}\n    G --> H[Render Fallback: 'Graph failed to load']\n    H --> I[Rest of App continues working]\n```\n\n**Implementation Details:**\n1.  **Class Components**: Historically, Error Boundaries had to be class components implementing `static getDerivedStateFromError()` or `componentDidCatch()`.\n2.  **react-error-boundary**: In modern functional React, developers use the `react-error-boundary` library to wrap components dynamically: `<ErrorBoundary FallbackComponent={ErrorFallback}> ... </ErrorBoundary>`.\n3.  **Granularity**: Do not wrap the entire app in a single boundary. Use multiple granular boundaries so if a specific widget fails, the rest of the page (navbar, sidebar) remains functional.\n4.  **Next.js `error.tsx`**: In the App Router, placing an `error.tsx` file in a route segment automatically creates an Error Boundary around that route's `page.tsx`, intercepting runtime errors and Server Component rendering failures.",
+    "difficulty": "Easy",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-69",
+    "question": "What is Suspense in React and how does it work?",
+    "answer": "### React Suspense\n\nSuspense is a React mechanism that lets you declaratively \"wait\" for asynchronous operations (code splitting, data fetching) to finish, displaying a fallback UI (like a spinner) while waiting.\n\n```mermaid\nsequenceDiagram\n    participant React\n    participant Component\n    participant Suspense\n    \n    React->>Component: Render Component\n    Component->>React: Throw Promise (Data Fetching)\n    React->>Suspense: Catch Promise\n    Suspense->>React: Render Fallback (Spinner)\n    Note over Component: Promise Resolves\n    React->>Component: Re-render Component\n    Component->>React: Return JSX\n    React->>Suspense: Replace Fallback with UI\n```\n\n**How it works (2026 Context):**\nHistorically used for `React.lazy()` (code splitting), Suspense is now the backbone of modern React data fetching.\n1.  **Server Components**: In Next.js App Router, wrapping a Server Component in `<Suspense>` allows the component to stream to the client. The fallback HTML is sent instantly, and once the async DB query resolves on the server, the actual HTML is streamed down and replaces the fallback.\n2.  **Streaming**: Suspense prevents slow data queries from blocking the entire page render. It enables \"Selective Hydration\" and out-of-order streaming.\n3.  **use() hook**: In React 19, you can read Promises directly in client components using `const data = use(dataPromise)`. If the promise is pending, the component suspends.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-70",
+    "question": "Explain the Transition API in React.",
+    "answer": "### React Transition API (`useTransition`)\n\nThe Transition API allows developers to mark state updates as \"non-urgent\" (transitions). This keeps the user interface responsive during heavy or slow state updates.\n\n```mermaid\nflowchart TD\n    A[User types in Search Input] --> B{Urgent Update}\n    B --> C[Update Input Text State]\n    C --> D[Immediate Re-render of Input Box]\n    D --> E[Start Transition]\n    E --> F[Fetch Search Results / Heavy Filtering]\n    F --> G[Update List State]\n    G --> H[Render Results (Background)]\n```\n\n**The Problem it Solves:**\nIf you type into a search box and the app immediately filters 10,000 items, the thread locks up, and the typing feels laggy.\n\n**How `useTransition` helps:**\nBy wrapping the heavy update in `startTransition(() => setFilteredData(data))`, React knows this update is low priority.\n1.  **Interruptible Rendering**: React will start rendering the heavy list in the background. If the user types another character, React aborts the heavy render, processes the urgent keystroke, and restarts the heavy render.\n2.  **Pending State**: `const [isPending, startTransition] = useTransition()` provides an `isPending` boolean, allowing you to show a subtle loading indicator without destroying the current UI (unlike Suspense, which hides the UI and shows a fallback).",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-71",
+    "question": "What is useActionState (formerly useFormState)?",
+    "answer": "### `useActionState` in React 19\n\n`useActionState` is a React 19 hook designed to handle form submissions and asynchronous Server Actions seamlessly, managing the form's state, pending status, and return payload.\n\n```mermaid\nsequenceDiagram\n    participant Client Form\n    participant useActionState\n    participant Server Action\n    \n    Client Form->>useActionState: Submit formData\n    useActionState->>Client Form: isPending = true\n    useActionState->>Server Action: Execute action(prevState, formData)\n    Server Action-->>useActionState: Return { error: 'Invalid Email' }\n    useActionState->>Client Form: isPending = false, state = Error Data\n```\n\n**Usage & Benefits:**\n```jsx\nconst [state, formAction, isPending] = useActionState(updateProfile, null);\n\n<form action={formAction}>\n  <input name=\"email\" />\n  {state?.error && <p>{state.error}</p>}\n  <button disabled={isPending}>Submit</button>\n</form>\n```\n1.  **Progressive Enhancement**: It integrates deeply with the native HTML `<form action={...}>`. If JavaScript is disabled or fails to load, the form can still submit natively to the server.\n2.  **Built-in Pending State**: It automatically exposes an `isPending` boolean, eliminating the need for manual `const [isLoading, setIsLoading] = useState(false)` boilerplate.\n3.  **State Persistence**: It maintains the result of the action (success messages, validation errors) cleanly in the component's state.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-72",
+    "question": "What is the useOptimistic hook?",
+    "answer": "### `useOptimistic` in React 19\n\n`useOptimistic` is a React hook that allows the UI to optimistically update immediately while an asynchronous mutation (like a network request) happens in the background. If the request fails, it rolls back.\n\n```mermaid\nflowchart TD\n    A[User clicks 'Like' button] --> B[useOptimistic: Instantly show 'Liked' state]\n    B --> C[Fire Network Request / Server Action]\n    C -- Success --> D[Server returns updated state, UI solidifies]\n    C -- Failure --> E[Network throws error]\n    E --> F[useOptimistic: Instantly rollback to 'Unliked' state]\n```\n\n**Why it is critical:**\nUsers expect instant feedback. Waiting 300ms for a server response to toggle a checkbox feels broken.\n\n**How it works:**\n```jsx\nconst [optimisticLikes, addOptimisticLike] = useOptimistic(\n  serverLikes,\n  (current, newAmount) => current + newAmount\n);\n\nasync function handleLike() {\n  addOptimisticLike(1); // Updates UI instantly\n  await sendLikeToServer(); // Server action processes in background\n}\n```\nIt takes the source of truth (`serverLikes`) and a reducer. When you trigger the action, the UI updates instantly based on the optimistic value. Once the server action resolves and the real state invalidates/refreshes, `useOptimistic` automatically syncs back to the true server state, effectively self-correcting.",
+    "difficulty": "Medium",
+    "tags": [
+      "React"
+    ]
+  },
+  {
+    "id": "frontend-73",
+    "question": "Explain the Intersection Observer API.",
+    "answer": "### Intersection Observer API\n\nThe Intersection Observer API provides a highly performant way to asynchronously observe changes in the intersection of a target element with an ancestor element or the viewport.\n\n```mermaid\nflowchart LR\n    A[Viewport (Root)]\n    B[Target Element]\n    C[Intersection Observer]\n    \n    B -->|Scrolls up| A\n    A -.->|Intersection Ratio > 0| C\n    C --> D[Fire Callback]\n    D --> E[Lazy Load Image / Trigger Animation / Infinite Scroll]\n```\n\n**The Problem it Solves:**\nHistorically, detecting if an element was visible on screen required binding to the `scroll` event and continuously calling `getBoundingClientRect()`. This caused forced synchronous layouts, trashing the main thread and killing performance (jank).\n\n**How it Works:**\nObserver offloads the calculation to the browser's internal engine. You provide a callback and options (like `threshold`, indicating what percentage of the element must be visible).\n```javascript\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      // Element is visible, do something\n    }\n  });\n}, { threshold: 0.5 });\nobserver.observe(document.querySelector('.my-element'));\n```\n**Use Cases**: Infinite scrolling, lazy loading images, triggering CSS animations when scrolling into view, and tracking ad impressions.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-74",
+    "question": "What is the Resize Observer API?",
+    "answer": "### Resize Observer API\n\nThe Resize Observer API provides a performant mechanism to monitor and react to changes in the dimensions (width and height) of a specific DOM element.\n\n```mermaid\nflowchart TD\n    A[Container Element]\n    B[Resize Observer]\n    C[Device Rotate / Window Resize / Content Added]\n    \n    C --> A\n    A -.->|Size changes| B\n    B --> D[Fire Callback]\n    D --> E[Update Canvas / Reflow Grid / Resize Chart]\n```\n\n**The Problem it Solves:**\nHistorically, developers relied on `window.addEventListener('resize')`. However, an element's size can change *without* the window resizing (e.g., dynamic content injected, sidebars opening, CSS animations). Detecting these element-level size changes previously required expensive polling or hacky iframe implementations.\n\n**How it Works:**\nResize Observer watches specific elements and fires a callback only when their specific `contentRect` changes.\n```javascript\nconst observer = new ResizeObserver(entries => {\n  for (let entry of entries) {\n    const { width, height } = entry.contentRect;\n    // Adjust internal logic based on new exact dimensions\n  }\n});\nobserver.observe(document.querySelector('.dashboard-chart'));\n```\n**Use Cases**: Re-rendering HTML5 Canvas graphs, responsive component design (Container Queries often replace simple Resize Observer needs now, but Observer remains vital for JS-driven layout engines), and updating virtualized lists.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-75",
+    "question": "Explain Web Workers vs Service Workers.",
+    "answer": "### Web Workers vs. Service Workers\n\nBoth are scripts that run in the background, separate from the browser's main thread (UI thread), but they serve fundamentally different purposes.\n\n```mermaid\nflowchart TD\n    subgraph Main Thread\n    UI[User Interface / React]\n    end\n    \n    subgraph Background Threads\n    WW[Web Worker]\n    SW[Service Worker]\n    end\n    \n    UI <-->|postMessage\nHeavy Computation| WW\n    \n    UI -->|Network Request| SW\n    SW -->|Cache Match| Cache[(Cache Storage)]\n    SW -->|Fetch| Network((Internet))\n```\n\n**Web Workers (Computation):**\n*   **Purpose**: Offloading heavy CPU tasks from the main thread so the UI doesn't freeze.\n*   **Use Cases**: Complex math, image processing, large JSON parsing, client-side data encryption.\n*   **Behavior**: They have no access to the DOM. They communicate with the main thread via message passing (`postMessage`).\n\n**Service Workers (Network & Offline):**\n*   **Purpose**: Acting as a network proxy sitting between the web app and the internet.\n*   **Use Cases**: Caching assets for offline support (PWA), intercepting network requests, background data sync, and handling push notifications.\n*   **Behavior**: Event-driven. They can intercept `fetch` events, check if a resource is in the cache, and return it instantly without hitting the network. They require HTTPS to operate securely.",
+    "difficulty": "Hard",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-76",
+    "question": "What is Event Delegation?",
+    "answer": "### Event Delegation\n\nEvent Delegation is a pattern in DOM manipulation where you attach a single event listener to a parent element, rather than attaching separate listeners to each individual child element.\n\n```mermaid\nflowchart TD\n    A[ul id=\"list\"] --> B[li item 1]\n    A --> C[li item 2]\n    A --> D[li item 3]\n    \n    E[Event Listener attached to UL]\n    B -.->|Click bubbles up| E\n    C -.->|Click bubbles up| E\n    D -.->|Click bubbles up| E\n```\n\n**How it works:**\nIt relies on **Event Bubbling**. When a child element (e.g., a `<button>` inside a `<ul>`) is clicked, the event bubbles up the DOM tree. The single listener on the parent catches the event, and uses `event.target` to determine exactly which child was clicked.\n\n**Advantages:**\n1.  **Memory Efficiency**: Attaching 1 listener to a list instead of 1,000 listeners to 1,000 list items drastically reduces memory usage and initialization time.\n2.  **Dynamic Elements**: If new child elements are added to the DOM dynamically (via JS or fetching data), you don't need to bind new event listeners to them. The parent listener will automatically catch their events.\n\n*(Note: In modern frameworks like React, event delegation is handled automatically under the hood at the root element level).* ",
+    "difficulty": "Easy",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-77",
+    "question": "Explain Event Bubbling vs Event Capturing.",
+    "answer": "### Event Propagation: Bubbling vs Capturing\n\nWhen an event occurs in the DOM (like a click), it doesn't just happen on the target element; it propagates through the DOM tree in three phases: Capturing phase, Target phase, and Bubbling phase.\n\n```mermaid\nsequenceDiagram\n    participant Window\n    participant Document\n    participant Parent (div)\n    participant Target (button)\n    \n    Note over Window,Target: Phase 1: Capturing (Trickling down)\n    Window->>Document: capture\n    Document->>Parent: capture\n    Parent->>Target: capture\n    \n    Note over Target: Phase 2: Target Phase\n    \n    Note over Target,Window: Phase 3: Bubbling (Bubbling up)\n    Target->>Parent: bubble\n    Parent->>Document: bubble\n    Document->>Window: bubble\n```\n\n**1. Event Capturing (Trickling):**\nThe event starts at the absolute root (`window`) and trickles *down* the DOM tree to the target element. Listeners are rarely bound to this phase. (To listen here, use `addEventListener('click', fn, { capture: true })`).\n\n**2. Event Bubbling:**\nAfter hitting the target, the event bubbles *up* from the target element through its ancestors back to the root. This is the default behavior for most events and allows for patterns like Event Delegation.\n\n**Interruption**: You can stop the propagation at any point by calling `event.stopPropagation()`, preventing parent elements from receiving the event.",
+    "difficulty": "Medium",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-78",
+    "question": "What is Debouncing?",
+    "answer": "### Debouncing\n\nDebouncing is a programming practice used to ensure that a time-consuming or expensive task does not fire so often. It limits the rate at which a function gets invoked.\n\n```mermaid\nflowchart LR\n    A[User types 'R'] --> B[Reset Timer 300ms]\n    B --> C[User types 'e' (100ms later)]\n    C --> D[Reset Timer 300ms]\n    D --> E[User types 'a' (100ms later)]\n    E --> F[Reset Timer 300ms]\n    F --> G[Wait 300ms... no input]\n    G --> H[Execute API Search for 'Rea']\n```\n\n**How it works:**\nA debounced function groups multiple sequential calls into a single execution. When the event is triggered, a timer starts. If the event is triggered again before the timer expires, the timer resets. The function only executes when the timer fully expires (meaning the user has stopped triggering the event for the specified duration).\n\n**Common Use Cases:**\n1.  **Search Inputs**: Preventing an API call for every single keystroke. Wait until the user pauses typing for 300ms before fetching results.\n2.  **Window Resize**: Waiting until the user finishes dragging the window border before running heavy layout recalculations.\n\n*(Implementation is typically done via `lodash.debounce` or custom `setTimeout` logic).* ",
+    "difficulty": "Easy",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-79",
+    "question": "What is Throttling?",
+    "answer": "### Throttling\n\nThrottling is a technique used to limit the execution of a function to a strict maximum frequency. Unlike debouncing (which waits for a pause), throttling ensures the function runs at a consistent, regular interval as long as the event is triggering.\n\n```mermaid\nflowchart LR\n    A[Scroll Event Starts] --> B[Execute Function]\n    B --> C[Lock execution for 200ms]\n    C --> D[Scroll Event Fires (Ignored)]\n    D --> E[Scroll Event Fires (Ignored)]\n    E --> F[200ms passes -> Unlock]\n    F --> G[Scroll Event Fires -> Execute Function]\n```\n\n**How it works:**\nWhen the throttled function is called, it executes immediately, but then it enters a \"cooldown\" period. Any subsequent calls during this cooldown are ignored. Once the cooldown ends, the next call will execute and trigger the cooldown again.\n\n**Common Use Cases:**\n1.  **Scroll Listeners**: Tracking scroll position for sticky headers or infinite scroll. You want updates, but not 100 times per second. Throttling to 100ms ensures it fires reliably but without overwhelming the thread.\n2.  **Button Clicks**: Preventing double-submission of a form if a user aggressively clicks the submit button multiple times.\n\n**Summary**: Debounce = \"Wait until they stop\". Throttle = \"Don't exceed this speed\". ",
+    "difficulty": "Easy",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-80",
+    "question": "Difference between var, let, and const in JavaScript?",
+    "answer": "### Variable Declarations: `var` vs `let` vs `const`\n\nThe introduction of ES6 brought block-scoped variable declarations, largely deprecating the use of `var` in modern JavaScript.\n\n```mermaid\nflowchart TD\n    A[Variable Declarations] --> B(var)\n    A --> C(let)\n    A --> D(const)\n    \n    B --> B1[Function Scoped]\n    B --> B2[Hoisted & Initialized (undefined)]\n    B --> B3[Can be redeclared]\n    \n    C --> C1[Block Scoped]\n    C --> C2[Hoisted but Temporal Dead Zone]\n    C --> C3[Can be reassigned]\n    \n    D --> D1[Block Scoped]\n    D --> D2[Hoisted but Temporal Dead Zone]\n    D --> D3[Cannot be reassigned (immutable binding)]\n```\n\n**Key Differences:**\n1.  **Scope**: `var` is function-scoped (or globally scoped). It ignores `{}` block boundaries (like `if` statements or `for` loops). `let` and `const` are strictly block-scoped.\n2.  **Hoisting**: All three are hoisted to the top of their scope. However, `var` is initialized with `undefined`, meaning you can access it before declaration without a crash. `let` and `const` enter a \"Temporal Dead Zone\" (TDZ) and will throw a ReferenceError if accessed before the declaration line.\n3.  **Reassignment**: `const` creates an immutable binding. You cannot reassign the variable identifier. Note: If a `const` holds an object or array, the *contents* of the object can still be mutated, but the variable cannot be pointed to a new object.\n\n**2026 Standard**: Never use `var`. Default to `const` for everything. Only use `let` if you explicitly know the value will change (e.g., in a `for` loop counter).",
+    "difficulty": "Easy",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-81",
+    "question": "What is a Closure in JavaScript?",
+    "answer": "### Closures in JavaScript\n\nA closure is a fundamental JS concept where an inner function retains access to its outer (enclosing) function's lexical scope, even after the outer function has finished executing.\n\n```mermaid\nflowchart TD\n    subgraph Outer Function [Outer Function Execution Context]\n    A[Local Variable: count = 0]\n    \n        subgraph Inner Function [Inner Function (Closure)]\n        B[return count++]\n        end\n    end\n    \n    C[Outer Finishes Execution] --> D[Garbage Collection]\n    D -.->|Closure prevents GC| A\n    E[Call Inner Function later] --> B\n    B -->|Has persistent access| A\n```\n\n**How it works:**\nWhen a function is defined, it \"closes over\" the environment in which it was created. It creates a backpack of variables that were in scope at the time of definition.\n```javascript\nfunction createCounter() {\n  let count = 0;\n  return function increment() {\n    count++;\n    return count;\n  };\n}\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2\n```\n\n**Use Cases:**\n1.  **Data Privacy / Encapsulation**: Emulating private variables before `#private` class fields existed.\n2.  **State in React Hooks**: `useState` and `useEffect` rely heavily on closures to remember component state across renders.\n3.  **Currying & Factory Functions**: Creating pre-configured functions based on initial arguments.",
+    "difficulty": "Medium",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-82",
+    "question": "Explain Promises vs Async/Await.",
+    "answer": "### Asynchronous JavaScript: Promises vs Async/Await\n\nBoth are paradigms for handling asynchronous operations (like fetching data) to avoid \"Callback Hell\" (deeply nested callbacks).\n\n```mermaid\nsequenceDiagram\n    participant Engine\n    participant Web API\n    \n    Engine->>Web API: Initiate Fetch (Promise)\n    Note over Engine: Engine continues executing sync code\n    Web API-->>Engine: Fetch Complete\n    Note over Engine: Promise resolves\n    Engine->>Engine: Run .then() OR resume await\n```\n\n**Promises:**\nA Promise is an object representing the eventual completion (or failure) of an asynchronous operation. It has three states: Pending, Fulfilled, or Rejected.\n*   **Syntax**: Uses chained `.then(data => ...).catch(err => ...)` blocks.\n*   **Drawback**: Heavy chaining can still become hard to read, especially with complex branching logic.\n\n**Async/Await:**\nIntroduced in ES8, it is syntactic sugar on top of Promises. It allows writing asynchronous code that *looks* and *reads* like synchronous code.\n*   **Syntax**: Mark the function with `async`. Use `await` before a Promise to pause execution of that specific function until the Promise resolves.\n*   **Error Handling**: Uses standard `try { ... } catch(err) { ... }` blocks, allowing you to catch synchronous and asynchronous errors in the exact same way.\n\n**2026 Standard**: Always use `async/await`. Only use raw Promises when wrapping legacy callback APIs (using `new Promise()`) or when executing tasks in parallel via `Promise.all()`.",
+    "difficulty": "Easy",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-83",
+    "question": "What is the Microtask Queue in the JS Event Loop?",
+    "answer": "### Event Loop: The Microtask Queue\n\nTo understand how JavaScript handles concurrency despite being single-threaded, you must understand the distinction between the Macrotask (Callback) Queue and the Microtask Queue.\n\n```mermaid\nflowchart TD\n    A[Call Stack]\n    B[Microtask Queue\n(Promises, MutationObserver)]\n    C[Macrotask Queue\n(setTimeout, setInterval)]\n    \n    A -- Empty? --> B\n    B -- Executes ALL Microtasks --> B1{Microtask added\nduring execution?}\n    B1 -- Yes --> B\n    B1 -- No --> C1[Execute ONE Macrotask from C]\n    C1 --> A\n```\n\n**Priority:**\nThe Event Loop gives absolute priority to the **Microtask Queue**. Before moving to the next general task (like a `setTimeout`), the Event Loop will empty the *entire* Microtask queue.\n\n**What goes where?**\n1.  **Microtasks**: Promise callbacks (`.then()`, `.catch()`), `queueMicrotask()`, and `MutationObserver`.\n2.  **Macrotasks**: `setTimeout`, `setInterval`, UI rendering, and I/O events.\n\n**Why it matters:**\nIf you resolve a Promise, its `.then()` callback executes *immediately* after the current synchronous code finishes, beating a `setTimeout(fn, 0)` that was scheduled earlier. However, if a microtask recursively queues another microtask, it will indefinitely block the main thread and prevent the browser from rendering the UI.",
+    "difficulty": "Hard",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-84",
+    "question": "Explain the basics of the JavaScript Event Loop.",
+    "answer": "### The JavaScript Event Loop\n\nJavaScript is single-threaded, meaning it can only execute one line of code at a time on the main thread. The Event Loop is the architecture that allows JS to perform non-blocking asynchronous operations.\n\n```mermaid\narchitecture-beta\n    group engine(JS Engine)\n    service stack(Call Stack)\n    service heap(Memory Heap)\n    \n    group browser(Browser / Web APIs)\n    service dom(DOM)\n    service timer(Timers)\n    service fetch(Network)\n    \n    group queues(Queues)\n    service micro(Microtask Queue)\n    service macro(Macrotask Queue)\n    \n    engine:stack --> browser:timer\n    browser:timer --> queues:macro\n    queues:macro --> engine:stack\n```\n\n**The Cycle:**\n1.  **Call Stack**: Where synchronous code executes. Functions are pushed on top and popped off when completed.\n2.  **Web APIs**: When an async task (like `fetch` or `setTimeout`) is called, JS hands it off to the Browser's Web APIs to execute in the background.\n3.  **Queues**: When the background task finishes, its callback is pushed to the Queue (Microtask for Promises, Macrotask for Timers).\n4.  **The Loop**: The Event Loop constantly checks: *\"Is the Call Stack empty?\"* If yes, it grabs the oldest callback from the Microtask Queue and pushes it to the Call Stack. If the Microtask Queue is empty, it grabs from the Macrotask Queue.\n\n**Core Concept**: \"Run-to-completion\". A function on the Call Stack cannot be interrupted. Background tasks must wait in the queue until the main thread is clear.",
+    "difficulty": "Hard",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-85",
+    "question": "What is Semantic HTML and why is it important?",
+    "answer": "### Semantic HTML\n\nSemantic HTML refers to the use of HTML tags that clearly describe their meaning to both the browser and the developer. Instead of using generic containers (like `<div>` and `<span>`), you use tags that represent the specific type of content.\n\n```mermaid\nflowchart TD\n    A[Semantic Document Structure] --> B(<header>)\n    A --> C(<nav>)\n    A --> D(<main>)\n    A --> E(<footer>)\n    \n    D --> F(<article>)\n    D --> G(<section>)\n    D --> H(<aside>)\n```\n\n**Why is it Critical in 2026?**\n1.  **Accessibility (a11y)**: Screen readers rely heavily on semantic tags to navigate a page. Using `<button>` instead of `<div onClick>` ensures keyboard navigability (Tab/Enter support) and correct ARIA roles without custom JavaScript wiring.\n2.  **SEO (Search Engine Optimization)**: Google bots and AI crawlers (like ChatGPT Search) parse semantic tags to understand the hierarchy and importance of content. An `<article>` is ranked higher in relevance than a `<aside>`.\n3.  **AI Parsing**: Generative Engine Optimization (GEO) relies on semantic structure so LLMs can accurately summarize page content.\n4.  **Maintainability**: Code is vastly easier for other developers to read when the structure is self-documenting rather than an endless sea of nested `<div>` elements (div-soup).",
+    "difficulty": "Easy",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-86",
+    "question": "How do you handle Forms in React in 2026?",
+    "answer": "### Modern Form Handling in React (2026)\n\nForm handling has completely shifted from massive client-side state management (controlled inputs with `onChange`) back to native HTML forms powered by React 19 hooks and Server Actions.\n\n```mermaid\nsequenceDiagram\n    participant User\n    participant Client Form\n    participant Server Action\n    participant Zod Validation\n    participant Database\n    \n    User->>Client Form: Clicks Submit\n    Client Form->>Server Action: Passes formData implicitly\n    Server Action->>Zod Validation: Validate schema\n    alt is invalid\n        Zod Validation-->>Server Action: Throw Error\n        Server Action-->>Client Form: Return { error: 'Bad Email' }\n    else is valid\n        Zod Validation->>Database: Perform Mutation\n        Database-->>Server Action: Success\n        Server Action-->>Client Form: revalidatePath() / Success\n    end\n```\n\n**The 2026 Standard Paradigm:**\n1.  **React 19 `useActionState`**: Replaces manual `e.preventDefault()` and `onSubmit`. You pass a Server Action directly to the `<form action={myAction}>`. React manages the pending state and response payload automatically.\n2.  **Uncontrolled Inputs**: You no longer need `useState` for every single input field. The Server Action receives standard HTML `FormData` which can be parsed using `Object.fromEntries(formData)`.\n3.  **Libraries**: For highly complex, multi-step dynamic client-side forms, **React Hook Form** remains the industry standard, seamlessly integrating with Zod for schema validation.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-87",
+    "question": "What is Zod vs Valibot for schema validation?",
+    "answer": "### Schema Validation: Zod vs Valibot\n\nSchema validation ensures that data coming from APIs or user inputs perfectly matches expected TypeScript types before your application processes it.\n\n```mermaid\nflowchart TD\n    A[Validation Libraries] --> B(Zod)\n    A --> C(Valibot)\n    \n    B --> B1[Industry Standard]\n    B --> B2[Chained API (z.string().min(5))]\n    B --> B3[Large Bundle Size (~50kb)]\n    \n    C --> C1[Rising Challenger]\n    C --> C2[Modular API (string(), minLength(5))]\n    C --> C3[Tiny Bundle Size (~1kb)]\n    C --> C4[Tree-shakable]\n```\n\n**Zod:**\nThe undeniable standard. It pioneered TypeScript-first schema validation (`type User = z.infer<typeof UserSchema>`). It uses an object-oriented chained syntax. However, because it relies on heavy classes, it cannot be effectively tree-shaken, meaning you import the entire library even if you only use one function.\n\n**Valibot:**\nThe 2026 high-performance alternative. It uses functional composition. Because you import specific functions, modern bundlers (Vite/Turbopack) can tree-shake unused code, reducing bundle sizes by up to 98% compared to Zod.\n\n**Verdict:**\nUse **Zod** if bundle size is not an absolute bottleneck (e.g., executing validation entirely on the server via Server Actions). Use **Valibot** if you are validating data on the client-side (browser) where bundle size strictly impacts performance metrics (TTI).",
+    "difficulty": "Medium",
+    "tags": [
+      "JS"
+    ]
+  },
+  {
+    "id": "frontend-88",
+    "question": "Explain the use case for the Web Vitals Extension and INP.",
+    "answer": "### Web Vitals & INP (Interaction to Next Paint)\n\nThe Web Vitals Extension (or Chrome DevTools) is critical for diagnosing Core Web Vitals, specifically the newly instated **INP** metric which replaced FID (First Input Delay).\n\n```mermaid\nflowchart LR\n    A[User Clicks Button] --> B[Input Delay\n(Thread busy?)]\n    B --> C[Processing Time\n(JS Execution)]\n    C --> D[Presentation Delay\n(Browser Render)]\n    D --> E[Next Paint (Visual Feedback)]\n    \n    subgraph INP Measurement\n    B\n    C\n    D\n    end\n```\n\n**Understanding INP:**\nINP measures the overall responsiveness of a page. It calculates the latency from the moment a user interacts (click, tap, keyboard) to the moment the browser *paints the very next frame* reflecting that interaction.\n*   **Good INP**: Under 200ms.\n*   **Poor INP**: Over 500ms.\n\n**How to Fix Poor INP:**\n1.  **Yield to the Main Thread**: Break up long, monolithic JavaScript tasks into smaller chunks using `setTimeout` or `scheduler.yield()`.\n2.  **React 19 Transitions**: Wrap heavy state updates in `startTransition()`. This allows React to immediately process the urgent click interaction and paint a loading state, pushing the heavy rendering to the background without blocking the thread.\n3.  **Avoid Layout Thrashing**: Prevent reading and writing DOM measurements synchronously in a loop.",
+    "difficulty": "Easy",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-89",
+    "question": "How do you optimize images using Next/Image?",
+    "answer": "### `next/image` Optimization\n\nThe `<Image>` component in Next.js is an absolute requirement for passing Core Web Vitals (specifically Largest Contentful Paint - LCP) in React applications.\n\n```mermaid\nflowchart TD\n    A[Source Image: 5MB JPEG] --> B[<Image src={...} />]\n    B --> C[Next.js Image Optimization API]\n    C --> D[Format Conversion\nJPEG -> AVIF/WebP]\n    C --> E[Device Resizing\nDesktop: 1920w, Mobile: 640w]\n    C --> F[Quality Compression]\n    D & E & F --> G[Optimized Image: 40KB AVIF]\n    G --> H[Served via Edge Cache/CDN]\n```\n\n**Key Optimization Features:**\n1.  **Automatic Format Conversion**: It automatically serves AVIF (or WebP) to browsers that support it, shrinking file sizes by over 60%.\n2.  **Responsive Resizing**: Generates multiple sizes based on the `sizes` attribute and device viewport. It prevents a mobile phone from downloading a 4K desktop banner.\n3.  **Layout Shift Prevention**: Requires explicit `width` and `height` (or `fill`). This reserves the exact space in the DOM before the image loads, guaranteeing zero Cumulative Layout Shift (CLS).\n4.  **Priority Flag**: Adding `priority={true}` to the Above-The-Fold hero image removes lazy-loading and adds a `<link rel=\"preload\">` tag, dramatically improving LCP.",
+    "difficulty": "Easy",
+    "tags": [
+      "Next.js"
+    ]
+  },
+  {
+    "id": "frontend-90",
+    "question": "What are SEO basics for Frontend Developers?",
+    "answer": "### Frontend SEO Architecture\n\nIn 2026, SEO is not just about keywords; it relies heavily on technical performance (Core Web Vitals), Semantic HTML, and AI/Generative Engine Optimization (GEO).\n\n```mermaid\nflowchart TD\n    A[Frontend SEO Checklist] --> B(Technical)\n    A --> C(Content Structure)\n    A --> D(Metadata)\n    \n    B --> B1[Core Web Vitals (LCP, CLS, INP)]\n    B --> B2[Server-Side Rendering (SSR)]\n    B --> B3[Clean URLs & Canonical tags]\n    \n    C --> C1[Single H1 per page]\n    C --> C2[Semantic HTML5 elements]\n    C --> C3[Alt text on all meaningful images]\n    \n    D --> D1[Dynamic Title & Meta Description]\n    D --> D2[JSON-LD Schema Markup]\n    D --> D3[Open Graph / Twitter Cards]\n```\n\n**Crucial Practices:**\n1.  **Server-Side Rendering**: Client-Side Rendering (SPAs) forces bots to execute JS to see content. SSR (Next.js) serves fully formed HTML directly to the crawler, ensuring 100% indexability.\n2.  **Canonical URLs**: Use `<link rel=\"canonical\" href=\"url\">` to prevent duplicate content penalties if the same page is accessible via different URL parameters.\n3.  **Robots.txt & Sitemap**: Ensure a dynamic `sitemap.xml` is automatically generated and submitted, and `robots.txt` is configured to allow crawling of critical paths while blocking API routes.",
+    "difficulty": "Easy",
+    "tags": [
+      "SEO"
+    ]
+  },
+  {
+    "id": "frontend-91",
+    "question": "Explain Open Graph (OG) tags.",
+    "answer": "### Open Graph (OG) Protocol\n\nOpen Graph tags are specialized HTML `<meta>` tags in the `<head>` that dictate how a web page is represented when it is shared on social media platforms (Facebook, X, LinkedIn, Discord, iMessage).\n\n```mermaid\nsequenceDiagram\n    participant User\n    participant iMessage\n    participant Server\n    \n    User->>iMessage: Pastes https://myapp.com\n    iMessage->>Server: Bot scrapes HTML <head>\n    Server-->>iMessage: Returns OG Meta Tags\n    Note over iMessage: Generates rich preview\n    iMessage->>User: Displays Card (Image, Title, Desc)\n```\n\n**Key Tags:**\n*   `og:title`: The title of the card.\n*   `og:description`: A brief summary of the content.\n*   `og:image`: The absolute URL to the image displayed in the preview card. (Critical for engagement).\n*   `twitter:card`: Set to `summary_large_image` to ensure a full-width image preview on X.\n\n**Dynamic OG Images in 2026:**\nHardcoding images is obsolete. Modern frameworks use dynamic image generation (like Next.js `@vercel/og`). You write standard React/HTML components, and the server generates a PNG on-the-fly at the edge based on the dynamic route data (e.g., creating a custom image containing the specific blog post title and author).",
+    "difficulty": "Easy",
+    "tags": [
+      "SEO"
+    ]
+  },
+  {
+    "id": "frontend-92",
+    "question": "What is JSON-LD and Schema Markup?",
+    "answer": "### JSON-LD (JavaScript Object Notation for Linked Data)\n\nJSON-LD is the modern standard for implementing Schema.org structured data. It is a script block placed in the HTML that explicitly tells search engines exactly what the data on the page represents.\n\n```mermaid\nflowchart LR\n    A[Web Page Text] -->|Ambiguous| B(Search Engine)\n    C[JSON-LD Script] -->|Explicit Entity| B\n    B --> D[Rich Snippets\n(Stars, Pricing, Recipes)]\n    B --> E[AI Knowledge Graph\n(ChatGPT / Gemini)]\n```\n\n**Why it is superior:**\nUnlike older formats (Microdata) which required wrapping HTML elements in messy attributes, JSON-LD is entirely separate from the presentation layer. It lives cleanly inside a `<script type=\"application/ld+json\">` tag.\n\n**Example (Product):**\n```json\n{\n  \"@context\": \"https://schema.org/\",\n  \"@type\": \"Product\",\n  \"name\": \"AirPods Pro\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"249.00\",\n    \"priceCurrency\": \"USD\"\n  }\n}\n```\n**Impact**: This guarantees that Google can display the exact price and review stars directly on the search results page (Rich Results). In 2026, LLM-based search engines rely heavily on JSON-LD to pull definitive facts for their AI summaries.",
+    "difficulty": "Medium",
+    "tags": [
+      "SEO"
+    ]
+  },
+  {
+    "id": "frontend-93",
+    "question": "How do you handle Localization (i18n) in modern apps?",
+    "answer": "### Internationalization (i18n) Architecture\n\nBuilding a globally accessible app requires translating text, formatting dates/currencies, and managing localized routing.\n\n```mermaid\nflowchart TD\n    A[Incoming Request: domain.com/es/about] --> B[Middleware]\n    B --> C{Detect Locale}\n    C -->|URL Segment| D[Locale: 'es']\n    C -->|Accept-Language Header| D\n    D --> E[Next.js Server Component]\n    E --> F[Fetch 'es' JSON Dictionary]\n    F --> G[Render Translated HTML]\n```\n\n**Modern 2026 Implementation (Next.js App Router):**\n1.  **Server-Side Dictionaries**: In the era of Server Components, i18n libraries (like `next-intl`) load translation dictionaries entirely on the server. The client *never* downloads massive JSON translation files. Only the final translated strings are sent to the browser.\n2.  **Middleware Routing**: Middleware intercepts the request, checks the user's preferred language (via headers or cookies), and redirects them to the correct locale segment (e.g., `/en/dash` vs `/fr/dash`).\n3.  **Intl API**: Native browser APIs (`Intl.DateTimeFormat`, `Intl.NumberFormat`) are used for formatting currencies, numbers, and dates relative to the locale, eliminating the need for heavy libraries like `moment.js`.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web"
+    ]
+  },
+  {
+    "id": "frontend-94",
+    "question": "What is RTL support and how is it implemented?",
+    "answer": "### Right-To-Left (RTL) Support\n\nLanguages like Arabic, Hebrew, and Persian are read from right to left. Supporting RTL isn't just about aligning text; the entire UI layout must mirror horizontally.\n\n```mermaid\nflowchart LR\n    subgraph LTR [Left-To-Right (English)]\n    A[Icon] --> B[Text]\n    B --> C[Margin Right]\n    end\n    \n    subgraph RTL [Right-To-Left (Arabic)]\n    C[Margin Left] --> B[Text]\n    B --> A[Icon]\n    end\n```\n\n**Implementation Strategy:**\n1.  **The `dir` Attribute**: The foundation of RTL is adding `dir=\"rtl\"` to the `<html>` or `<body>` tag. The browser will automatically mirror basic flow elements.\n2.  **CSS Logical Properties**: The biggest modern shift. Never use `margin-left` or `padding-right`. Instead, use **Logical Properties** like `margin-inline-start`. \n    *   In LTR, `inline-start` maps to the Left.\n    *   In RTL, `inline-start` automatically maps to the Right.\n3.  **Tailwind CSS**: Tailwind fully supports logical properties. Instead of `ml-4` (margin-left), you use `ms-4` (margin-inline-start). Instead of `pr-2` (padding-right), use `pe-2` (padding-inline-end). This allows a single codebase to support both orientations without writing custom RTL overrides.",
+    "difficulty": "Medium",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-95",
+    "question": "What are CSS Logical Properties?",
+    "answer": "### CSS Logical Properties\n\nCSS Logical Properties abstract layout directions away from physical screen dimensions (top, bottom, left, right) and align them with the flow of text (block and inline). This is critical for robust, multilingual designs.\n\n```mermaid\nflowchart TD\n    A[Writing Mode: Horizontal LTR (English)] --> B[Block = Top to Bottom]\n    A --> C[Inline = Left to Right]\n    \n    D[Writing Mode: Vertical (Japanese)] --> E[Block = Right to Left]\n    D --> F[Inline = Top to Bottom]\n```\n\n**Key Mappings (Assuming standard LTR):**\n*   **Width** -> `inline-size`\n*   **Height** -> `block-size`\n*   **Margin-Left** -> `margin-inline-start`\n*   **Margin-Right** -> `margin-inline-end`\n*   **Padding-Top** -> `padding-block-start`\n*   **Border-Bottom** -> `border-block-end`\n\n**Why it matters:**\nBy using logical properties, your components become context-aware. If you design a card with `padding-inline-start` and the site switches to Arabic (RTL), the padding automatically moves to the right side of the card. If the site switches to a vertical writing mode, the physical dimensions automatically rotate. It drastically reduces CSS bloat by eliminating the need for `[dir=\"rtl\"]` override selectors.",
+    "difficulty": "Medium",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-96",
+    "question": "Explain Aspect Ratio in CSS.",
+    "answer": "### CSS `aspect-ratio`\n\nThe `aspect-ratio` property allows you to explicitly define the proportional relationship between the width and height of a box, regardless of its exact pixel dimensions.\n\n```mermaid\nflowchart TD\n    A[Container: Width 50%] --> B{aspect-ratio: 16 / 9}\n    B --> C[Browser auto-calculates height]\n    C --> D[Image/Video reserves exact space]\n    D --> E[Zero Cumulative Layout Shift (CLS)]\n```\n\n**The Problem it Solves:**\nHistorically, making a responsive 16:9 video embed required the confusing \"Padding Hack\" (giving a wrapper `padding-top: 56.25%;` and positioning the video absolutely inside it). If images loaded slowly, the page would jump, ruining Core Web Vitals.\n\n**How it Works in 2026:**\n```css\n.video-card {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n}\n```\nWhen the browser sees this, it instantly knows the exact height of the element based on its responsive width before any content (images/iframes) actually loads. This reserves the space in the DOM, creating a smooth loading experience and completely eliminating layout shifts.",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-97",
+    "question": "What is object-fit and when to use it?",
+    "answer": "### CSS `object-fit`\n\nThe `object-fit` property dictates how the contents of a replaced element (like an `<img>` or `<video>`) should be resized to fit its container. It behaves exactly like `background-size` but for HTML elements.\n\n```mermaid\nflowchart LR\n    A[Container: Square 200x200] --> B[Source Image: Rectangle 400x200]\n    \n    B --> C[object-fit: fill (Default)]\n    C --> C1[Image is squished/distorted]\n    \n    B --> D[object-fit: cover]\n    D --> D1[Image fills square, edges cropped]\n    \n    B --> E[object-fit: contain]\n    E --> E1[Image fully visible, letterboxed]\n```\n\n**Key Values:**\n1.  **`cover`**: The most commonly used. The image maintains its aspect ratio and completely fills the container. If the proportions differ, the image is cropped (centered by default). Perfect for profile pictures and hero backgrounds.\n2.  **`contain`**: The image maintains its aspect ratio and scales until it fully fits inside the container. No cropping occurs, but empty space (letterboxing) may appear. Perfect for displaying full product photos or logos.\n\n**Positioning**: You can pair it with `object-position` (e.g., `object-position: top center;`) to control exactly which part of the image gets cropped when using `cover`.",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-98",
+    "question": "Explain Smooth Scrolling in CSS.",
+    "answer": "### CSS Smooth Scrolling\n\nSmooth scrolling dictates the behavior of the viewport when navigating via anchor links (e.g., clicking `<a href=\"#section-2\">`) or using JavaScript scroll APIs.\n\n```mermaid\nflowchart LR\n    A[User clicks 'Go to Footer'] --> B{scroll-behavior}\n    B -- auto (Default) --> C[Instant Jump to Footer]\n    B -- smooth --> D[Fluid animation down the page]\n```\n\n**Implementation:**\n```css\nhtml {\n  scroll-behavior: smooth;\n}\n```\nThis single line of CSS replaces the need for heavy jQuery or custom JavaScript animation libraries to handle internal page navigation.\n\n**Accessibility Considerations:**\nSmooth scrolling can cause motion sickness for some users. It is an industry standard to respect the user's OS-level motion preferences using CSS media queries:\n```css\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n}\n```\nThis ensures that users who have disabled animations in their operating system get the instant jump, maintaining strict accessibility compliance.",
+    "difficulty": "Easy",
+    "tags": [
+      "CSS"
+    ]
+  },
+  {
+    "id": "frontend-99",
+    "question": "How do you prevent Layout Shift from dynamic ads?",
+    "answer": "### Mitigating Ad-Induced Layout Shifts (CLS)\n\nThird-party dynamic elements (like programmatic ads, cookie banners, or widgets) are the #1 cause of poor Cumulative Layout Shift (CLS) scores, as they inject unpredictably sized content after the page has rendered.\n\n```mermaid\nsequenceDiagram\n    participant Browser\n    participant Ad Script\n    participant DOM container\n    \n    Browser->>DOM container: Render empty slot\n    Note over DOM container: Set min-height: 250px<br/>(Reserves space)\n    Ad Script->>Ad Script: Fetch Ad (Async)\n    Ad Script-->>DOM container: Inject 250px Ad\n    Note over Browser: Zero Layout Shift\n```\n\n**Prevention Strategies:**\n1.  **Statically Reserve Space**: Always place ads inside a wrapper `div` that has a strict `min-height` and `min-width` matching the largest expected ad size. If the ad fails to load, keep the empty space or collapse it *only* if it is below the fold.\n2.  **Avoid Inserting Content Above Existing Content**: Never inject a banner at the very top of the DOM after the page load. If an urgent banner must appear, use `position: fixed` or `sticky` so it overlays content rather than pushing the entire document down.\n3.  **Use Skeleton Loaders**: While the ad script executes, show a subtle grey skeleton pulse inside the reserved container to communicate to the user that content is arriving.",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance"
+    ]
+  },
+  {
+    "id": "frontend-100",
+    "question": "What is the difference between Preloading and Prefetching?",
+    "answer": "### Resource Hints: Preloading vs Prefetching\n\nResource hints are instructions provided in the `<head>` of the HTML to tell the browser to fetch assets early, improving perceived performance.\n\n```mermaid\nflowchart TD\n    A[Resource Hints] --> B(<link rel=\"preload\">)\n    A --> C(<link rel=\"prefetch\">)\n    \n    B --> B1[High Priority]\n    B --> B2[Needed for THIS page load]\n    B --> B3[Example: Hero Image, Critical Fonts]\n    \n    C --> C1[\"Low Priority (Idle Time)\"]\n    C --> C2[Needed for the NEXT page]\n    C --> C3[Example: Next page JS bundle]\n```\n\n**1. Preload (`rel=\"preload\"`):**\nThis is a mandatory fetch. You are telling the browser: *\"I guarantee I need this asset for the current page rendering, start downloading it immediately before the parser even finds it.\"* Used for critical fonts, the LCP hero image, and critical CSS.\n\n**2. Prefetch (`rel=\"prefetch\"`):**\nThis is an optional fetch. You are telling the browser: *\"When the main thread is completely idle, download this asset in the background because the user might navigate to that page soon.\"* Used for downloading the JavaScript bundles of the \"Next Page\" (e.g., hovering over a Next.js `<Link>` automatically triggers a prefetch).\n\n**Key Difference**: Preload is urgent and for the *current* page. Prefetch is casual and for *future* pages.",
+    "difficulty": "Medium",
+    "tags": [
+      "Performance"
+    ]
+  }
+]

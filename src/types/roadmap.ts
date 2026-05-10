@@ -4,6 +4,7 @@ export interface Question {
   answer: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
   tags: string[];
+  level: 'basic' | 'advanced';
 }
 
 export interface RoadmapSection {

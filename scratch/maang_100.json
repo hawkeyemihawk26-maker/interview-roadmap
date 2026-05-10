@@ -1,0 +1,902 @@
+[
+  {
+    "id": "maang-1",
+    "question": "How to optimize a system receiving 1M writes/sec?",
+    "answer": "WAL, message queues (Kafka), LSM-tree based NoSQL (Cassandra).",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-2",
+    "question": "Time complexity of searching in a Balanced BST?",
+    "answer": "O(log N).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-3",
+    "question": "Explain 'Sliding Window' technique.",
+    "answer": "Used for problems involving contiguous subarrays/strings to avoid O(n^2) nested loops.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-4",
+    "question": "Difference between DFS and BFS?",
+    "answer": "DFS explores deep (stack); BFS explores wide (queue). BFS finds shortest path in unweighted graphs.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-5",
+    "question": "What is 'Dynamic Programming'?",
+    "answer": "Solving complex problems by breaking them into overlapping subproblems and caching results (memoization/tabulation).",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-6",
+    "question": "Explain 'Trie' data structure.",
+    "answer": "A prefix tree used for efficient string lookups, auto-complete, and spell checkers.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-7",
+    "question": "What is 'Segment Tree'?",
+    "answer": "Used for range queries (sum, min, max) and updates in O(log N) time.",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-8",
+    "question": "Explain 'Kadane's Algorithm'.",
+    "answer": "Finds the maximum sum contiguous subarray in O(N) time.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-9",
+    "question": "What is 'Dijkstra's Algorithm'?",
+    "answer": "Finds shortest paths from a source to all other nodes in a weighted graph (no negative weights).",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-10",
+    "question": "Explain 'A* Search'.",
+    "answer": "Graph traversal algorithm that uses heuristics to find the shortest path more efficiently than Dijkstra.",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-11",
+    "question": "What is 'Lru Cache' implementation?",
+    "answer": "HashMap + Doubly Linked List to achieve O(1) get and put.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-12",
+    "question": "Difference between 'B-Tree' and 'Binary Tree'?",
+    "answer": "B-Tree is multi-way (many children), balanced, and optimized for disk access.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-13",
+    "question": "Explain 'Topological Sort'.",
+    "answer": "Ordering of nodes in a DAG such that for every edge u -> v, u comes before v.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-14",
+    "question": "What is 'Disjoint Set Union' (DSU)?",
+    "answer": "Efficiently handles grouping of elements and checking if two elements are in the same group (Union-Find).",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-15",
+    "question": "Explain 'Quick Sort' vs 'Merge Sort'.",
+    "answer": "Quick Sort is in-place but has O(n^2) worst case. Merge Sort is stable and O(n log n) always but uses O(n) space.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-16",
+    "question": "What is 'Space-Time Complexity' trade-off?",
+    "answer": "Using more memory to speed up computation (e.g., Caching, DP).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-17",
+    "question": "Explain 'System Design' for TinyURL.",
+    "answer": "Hashing (MD5/Base62), DB (NoSQL), Caching (Redis), and handling collisions.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-18",
+    "question": "How to design a 'News Feed' system?",
+    "answer": "Fan-out on write (push) vs Fan-out on load (pull) for influencers. Feed cache.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-19",
+    "question": "Explain 'Load Balancing' in large scale systems.",
+    "answer": "Global Server Load Balancing (GSLB) + Regional Load Balancers + Software LB.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-20",
+    "question": "What is 'Consistent Hashing' and why use it?",
+    "answer": "Distributing keys across nodes to minimize data migration when nodes are added/removed.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-21",
+    "question": "Explain 'Quorum' in Cassandra.",
+    "answer": "R + W > N ensures strong consistency in a distributed database.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-22",
+    "question": "How to handle 'Hot Partition' problem?",
+    "answer": "Salt the keys, use more granular partitions, or add an extra caching layer.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-23",
+    "question": "What is 'Gossip Protocol'?",
+    "answer": "A method for nodes in a distributed system to share state and health info asynchronously.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-24",
+    "question": "Explain 'PACELC' Theorem.",
+    "answer": "Extends CAP: If Partition, choose A or C. Else (No Partition), choose Latency or Consistency.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-25",
+    "question": "How to design a 'Notification System'?",
+    "answer": "Queue per provider, retry with backoff, idempotency, and rate limiting.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-26",
+    "question": "What is 'Rate Limiter' design?",
+    "answer": "Token Bucket or Leaky Bucket. Distributed implementation using Redis.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-27",
+    "question": "How to design 'Uber' (Geospatial)?",
+    "answer": "Quadtrees or Google S2 geometry for efficient location indexing and matching.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-28",
+    "question": "Explain 'Web Crawling' at scale.",
+    "answer": "URL frontier, DNS resolver, HTML fetcher, deduplication (Bloom Filter).",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-29",
+    "question": "What is 'Idempotent' request handling?",
+    "answer": "Using unique request IDs to ensure that duplicate requests don't cause side effects.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-30",
+    "question": "Explain 'Database Replication' (Leader-Follower).",
+    "answer": "Writes go to leader; Reads go to followers (Eventual Consistency).",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-31",
+    "question": "What is 'Strong' vs 'Eventual' Consistency?",
+    "answer": "Strong: everyone sees same value immediately. Eventual: value propagates over time.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-32",
+    "question": "How to design a 'Search Autocomplete' system?",
+    "answer": "Trie stored in-memory, pre-computed Top-K results, and fuzzy matching.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-33",
+    "question": "What is 'Back-of-the-envelope' estimation?",
+    "answer": "Estimating scale (DAU, storage, bandwidth) before designing a system.",
+    "difficulty": "Easy",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-34",
+    "question": "How many servers to handle 100M DAU?",
+    "answer": "Depends on query complexity, but typically thousands of application servers.",
+    "difficulty": "Easy",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-35",
+    "question": "Explain 'Star' method for behavioral interviews.",
+    "answer": "Situation, Task, Action, Result. Structured way to answer 'Tell me about a time...' questions.",
+    "difficulty": "Easy",
+    "tags": [
+      "Behavioral"
+    ]
+  },
+  {
+    "id": "maang-36",
+    "question": "What is 'Growth Mindset'?",
+    "answer": "Belief that abilities can be developed through dedication and hard work.",
+    "difficulty": "Easy",
+    "tags": [
+      "Behavioral"
+    ]
+  },
+  {
+    "id": "maang-37",
+    "question": "Explain 'Ownership' principle.",
+    "answer": "Taking full responsibility for outcomes, even outside your immediate area.",
+    "difficulty": "Easy",
+    "tags": [
+      "Behavioral"
+    ]
+  },
+  {
+    "id": "maang-38",
+    "question": "How to handle 'Conflict' with a peer?",
+    "answer": "Open communication, understanding perspectives, and focusing on the common goal.",
+    "difficulty": "Easy",
+    "tags": [
+      "Behavioral"
+    ]
+  },
+  {
+    "id": "maang-39",
+    "question": "What are 'Design Patterns' and why use them?",
+    "answer": "Proven solutions to common software design problems (Singleton, Factory, Observer).",
+    "difficulty": "Medium",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-40",
+    "question": "Difference between 'Composition' and 'Inheritance'?",
+    "answer": "Composition: 'has-a'. Inheritance: 'is-a'. Favor composition for flexibility.",
+    "difficulty": "Medium",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-41",
+    "question": "What is 'SOLID' principles?",
+    "answer": "Single Resp, Open/Closed, Liskov Sub, Interface Seg, Dependency Inversion.",
+    "difficulty": "Medium",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-42",
+    "question": "Explain 'Singleton' pattern pros/cons.",
+    "answer": "Pros: Global state, resource sharing. Cons: Testing difficulty, global state issues.",
+    "difficulty": "Easy",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-43",
+    "question": "What is 'Factory' pattern?",
+    "answer": "Encapsulates object creation logic so the client doesn't need to know the specific class.",
+    "difficulty": "Easy",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-44",
+    "question": "Explain 'Observer' pattern.",
+    "answer": "A way for an object to notify multiple listeners when its state changes.",
+    "difficulty": "Easy",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-45",
+    "question": "What is 'Strategy' pattern?",
+    "answer": "Allows selecting an algorithm at runtime (e.g., different sorting algos).",
+    "difficulty": "Medium",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-46",
+    "question": "Explain 'Decorator' pattern.",
+    "answer": "Dynamically adding behavior to an object without changing its class.",
+    "difficulty": "Medium",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-47",
+    "question": "What is 'Interface' vs 'Abstract Class'?",
+    "answer": "Interface defines behavior; Abstract class provides partial implementation.",
+    "difficulty": "Easy",
+    "tags": [
+      "OOD"
+    ]
+  },
+  {
+    "id": "maang-48",
+    "question": "Explain 'Low Level Design' (LLD).",
+    "answer": "Designing classes, interfaces, and methods for a specific feature (e.g., Parking Lot).",
+    "difficulty": "Medium",
+    "tags": [
+      "LLD"
+    ]
+  },
+  {
+    "id": "maang-49",
+    "question": "How to design a 'Elevator' system (LLD)?",
+    "answer": "Classes: Elevator, Controller, Request, Floor. State machine for elevator status.",
+    "difficulty": "Medium",
+    "tags": [
+      "LLD"
+    ]
+  },
+  {
+    "id": "maang-50",
+    "question": "What is 'Concurrency' in Java/Python?",
+    "answer": "Using Threads, Locks, Semaphores to handle simultaneous operations.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-51",
+    "question": "Explain 'Mutex' vs 'Semaphore'.",
+    "answer": "Mutex: one owner. Semaphore: multiple permissions.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-52",
+    "question": "What is 'Race Condition'?",
+    "answer": "Occurs when multiple threads access and modify shared data simultaneously.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-53",
+    "question": "Explain 'Deadlock' conditions (Coffman conditions).",
+    "answer": "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait.",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-54",
+    "question": "What is 'Lock-Free' data structures?",
+    "answer": "Using atomic operations (CAS) instead of locks to improve performance.",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-55",
+    "question": "Explain 'Memory Visibility' (volatile).",
+    "answer": "Ensures that updates to a variable are visible to all threads immediately.",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-56",
+    "question": "What is 'Heap' vs 'Stack' memory?",
+    "answer": "Stack is for local vars (fast, fixed size). Heap is for objects (dynamic, slower).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-57",
+    "question": "What is 'Garbage Collection' overhead?",
+    "answer": "CPU time spent identifying and reclaiming unused memory, causing 'stop-the-world' pauses.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "id": "maang-58",
+    "question": "Explain 'Big O' notation.",
+    "answer": "A way to describe the upper bound of an algorithm's complexity in time or space.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-59",
+    "question": "Complexity of 'Binary Search'?",
+    "answer": "O(log N).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-60",
+    "question": "Complexity of 'Bubble Sort'?",
+    "answer": "O(N^2).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-61",
+    "question": "Complexity of 'Hash Map' operations?",
+    "answer": "O(1) average; O(N) worst case (collisions).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-62",
+    "question": "How to handle 'Hash Collisions'?",
+    "answer": "Chaining (linked list) or Open Addressing (linear probing).",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-63",
+    "question": "What is 'Red-Black Tree'?",
+    "answer": "A self-balancing BST that ensures O(log N) operations.",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-64",
+    "question": "Explain 'Heap Sort'.",
+    "answer": "In-place, non-stable sort using a binary heap, O(N log N).",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-65",
+    "question": "What is 'Priority Queue'?",
+    "answer": "A data structure where each element has a priority; highest priority is served first.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-66",
+    "question": "Explain 'Minimum Spanning Tree' (MST).",
+    "answer": "A subset of edges that connects all vertices with minimum total weight (Kruskal/Prim).",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-67",
+    "question": "What is 'Bellman-Ford' algorithm?",
+    "answer": "Finds shortest paths in a graph with negative weight edges (detects negative cycles).",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-68",
+    "question": "Explain 'Floyd-Warshall' algorithm.",
+    "answer": "Finds shortest paths between all pairs of vertices in a graph, O(N^3).",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-69",
+    "question": "What is 'Union-Find' with Path Compression?",
+    "answer": "Optimizing DSU to achieve near-constant time operations (inverse Ackermann).",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-70",
+    "question": "Explain 'Bit Manipulation' tricks.",
+    "answer": "Using XOR to find single element, bit shifting for multiplication/division.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-71",
+    "question": "How to find if a number is a power of 2?",
+    "answer": "Using `n & (n-1) == 0`.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-72",
+    "question": "What is 'Turing Completeness'?",
+    "answer": "A system that can simulate any Turing machine (i.e., can perform any computation).",
+    "difficulty": "Hard",
+    "tags": [
+      "Theory"
+    ]
+  },
+  {
+    "id": "maang-73",
+    "question": "Explain 'P vs NP'.",
+    "answer": "The question of whether every problem whose solution can be quickly verified can also be quickly solved.",
+    "difficulty": "Hard",
+    "tags": [
+      "Theory"
+    ]
+  },
+  {
+    "id": "maang-74",
+    "question": "What is 'NP-Hard' vs 'NP-Complete'?",
+    "answer": "NP-Complete: in NP and NP-Hard. NP-Hard: at least as hard as any problem in NP.",
+    "difficulty": "Hard",
+    "tags": [
+      "Theory"
+    ]
+  },
+  {
+    "id": "maang-75",
+    "question": "Explain 'Binary Tree' traversals (In-order, Pre-order, Post-order).",
+    "answer": "In-order: Left-Root-Right. Pre-order: Root-Left-Right. Post-order: Left-Right-Root.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-76",
+    "question": "What is 'Level Order' traversal?",
+    "answer": "Exploring nodes level by level using a queue (BFS).",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-77",
+    "question": "How to check if a Binary Tree is 'Balanced'?",
+    "answer": "Height of left and right subtrees differ by at most 1 for every node.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-78",
+    "question": "What is 'Invert a Binary Tree'?",
+    "answer": "Swapping left and right children for every node in the tree.",
+    "difficulty": "Easy",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-79",
+    "question": "How to find 'Lowest Common Ancestor' (LCA)?",
+    "answer": "Traversing up from nodes or using recursive search in a tree.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-80",
+    "question": "Explain 'Sudoku Solver' (Backtracking).",
+    "answer": "Recursively trying numbers and backtracking if a constraint is violated.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-81",
+    "question": "What is 'N-Queens' problem?",
+    "answer": "Placing N queens on an NxN board so no two queens attack each other.",
+    "difficulty": "Medium",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-82",
+    "question": "Explain 'Traveling Salesperson Problem' (TSP).",
+    "answer": "Finding the shortest possible route that visits every city and returns to origin (NP-Hard).",
+    "difficulty": "Hard",
+    "tags": [
+      "DSA"
+    ]
+  },
+  {
+    "id": "maang-83",
+    "question": "How to design 'Dropbox'?",
+    "answer": "Block-level storage, metadata DB, notification service, and client-side chunking.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-84",
+    "question": "How to design 'Messenger' (Chat)?",
+    "answer": "WebSocket/XMPP, NoSQL for history, Push notifications, and Presence service.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-85",
+    "question": "Explain 'Distributed ID Generator' (Snowflake).",
+    "answer": "Timestamp + DataCenter ID + Worker ID + Sequence Number.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-86",
+    "question": "What is 'Write Ahead Log' (WAL)?",
+    "answer": "Writing changes to a log before updating the database for durability.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-87",
+    "question": "How to handle 'Pagination' in a distributed system?",
+    "answer": "Avoid offset; use cursors/tokens to maintain stability across shards.",
+    "difficulty": "Medium",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-88",
+    "question": "Explain 'Cache Stampede' and how to avoid it.",
+    "answer": "When many clients try to regenerate a cache at once. Avoid with locking or pre-computation.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-89",
+    "question": "What is 'Thundering Herd' problem?",
+    "answer": "When many processes are woken up to handle an event but only one can succeed.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-90",
+    "question": "How to design a 'Rate Limiter' for multiple data centers?",
+    "answer": "Using a centralized Redis or a consistent hashing-based local limit with sync.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-91",
+    "question": "Explain 'Leader Election' in distributed clusters.",
+    "answer": "Using Zookeeper, Etcd, or Raft to pick a single node to coordinate work.",
+    "difficulty": "Hard",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-92",
+    "question": "What is 'Heartbeat' mechanism?",
+    "answer": "Periodic messages sent to prove a node is still alive.",
+    "difficulty": "Easy",
+    "tags": [
+      "System Design"
+    ]
+  },
+  {
+    "id": "maang-93",
+    "question": "Explain 'Two-Factor Authentication' (2FA).",
+    "answer": "Something you know (password) + Something you have (token/phone).",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "maang-94",
+    "question": "What is 'Least Privilege' principle?",
+    "answer": "Giving users/services only the minimum permissions needed to perform their task.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "maang-95",
+    "question": "How to handle 'DDoS' at MAANG scale?",
+    "answer": "Global Anycast network, edge filtering, and intelligent traffic scrubbing.",
+    "difficulty": "Hard",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "maang-96",
+    "question": "Explain 'Zero-Day' vulnerability.",
+    "answer": "A security flaw that is unknown to the vendor and has no patch available.",
+    "difficulty": "Medium",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "maang-97",
+    "question": "What is 'Penetration Testing'?",
+    "answer": "Authorized simulated attack on a system to find security weaknesses.",
+    "difficulty": "Easy",
+    "tags": [
+      "Security"
+    ]
+  },
+  {
+    "id": "maang-98",
+    "question": "How to prepare for 'System Design' interview?",
+    "answer": "Practice estimations, understand trade-offs, and master core building blocks.",
+    "difficulty": "Easy",
+    "tags": [
+      "Interview"
+    ]
+  },
+  {
+    "id": "maang-99",
+    "question": "How to handle 'Failure' in a coding interview?",
+    "answer": "Stay calm, communicate your thought process, and ask for hints if stuck.",
+    "difficulty": "Easy",
+    "tags": [
+      "Interview"
+    ]
+  },
+  {
+    "id": "maang-100",
+    "question": "What is 'Cultural Fit' at MAANG?",
+    "answer": "Alignment with company values like Ownership, Boldness, and User Focus.",
+    "difficulty": "Easy",
+    "tags": [
+      "Interview"
+    ]
+  }
+]

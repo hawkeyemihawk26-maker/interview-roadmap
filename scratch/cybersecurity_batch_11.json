@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cyber-51",
+    "question": "What is Cross-Site Request Forgery (CSRF), and how do Anti-CSRF tokens and SameSite cookies prevent it?",
+    "answer": "Cross-Site Request Forgery (CSRF) is an attack that forces an end user to execute unwanted actions on a web application in which they're currently authenticated.\n\n### How CSRF Works\nIf a user is logged into `vulnerable-bank.com` and then visits `evil-site.com`, the malicious site can include a script or a form that sends a request to `vulnerable-bank.com` (e.g., to transfer money). Since the browser automatically includes the session cookies for `vulnerable-bank.com`, the bank's server thinks the user intentionally made the request.\n\n### CSRF Attack Flow\n\n```mermaid\ngraph TD\n    User[User Browser] -->|1. Authenticated| Bank[vulnerable-bank.com]\n    User -->|2. Visits| Evil[evil-site.com]\n    Evil -->|3. Forces Request with Cookies| Bank\n    Bank -->|4. Executes Action| Bank\n\n    style Evil fill:#ffcccb,stroke:#333\n    style Bank fill:#bfb,stroke:#333\n```\n\n### Prevention Mechanisms\n\n#### 1. Anti-CSRF Tokens (Synchronizer Token Pattern)\nThe server generates a unique, cryptographically strong, and unpredictable token for the user's session. This token is embedded in the HTML forms or sent as a custom header. When a state-changing request (POST, PUT, DELETE) is made, the server verifies that the submitted token matches the one stored in the user's session.\n- **Why it works**: `evil-site.com` cannot read the token from the user's session or the bank's page due to the Same-Origin Policy (SOP), so it cannot include the valid token in the forged request.\n\n#### 2. SameSite Cookie Attribute\nThis is a browser-level defense that tells the browser whether to send the cookie with cross-site requests.\n- `SameSite=Strict`: The cookie is never sent in cross-site requests (e.g., following a link or submitting a form from an external site).\n- `SameSite=Lax` (Default in modern browsers): The cookie is withheld on cross-site subrequests (like images or frames) but is sent when the user navigates to the origin site (e.g., following a link).\n- `SameSite=None`: The cookie is sent in all contexts (requires `Secure` attribute).\n\n> [!IMPORTANT]\n> While `SameSite=Lax` provides good default protection, defense-in-depth suggests still using Anti-CSRF tokens for sensitive state-changing operations.",
+    "difficulty": "Medium",
+    "tags": [
+      "Web Security",
+      "CSRF",
+      "Cookies",
+      "OWASP"
+    ]
+  },
+  {
+    "id": "cyber-52",
+    "question": "What is Server-Side Request Forgery (SSRF), and why is it particularly dangerous in cloud environments?",
+    "answer": "Server-Side Request Forgery (SSRF) is a vulnerability where an attacker can abuse a functionality on the server to make access-restricted requests to internal or external resources.\n\n### How SSRF Works\nAn application might take a URL as input to fetch a profile picture or a webhook. If the application does not validate this URL, an attacker can provide a URL pointing to internal services (e.g., `http://localhost:8080/admin` or `http://192.168.1.5/`) that are not accessible from the outside internet.\n\n### SSRF Flow\n\n```mermaid\ngraph LR\n    Attacker[Attacker] -->|1. Request with URL: internal-ip| Server[Vulnerable Web Server]\n    Server -->|2. Fetches| Internal[Internal Resource / Metadata]\n    Internal -->|3. Returns Data| Server\n    Server -->|4. Forwards Data| Attacker\n\n    style Attacker fill:#ffcccb,stroke:#333\n    style Internal fill:#ff9,stroke:#333\n```\n\n### The Cloud Danger: Metadata Services\nIn cloud environments (AWS, GCP, Azure), instances have access to a local metadata service at a non-routable IP address: `169.254.169.254`.\n\nIf an attacker exploits an SSRF on a cloud instance, they can request:\n`http://169.254.169.254/latest/meta-data/iam/security-credentials/role-name`\n\nThe metadata service will return temporary AWS access keys, secret keys, and session tokens for the IAM role attached to that instance. The attacker can then use these credentials to access other cloud resources (Privilege Escalation).\n\n### Prevention\n- **Input Validation**: Use strict allow-lists for allowed domains and schemes (e.g., only `https://trusted.com`).\n- **Disable Unused Resolvers**: Do not allow requests to internal IP ranges (RFC 1918) or the metadata IP.\n- **IMDSv2 (AWS)**: Enforce the use of AWS Instance Metadata Service Version 2, which requires a session token (PUT request) and prevents most SSRF attacks that rely on simple GET requests.\n\n> [!CAUTION]\n> SSRF is often used to bypass firewalls and access internal admin panels, databases, or configuration files.",
+    "difficulty": "Hard",
+    "tags": [
+      "Web Security",
+      "SSRF",
+      "Cloud Security",
+      "AWS"
+    ]
+  },
+  {
+    "id": "cyber-53",
+    "question": "What is Cryptographic Agility, and why is it important for modern security architecture?",
+    "answer": "Cryptographic Agility is the ability of a security system to easily switch between different cryptographic algorithms, keys, and protocols without requiring significant changes to the system's codebase or architecture.\n\n### Why is it Important?\n\n1. **Algorithm Obsolescence**: Cryptographic algorithms do not last forever. Flaws are discovered (e.g., MD5, SHA-1), or computing power increases to the point where they can be brute-forced. Systems must be able to upgrade quickly.\n2. **The Quantum Threat**: The advent of quantum computers threatens current asymmetric encryption (RSA, ECC). Organizations need to transition to Post-Quantum Cryptography (PQC). Cryptographic agility is crucial for this transition.\n3. **Compliance and Standards**: Regulations may change, requiring the use of specific algorithms (e.g., FIPS compliance).\n\n### Agile vs. Non-Agile Systems\n\n- **Non-Agile**: Algorithms are hardcoded. Changing from RSA to ECC requires rewriting code, changing database schemas, and redeploying the application.\n- **Agile**: The system uses metadata to describe the algorithm used. It can support multiple algorithms simultaneously and switch based on configuration.\n\n### Conceptual Model\n\n```mermaid\ngraph TD\n    Data[Plaintext Data] --> CryptoEngine[Crypto Engine / Wrapper]\n    Config[Configuration: Use AES-GCM-256] --> CryptoEngine\n    CryptoEngine -->|Encrypt| Ciphertext[Ciphertext + Metadata ID]\n\n    style CryptoEngine fill:#bbf,stroke:#333\n```\n\n### How to Achieve It\n- **Use Standards-Based Protocols**: Protocols like TLS 1.3 and JSON Web Tokens (JWT) natively support negotiation of algorithms.\n- **Avoid Hardcoding**: Never hardcode algorithm names or key sizes. Use configuration files or environment variables.\n- **Abstraction Layers**: Use crypto libraries or wrappers that abstract the specific implementation details.\n\n> [!NOTE]\n> Cryptographic agility also introduces complexity. Supporting too many legacy algorithms (for backward compatibility) can expose the system to downgrade attacks (e.g., forcing a server to use a weak, broken cipher).",
+    "difficulty": "Medium",
+    "tags": [
+      "Cryptography",
+      "Architecture",
+      "Security Design",
+      "Post-Quantum"
+    ]
+  },
+  {
+    "id": "cyber-54",
+    "question": "How does DNSSEC protect against DNS spoofing and cache poisoning?",
+    "answer": "DNSSEC (Domain Name System Security Extensions) is a suite of extension specifications for securing data provided by the Domain Name System (DNS). It adds cryptographic signatures to existing DNS records.\n\n### The Problem: DNS Vulnerability\nStandard DNS is unauthenticated. When your computer asks for the IP of `google.com`, it trusts whatever answer it receives. Attackers can intercept the request or poison the DNS cache of an ISP with a fake IP address (DNS Spoofing/Cache Poisoning).\n\n### How DNSSEC Solves It\nDNSSEC does not encrypt DNS queries; it ensures that the data received is authentic and has not been tampered with. It does this by creating a chain of trust using public-key cryptography.\n\n### Key Record Types\n- **RRSIG**: Contains the digital signature for a record set (RRset).\n- **DNSKEY**: Contains the public key used to verify the RRSIG.\n- **DS (Delegation Signer)**: Stored in the parent zone, it contains the hash of the child zone's DNSKEY, creating the link in the chain.\n\n### DNSSEC Chain of Trust\n\n```mermaid\ngraph TD\n    Root[Root Zone .] -->|Verifies| TLD[TLD Zone .com]\n    TLD -->|Verifies| Domain[Domain Zone example.com]\n    Domain -->|Verifies| Record[A Record for www.example.com]\n\n    style Root fill:#bfb,stroke:#333\n    style Domain fill:#bbf,stroke:#333\n```\n\n### Resolution Process\nWhen a DNSSEC-aware resolver looks up a record:\n1. It fetches the record and its RRSIG signature.\n2. It fetches the DNSKEY of the zone to verify the signature.\n3. It fetches the DS record from the parent zone to verify the DNSKEY.\n4. This process continues up to the Root Zone, whose public key is hardcoded into the resolver (the trust anchor).\n\n> [!WARNING]\n> DNSSEC protects against tampering, but it increases the size of DNS responses significantly. This makes DNSSEC-enabled servers popular targets for amplification in Distributed Denial of Service (DDoS) attacks.",
+    "difficulty": "Hard",
+    "tags": [
+      "Network Security",
+      "DNS",
+      "DNSSEC",
+      "Cryptography"
+    ]
+  },
+  {
+    "id": "cyber-55",
+    "question": "How does Kerberos authentication work, and what is a Golden Ticket attack?",
+    "answer": "Kerberos is a computer network authentication protocol that works on the basis of tickets to allow nodes communicating over a non-secure network to prove their identity to one another in a secure manner. It is the default authentication protocol in Windows Active Directory.\n\n### How Kerberos Works\nKerberos involves three parties: the **Client**, the **Server**, and the **Key Distribution Center (KDC)** (which consists of the Authentication Server (AS) and the Ticket Granting Server (TGS)).\n\n1. **AS Request**: The client requests a Ticket Granting Ticket (TGT) from the AS, authenticating with their password hash.\n2. **TGT**: The AS returns a TGT (encrypted with the KDC's secret key) and a session key.\n3. **TGS Request**: To access a service, the client sends the TGT and an authenticator to the TGS.\n4. **Service Ticket**: The TGS verifies the TGT and returns a Service Ticket (encrypted with the target service's secret key).\n5. **Service Access**: The client presents the Service Ticket to the target server to gain access.\n\n### Kerberos Flow\n\n```mermaid\nsequenceDiagram\n    participant Client\n    participant KDC as KDC (AS + TGS)\n    participant Server as Target Service\n\n    Client->>KDC: 1. AS_REQ (Gimme TGT)\n    KDC-->>Client: 2. AS_REP (Here is TGT)\n    Client->>KDC: 3. TGS_REQ (TGT + Request for Service Ticket)\n    KDC-->>Client: 4. TGS_REP (Here is Service Ticket)\n    Client->>Server: 5. AP_REQ (Service Ticket)\n    Server-->>Client: 6. Access Granted\n```\n\n### Golden Ticket Attack\nA Golden Ticket attack is a post-exploitation attack where an attacker creates a forged Ticket Granting Ticket (TGT), valid for any user (including domain admins), for a very long duration (e.g., 10 years).\n\n- **How it works**: To create a Golden Ticket, the attacker must first compromise the Active Directory domain and obtain the NTLM hash of the `krbtgt` account (the account used to encrypt and sign all TGTs in the domain).\n- **Impact**: Total control over the domain. Even if the admin changes their password, the attacker can still use the Golden Ticket or generate new ones until the `krbtgt` password is changed twice.\n\n> [!IMPORTANT]\n> Detecting a Golden Ticket is difficult because the ticket is perfectly valid according to the KDC. Defenses focus on monitoring for the initial compromise and rotating the `krbtgt` password regularly.",
+    "difficulty": "Hard",
+    "tags": [
+      "Authentication",
+      "Kerberos",
+      "Active Directory",
+      "Privilege Escalation"
+    ]
+  }
+]

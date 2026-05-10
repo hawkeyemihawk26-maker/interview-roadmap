@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "data-engineering-1",
+    "question": "What is the difference between ETL and ELT?",
+    "answer": "**ETL (Extract, Transform, Load)** and **ELT (Extract, Load, Transform)** are two different approaches to moving and processing data from source systems to a target system (like a data warehouse).\n\n### 1. ETL (Traditional)\nIn ETL, data is transformed *before* it is loaded into the target system. This typically happens in a separate staging area or ETL server.\n- **Extract**: Pull data from sources.\n- **Transform**: Clean, aggregate, and structure data.\n- **Load**: Write data to the warehouse.\n- **Best for**: Small to medium datasets, when target systems are slow at processing, or when strict privacy rules require data masking before storage.\n\n### 2. ELT (Modern)\nIn ELT, data is loaded into the target system *first*, and transformations are performed using the processing power of the target system (e.g., Snowflake, BigQuery).\n- **Extract**: Pull data from sources.\n- **Load**: Write raw data directly to the warehouse/lake.\n- **Transform**: Use SQL or processing engines within the target system to transform data.\n- **Best for**: Big data, cloud data warehouses, and when you want to preserve raw data for future use.\n\n### Architecture Comparison\n\n```mermaid\ngraph TD\n    subgraph ETL\n        S1[Source] --> E[Extract]\n        E --> T[Transform]\n        T --> L[Load]\n        L --> DW1[(Data Warehouse)]\n    end\n    \n    subgraph ELT\n        S2[Source] --> E2[Extract]\n        E2 --> L2[Load]\n        L2 --> DL[(Data Lake / DW)]\n        DL --> T2[Transform]\n        T2 --> DW2[(Modeled DW)]\n    end\n    \n    style T fill:#f59e0b,color:#fff\n    style L2 fill:#10b981,color:#fff\n```\n\n### Summary\n- **ETL**: Transform outside the warehouse. Good for legacy systems.\n- **ELT**: Transform inside the warehouse. Leverages cloud scalability.",
+    "difficulty": "Easy",
+    "tags": [
+      "ETL",
+      "ELT",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "data-engineering-2",
+    "question": "Difference between Star Schema and Snowflake Schema?",
+    "answer": "Both are dimensional modeling techniques used in data warehouses, but they differ in how dimension tables are structured.\n\n### 1. Star Schema\nA central fact table is surrounded by de-normalized dimension tables. It looks like a star.\n- **Dimensions**: Are not normalized (contain redundant data).\n- **Joins**: Fewer joins required (faster queries).\n- **Storage**: Uses more storage due to redundancy.\n- **Maintenance**: Harder to maintain due to redundancy.\n\n### 2. Snowflake Schema\nAn extension of the Star Schema where dimension tables are normalized, splitting data into additional tables.\n- **Dimensions**: Are normalized (less redundancy).\n- **Joins**: More joins required (can be slower).\n- **Storage**: Uses less storage.\n- **Maintenance**: Easier to maintain.\n\n### Visual Comparison\n\n```mermaid\ngraph TD\n    subgraph Star Schema\n        F[Fact Table] --> D1[Dim Customer]\n        F --> D2[Dim Product]\n        F --> D3[Dim Time]\n    end\n    \n    subgraph Snowflake Schema\n        F2[Fact Table] --> D21[Dim Customer]\n        F2 --> D22[Dim Product]\n        D22 --> D221[Dim Category]\n        F2 --> D23[Dim Time]\n    end\n```\n\n### When to use which?\n- **Use Star Schema** for simpler queries, better performance, and when storage cost is not a primary concern.\n- **Use Snowflake Schema** when dimension tables are very large and normalizing them saves significant space, or for specialized OLAP tools.",
+    "difficulty": "Easy",
+    "tags": [
+      "Data Modeling",
+      "Warehousing"
+    ]
+  },
+  {
+    "id": "data-engineering-3",
+    "question": "What are Slowly Changing Dimensions (SCD)? Explain Types 1, 2, and 3.",
+    "answer": "**Slowly Changing Dimensions (SCD)** are dimensions that change slowly over time rather than changing on a regular schedule. For example, a customer's address or a product's category.\n\n### SCD Type 1: Overwrite\nThe new data overwrites the old data. No history is kept.\n- **Pros**: Simple to implement, saves space.\n- **Cons**: History is lost.\n- **Example**: If a customer moves from NY to CA, the record is updated to CA. Past sales appear as if they happened in CA.\n\n### SCD Type 2: Add New Row (Most Common)\nA new record is added for the new value, and the old record is marked as inactive or given an end date.\n- **Pros**: Full history is preserved.\n- **Cons**: Table size grows; requires complex queries to handle effective dates.\n- **Fields added**: `start_date`, `end_date`, `current_flag`.\n\n### SCD Type 3: Add New Column\nThe current value and the previous value are stored in the same row.\n- **Pros**: Good for tracking limited history without adding rows.\n- **Cons**: Only tracks a limited amount of history (e.g., current and previous).\n- **Fields added**: `previous_address`.\n\n### Summary Table\n| Type | History | Implementation | Data Volume |\n| :--- | :--- | :--- | :--- |\n| **Type 1** | None | Overwrite | Small |\n| **Type 2** | Full | Insert New Row | Large |\n| **Type 3** | Partial | Add New Column | Small |",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Modeling",
+      "SCD"
+    ]
+  },
+  {
+    "id": "data-engineering-4",
+    "question": "Explain the architecture of Apache Spark.",
+    "answer": "Apache Spark is a distributed computing system designed for fast computation. It uses a master-slave architecture.\n\n### Core Components\n\n1. **Driver Program**:\n   - The process that runs the `main()` function of the application.\n   - It creates the `SparkContext` or `SparkSession`.\n   - It converts the user program into tasks and schedules them on executors.\n\n2. **Cluster Manager**:\n   - Manages resources across the cluster.\n   - Examples: Standalone, Apache Mesos, Hadoop YARN, Kubernetes.\n\n3. **Executors**:\n   - Worker nodes that execute the tasks assigned by the driver.\n   - They store data in memory or disk (RDD caching).\n   - They return results to the driver.\n\n### Architecture Diagram\n\n```mermaid\ngraph TD\n    subgraph Driver\n        SC[SparkSession / SparkContext]\n    end\n    \n    CM[Cluster Manager]\n    \n    subgraph Worker Node 1\n        E1[Executor] --> T1[Task]\n        E1 --> T2[Task]\n    end\n    \n    subgraph Worker Node 2\n        E2[Executor] --> T3[Task]\n        E2 --> T4[Task]\n    end\n    \n    Driver -->|Requests Resources| CM\n    CM -->|Allocates Resources| Worker Node 1\n    CM -->|Allocates Resources| Worker Node 2\n    Driver -->|Sends Tasks| E1\n    Driver -->|Sends Tasks| E2\n```\n\n### Key Concept: DAG (Directed Acyclic Graph)\nSpark creates a DAG of stages to execute. This allows Spark to optimize the execution plan (e.g., pipelining transformations) before running any tasks.",
+    "difficulty": "Medium",
+    "tags": [
+      "Spark",
+      "Architecture",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "data-engineering-5",
+    "question": "Difference between RDD, DataFrame, and Dataset in Spark?",
+    "answer": "Spark provides three main data abstractions.\n\n### 1. RDD (Resilient Distributed Dataset)\n- The basic abstraction in Spark.\n- **Type-safe**: Yes (Compile-time type safety).\n- **Optimization**: No built-in optimization (no Catalyst optimizer).\n- **Use case**: Low-level data manipulation, unstructured data.\n\n### 2. DataFrame\n- Distributed collection of data organized into named columns (like a table in a relational DB).\n- **Type-safe**: No (Runtime type safety).\n- **Optimization**: Uses Catalyst Optimizer and Tungsten execution engine.\n- **Use case**: Structured data, SQL queries, high-level data processing.\n\n### 3. Dataset\n- An extension of DataFrames that provides type safety. Available only in Scala and Java (not Python, because Python is dynamically typed).\n- **Type-safe**: Yes (Compile-time type safety).\n- **Optimization**: Uses Catalyst Optimizer.\n- **Use case**: When you want both type safety and optimization.\n\n### Summary\n- **RDD**: Low level, no optimization, type-safe.\n- **DataFrame**: High level, optimized, not type-safe (untyped).\n- **Dataset**: High level, optimized, type-safe.",
+    "difficulty": "Medium",
+    "tags": [
+      "Spark",
+      "RDD",
+      "DataFrame"
+    ]
+  },
+  {
+    "id": "data-engineering-6",
+    "question": "Explain different types of joins in Spark and when to use them.",
+    "answer": "Joining datasets is a common but expensive operation in Spark because it often requires moving data across the cluster (shuffling).\n\n### 1. Shuffle Hash Join\n- Spark hashes the join key and redistributes data across the cluster so that rows with the same key end up on the same node.\n- **When to use**: When both tables are large and cannot fit in memory.\n- **Cost**: High network I/O due to shuffling.\n\n### 2. Broadcast Hash Join (Map-Side Join)\n- One table is small enough to fit in the memory of a single executor. Spark broadcasts the small table to all worker nodes.\n- **When to use**: When one table is small (e.g., a dimension table) and the other is large.\n- **Cost**: Low. No shuffling of the large table. Very fast.\n\n### 3. Sort Merge Join\n- Spark shuffles the data so that rows with the same key are on the same node, then sorts the data on both sides, and finally merges them.\n- **When to use**: Default join for large tables in Spark 2.3+. Very robust.\n\n### How to optimize joins in Spark?\n1. Use **Broadcast joins** whenever possible (adjust `spark.sql.autoBroadcastJoinThreshold`).\n2. **Bucket** the data on the join key to avoid shuffles.\n3. Filter data *before* the join to reduce data volume.",
+    "difficulty": "Hard",
+    "tags": [
+      "Spark",
+      "Optimization",
+      "Joins"
+    ]
+  },
+  {
+    "id": "data-engineering-7",
+    "question": "Data Lake vs Data Warehouse vs Data Lakehouse?",
+    "answer": "The evolution of data storage architectures.\n\n### 1. Data Warehouse\n- **Data**: Structured (schema-on-write).\n- **Storage**: Expensive, coupled with compute.\n- **Use Case**: BI, reporting, historical analysis.\n- **Pros**: Fast SQL queries, ACID transactions.\n- **Cons**: Cannot store unstructured data, hard to scale.\n\n### 2. Data Lake\n- **Data**: Any type (Structured, Semi-structured, Unstructured). Schema-on-read.\n- **Storage**: Cheap (S3, ADLS), decoupled from compute.\n- **Use Case**: Machine Learning, Data Science, Big Data processing.\n- **Pros**: Highly scalable, low cost, stores raw data.\n- **Cons**: No ACID transactions, \"Data Swamp\" risk, slow SQL queries.\n\n### 3. Data Lakehouse (Modern)\n- Combines the best of both worlds: The low cost and scale of a Data Lake with the ACID transactions and governance of a Data Warehouse.\n- **Enabled by**: Formats like Delta Lake, Apache Iceberg, Apache Hudi.\n- **Use Case**: All workloads (BI + AI).\n\n### Architecture Evolution\n\n```mermaid\ngraph TD\n    subgraph Warehouse\n        S1[Raw Data] --> T1[ETL] --> DW[(Data Warehouse)] --> BI1[BI / SQL]\n    end\n    \n    subgraph Lakehouse\n        S2[Raw Data] --> DL[(Data Lake)]\n        subgraph Lakehouse Layer\n            DL --> M[Metadata / ACID]\n        end\n        M --> BI2[BI / SQL]\n        M --> DS[Data Science / ML]\n    end\n```",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Data Lake",
+      "Lakehouse"
+    ]
+  },
+  {
+    "id": "data-engineering-8",
+    "question": "How does MapReduce work?",
+    "answer": "MapReduce is a programming model for processing large data sets with a parallel, distributed algorithm on a cluster.\n\n### The Two Main Phases\n\n1. **Map Phase**:\n   - Takes a set of data and converts it into another set of data, where individual elements are broken down into tuples (key/value pairs).\n   - Example: Input \"apple banana apple\" -> Output `(apple, 1)`, `(banana, 1)`, `(apple, 1)`.\n\n2. **Reduce Phase**:\n   - Takes the output from a map as an input and combines those data tuples into a smaller set of tuples.\n   - Example: Input `(apple, 1)`, `(apple, 1)`, `(banana, 1)` -> Output `(apple, 2)`, `(banana, 1)`.\n\n### The Complete Workflow\n\n```mermaid\ngraph TD\n    I[Input Data] --> S[Split]\n    S --> M1[Map]\n    S --> M2[Map]\n    M1 --> SH[Shuffle & Sort]\n    M2 --> SH\n    SH --> R1[Reduce]\n    SH --> R2[Reduce]\n    R1 --> O[Output Data]\n    R2 --> O\n```\n\n### Why did Spark replace MapReduce?\nMapReduce writes intermediate results to disk after every map and reduce operation. Spark keeps data in memory, making it up to 100x faster for iterative algorithms.",
+    "difficulty": "Medium",
+    "tags": [
+      "Hadoop",
+      "MapReduce",
+      "Big Data"
+    ]
+  },
+  {
+    "id": "data-engineering-9",
+    "question": "Difference between Columnar and Row-oriented databases?",
+    "answer": "How data is stored on disk significantly affects query performance.\n\n### 1. Row-Oriented (OLTP)\nData is stored row by row.\n- **Example**: PostgreSQL, MySQL, Oracle.\n- **Best for**: Transactional systems where you need to read or write entire records (e.g., \"Get user details\").\n- **Pros**: Fast inserts and updates.\n- **Cons**: Slow for aggregations on a single column across many rows.\n\n### 2. Column-Oriented (OLAP)\nData is stored column by column.\n- **Example**: Snowflake, Redshift, ClickHouse, Parquet files.\n- **Best for**: Analytical systems where you query a few columns across millions of rows (e.g., \"Calculate average sales\").\n- **Pros**: Extremely fast aggregations, high compression ratios (similar data types are stored together).\n- **Cons**: Slow for single-row lookups or inserts.\n\n### Visual Storage\n\n```text\nRow Storage:\n[ID1, Name1, Age1], [ID2, Name2, Age2], [ID3, Name3, Age3]\n\nColumn Storage:\n[ID1, ID2, ID3], [Name1, Name2, Name3], [Age1, Age2, Age3]\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "Database",
+      "OLAP",
+      "OLTP"
+    ]
+  },
+  {
+    "id": "data-engineering-10",
+    "question": "What is the Parquet file format and why is it used?",
+    "answer": "**Apache Parquet** is an open-source, column-oriented data file format designed for efficient data storage and retrieval.\n\n### Key Features\n\n1. **Columnar Storage**: Stores data by column rather than by row. This is ideal for OLAP workloads.\n2. **Compression**: Highly efficient compression because data in a column is of the same type.\n3. **Predicate Pushdown (Filter Pushdown)**: Allows reading only the parts of the file that match the query filter, skipping irrelevant data.\n4. **Projection Pushdown**: Allows reading only the requested columns, ignoring the rest.\n5. **Metadata**: Stores metadata (min, max, null count) at the file and row-group level, enabling Spark to skip reading entire blocks of data.\n\n### Use Case\nParquet is the de facto standard for storing data in Data Lakes when using processing engines like Spark, Presto, or AWS Athena.",
+    "difficulty": "Medium",
+    "tags": [
+      "File Formats",
+      "Parquet",
+      "Big Data"
+    ]
+  },
+  {
+    "id": "data-engineering-11",
+    "question": "Explain CAP Theorem and its relevance to Data Engineering.",
+    "answer": "**CAP Theorem** states that a distributed system can deliver at most two of the following three guarantees:\n- **Consistency**: Every read receives the most recent write or an error.\n- **Availability**: Every request receives a (non-error) response, without the guarantee that it contains the most recent write.\n- **Partition Tolerance**: The system continues to operate despite an arbitrary number of messages being dropped (or delayed) by the network between nodes.\n\n### The Trade-off\nSince network partitions are inevitable in distributed systems, a system must choose between Consistency and Availability when a partition occurs.\n\n1. **CP (Consistency + Partition Tolerance)**:\n   - If a partition occurs, the system stops accepting writes to ensure data consistency.\n   - **Example**: HBase, MongoDB (default), BigTable.\n2. **AP (Availability + Partition Tolerance)**:\n   - If a partition occurs, nodes accept writes and reads, but data might be inconsistent temporarily.\n   - **Example**: Cassandra, DynamoDB, CouchDB.\n\n### Relevance in Data Engineering\n- When building real-time pipelines, you must choose between consistency (accurate data) and availability (no downtime).\n- Data warehouses are typically CP or CA (if not distributed across network partitions), while Data Lakes/NoSQL stores often lean towards AP for scale.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "CAP Theorem",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "data-engineering-12",
+    "question": "Difference between ACID and BASE in databases?",
+    "answer": "These are two different consistency models for databases.\n\n### 1. ACID (Traditional RDBMS)\nEnsures strict consistency and reliability.\n- **Atomicity**: All or nothing.\n- **Consistency**: Valid state to valid state.\n- **Isolation**: Concurrent transactions don't interfere.\n- **Durability**: Committed data is permanent.\n- **Best for**: OLTP systems, financial transactions.\n\n### 2. BASE (NoSQL / Big Data)\nPrioritizes availability and scalability over strict consistency.\n- **Basically Available**: The system guarantees availability.\n- **Soft state**: The state of the system may change over time, even without input (due to eventual consistency).\n- **Eventual consistency**: The system will become consistent eventually.\n- **Best for**: Social media, analytics, big data systems where temporary inconsistency is acceptable.\n\n### Summary\n- **ACID**: Strict consistency. Slower scaling.\n- **BASE**: Eventual consistency. Highly scalable.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database",
+      "ACID",
+      "BASE"
+    ]
+  },
+  {
+    "id": "data-engineering-13",
+    "question": "Explain the architecture of Apache Kafka.",
+    "answer": "Apache Kafka is a distributed event streaming platform used for high-performance data pipelines and streaming analytics.\n\n### Core Components\n\n1. **Producer**: Sends data to Kafka topics.\n2. **Broker**: Kafka servers that store the data. A cluster consists of multiple brokers.\n3. **Topic**: A category or feed name to which records are stored.\n4. **Partition**: Topics are divided into partitions for scalability and parallelism.\n5. **Consumer**: Reads data from Kafka topics.\n\n### Architecture Diagram\n\n```mermaid\ngraph LR\n    P1[Producer 1] --> T1[Topic A / Part 1]\n    P2[Producer 2] --> T2[Topic A / Part 2]\n    \n    subgraph Kafka Cluster\n        T1 --> B1[Broker 1]\n        T2 --> B2[Broker 2]\n    end\n    \n    B1 --> C1[Consumer 1]\n    B2 --> C2[Consumer 2]\n    \n    style B1 fill:#6366f1,color:#fff\n    style B2 fill:#6366f1,color:#fff\n```\n\n### Key Features\n- **Append-only log**: Data is written sequentially to disk, making it extremely fast.\n- **Retention**: Data is stored for a configurable period, not deleted immediately after read.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kafka",
+      "Streaming",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "data-engineering-14",
+    "question": "How do Kafka Partitions and Consumer Groups work together?",
+    "answer": "Kafka uses partitions to scale topics and consumer groups to scale consumers.\n\n### Partitions\n- A topic is split into ordered, immutable sequences of records called partitions.\n- Partitions allow a topic to be distributed across multiple brokers.\n- Partitions are the unit of parallelism in Kafka.\n\n### Consumer Groups\n- A consumer group is a set of consumers that cooperate to consume data from a topic.\n- **Rule**: Each partition in a topic is assigned to exactly **one** consumer in a consumer group.\n- If you have more consumers than partitions, the extra consumers will be idle.\n- If you have fewer consumers than partitions, some consumers will read from multiple partitions.\n\n### Visual Example\n\n```mermaid\ngraph TD\n    subgraph Topic A\n        P1[Partition 1]\n        P2[Partition 2]\n        P3[Partition 3]\n    end\n    \n    subgraph Consumer Group X\n        C1[Consumer 1]\n        C2[Consumer 2]\n    end\n    \n    P1 --> C1\n    P2 --> C1\n    P3 --> C2\n```\n\n### Why use Consumer Groups?\nThey allow you to scale consumption by adding more consumers, ensuring that messages are processed in parallel without duplication.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kafka",
+      "Streaming"
+    ]
+  },
+  {
+    "id": "data-engineering-15",
+    "question": "What is Exactly-Once processing in Kafka and how is it achieved?",
+    "answer": "In stream processing, message delivery semantics are crucial:\n1. **At-least-once**: Messages may be processed more than once (no data loss, but duplicates).\n2. **At-most-once**: Messages are processed at most once (no duplicates, but data loss possible).\n3. **Exactly-once**: Messages are processed exactly once (no loss, no duplicates).\n\n### How Kafka achieves Exactly-Once (EO)\n\nKafka introduced transactions and idempotent producers to support EO semantics.\n\n1. **Idempotent Producers**:\n   - Ensures that messages sent to a broker are not duplicated even if the producer retries due to network errors.\n   - Achieved by assigning a unique sequence number to each message.\n\n2. **Transactional Messaging**:\n   - Allows a producer to send a batch of messages to multiple partitions atomically.\n   - Consumers are configured with `isolation.level=read_committed` to only read messages that are part of a committed transaction.\n\n### Use Case\nCritical for financial systems or any pipeline where duplicate data leads to incorrect aggregations.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kafka",
+      "Streaming",
+      "Advanced"
+    ]
+  },
+  {
+    "id": "data-engineering-16",
+    "question": "Explain the core concepts of Apache Airflow.",
+    "answer": "Apache Airflow is a platform to programmatically author, schedule, and monitor workflows.\n\n### Core Concepts\n\n1. **DAG (Directed Acyclic Graph)**:\n   - A collection of all the tasks you want to run, organized in a way that reflects their relationships and dependencies.\n   - It is \"Directed\" (has a flow) and \"Acyclic\" (cannot loop).\n\n2. **Operator**:\n   - Determines what actually gets done. It is a template for a single task.\n   - Examples: `BashOperator`, `PythonOperator`, `MySqlOperator`.\n\n3. **Task**:\n   - An instance of an operator. It represents a node in the DAG.\n\n4. **Task Instance**:\n   - A specific run of a task for a given execution date.\n\n### Workflow Example\n\n```python\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\nfrom datetime import datetime\n\nwith DAG('my_dag', start_date=datetime(2023, 1, 1)) as dag:\n    task1 = BashOperator(task_id='t1', bash_command='echo 1')\n    task2 = BashOperator(task_id='t2', bash_command='echo 2')\n    task1 >> task2  # Dependency\n```\n\n### Why use Airflow?\n- Python-based (code as configuration).\n- Rich UI for monitoring.\n- Highly extensible with custom operators.",
+    "difficulty": "Easy",
+    "tags": [
+      "Airflow",
+      "Orchestration"
+    ]
+  },
+  {
+    "id": "data-engineering-17",
+    "question": "What are Airflow Executors? Name the common types.",
+    "answer": "Executors in Airflow are the mechanism by which task instances get run. They determine *where* and *how* tasks are executed.\n\n### Common Executors\n\n1. **SequentialExecutor**:\n   - Runs one task at a time.\n   - Uses SQLite (which doesn't support concurrent connections).\n   - **Use case**: Local development and testing only.\n\n2. **LocalExecutor**:\n   - Runs tasks in parallel on the same machine as the scheduler.\n   - Uses a database like PostgreSQL or MySQL that supports multiple connections.\n   - **Use case**: Small to medium workloads where a single machine is sufficient.\n\n3. **CeleryExecutor**:\n   - Distributes task execution across a cluster of worker nodes using Celery.\n   - Highly scalable.\n   - **Use case**: Production environments with heavy workloads.\n\n4. **KubernetesExecutor**:\n   - Spawns a new pod in a Kubernetes cluster for each task instance.\n   - Provides excellent isolation and dynamic scaling.\n   - **Use case**: Cloud-native environments.",
+    "difficulty": "Medium",
+    "tags": [
+      "Airflow",
+      "Orchestration"
+    ]
+  },
+  {
+    "id": "data-engineering-18",
+    "question": "Compare Inmon vs Kimball methodologies in Data Warehousing.",
+    "answer": "These are the two classic approaches to designing a data warehouse.\n\n### 1. Inmon (Top-Down)\n- **Concept**: Create an enterprise data model first.\n- **Structure**: Normalized (3NF) centralized data warehouse.\n- **Data flow**: Source -> Staging -> Central DW -> Data Marts (for specific departments).\n- **Pros**: Low redundancy, high data integrity, easy to update.\n- **Cons**: High initial cost, takes longer to deliver value.\n\n### 2. Kimball (Bottom-Up)\n- **Concept**: Focus on business processes first.\n- **Structure**: De-normalized dimensional model (Star Schema).\n- **Data flow**: Source -> Staging -> Dimensional Data Warehouse (made of conformed data marts).\n- **Pros**: Fast to implement, delivers value quickly, easier for business users to query.\n- **Cons**: Higher redundancy, harder to maintain as the enterprise grows.\n\n### Summary\n- **Inmon**: Focuses on \"The Single Version of Truth\".\n- **Kimball**: Focuses on \"Ease of Use and Speed\".\n- **Modern Approach**: Often a hybrid, using Kimball-style modeling on top of an Inmon-style or Data Lake storage layer.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Modeling",
+      "Warehousing"
+    ]
+  },
+  {
+    "id": "data-engineering-19",
+    "question": "What are the common types of NoSQL databases and their use cases?",
+    "answer": "NoSQL databases are non-relational and designed for scale and flexibility.\n\n### 1. Key-Value Stores\n- **Concept**: Stores data as a collection of key-value pairs.\n- **Use Case**: Caching, session management.\n- **Examples**: Redis, DynamoDB.\n\n### 2. Document Stores\n- **Concept**: Stores data in JSON/BSON documents.\n- **Use Case**: Content management, e-commerce catalogs.\n- **Examples**: MongoDB, CouchDB.\n\n### 3. Column-Family (Wide-Column) Stores\n- **Concept**: Stores data in columns instead of rows, optimized for high write throughput.\n- **Use Case**: Time-series data, IoT, logging.\n- **Examples**: Cassandra, HBase.\n\n### 4. Graph Databases\n- **Concept**: Stores data as nodes and edges (relationships).\n- **Use Case**: Social networks, fraud detection, recommendation engines.\n- **Examples**: Neo4j, Amazon Neptune.\n\n### When to choose NoSQL?\n- When you have unstructured or semi-structured data.\n- When you need to scale horizontally to handle massive data volumes.\n- When you don't need complex ACID transactions across multiple tables.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database",
+      "NoSQL"
+    ]
+  },
+  {
+    "id": "data-engineering-20",
+    "question": "What is a Data Lakehouse and how is it enabled by Delta Lake or Iceberg?",
+    "answer": "A **Data Lakehouse** is a new data management paradigm that combines the best features of data lakes and data warehouses.\n\n### The Problem it Solves\n- **Data Lakes** are cheap and scale well but lack ACID transactions and good SQL performance.\n- **Data Warehouses** have great SQL performance and ACID transactions but are expensive and don't scale well for unstructured data.\n\n### How it works\nThe Lakehouse architecture adds a metadata and transactional layer on top of open file formats (like Parquet) stored in a Data Lake (like S3).\n\n### Enabling Technologies: Delta Lake / Apache Iceberg\nThese technologies provide the storage layer for the Lakehouse:\n\n1. **ACID Transactions**: Ensures data integrity during concurrent reads and writes.\n2. **Time Travel (Data Versioning)**: Allows querying previous versions of the data.\n3. **Schema Evolution**: Allows safely changing the table schema over time.\n4. **Unified Batch and Streaming**: Can handle both types of data in the same table.\n\n### Summary\nA Lakehouse allows you to run BI queries and Machine Learning workloads on the same cheap storage (Data Lake) without moving data to a separate warehouse.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Lakehouse",
+      "Delta Lake"
+    ]
+  },
+  {
+    "id": "data-engineering-21",
+    "question": "What is the difference between a Fact table and a Dimension table?",
+    "answer": "In dimensional modeling, tables are classified into two main types:\n\n### 1. Fact Table\n- **Concept**: Stores quantitative measurements (metrics/facts) resulting from a business event.\n- **Content**: Foreign keys to dimension tables and numerical values (measures).\n- **Growth**: Grows rapidly as it records every event.\n- **Example**: A `Sales` table containing `quantity_sold`, `total_price`, and keys like `customer_id`, `product_id`, `date_id`.\n\n### 2. Dimension Table\n- **Concept**: Stores descriptive attributes about the business entities (the \"who, what, where, when\").\n- **Content**: Primary key (often a surrogate key) and descriptive text or discrete values.\n- **Growth**: Grows slowly compared to fact tables.\n- **Example**: A `Customer` table containing `customer_id`, `name`, `address`, `email`.\n\n### Summary\n- **Fact Table**: The \"Verb\" (Action/Event). Contains numbers.\n- **Dimension Table**: The \"Noun\" (Context). Contains descriptions.",
+    "difficulty": "Easy",
+    "tags": [
+      "Data Modeling",
+      "Warehousing"
+    ]
+  },
+  {
+    "id": "data-engineering-22",
+    "question": "Explain the types of Facts: Additive, Semi-additive, and Non-additive.",
+    "answer": "Facts (measures) in a fact table are categorized based on how they can be aggregated across dimensions.\n\n### 1. Additive Facts\nFacts that can be summed up across *any* dimension.\n- **Example**: `quantity_sold`, `total_revenue`. You can sum revenue by date, by customer, or by store.\n\n### 2. Semi-additive Facts\nFacts that can be summed up across *some* dimensions, but not all (typically not across the Time dimension).\n- **Example**: `current_account_balance`. You can sum the balance across all customers to get total bank deposits on a specific day. However, you cannot sum the balance across different days (adding Monday's balance to Tuesday's balance makes no sense).\n\n### 3. Non-additive Facts\nFacts that cannot be summed across any dimension. Usually, these are ratios or averages.\n- **Example**: `profit_margin_percentage`, `unit_price`. To get the total profit margin, you cannot sum the individual margins; you must recalculate it from the total profit and total revenue.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Modeling",
+      "Warehousing"
+    ]
+  },
+  {
+    "id": "data-engineering-23",
+    "question": "What is a Surrogate Key vs a Natural Key?",
+    "answer": "When designing tables, you must choose how to uniquely identify rows.\n\n### 1. Natural Key\nA key that is formed of attributes that already exist in the real world or source system.\n- **Example**: Social Security Number (SSN), email address, or a product's SKU from the source database.\n- **Pros**: Easy to understand, already exists.\n- **Cons**: Can change (e.g., a customer changes email), may contain sensitive data, or may not be unique across different source systems.\n\n### 2. Surrogate Key\nAn artificial key (usually an integer or UUID) generated by the data warehouse system, having no business meaning.\n- **Example**: An auto-incrementing integer like `1`, `2`, `3`.\n- **Pros**: Immutable (never changes), fast joins (integers are fast), isolates the warehouse from source system changes.\n- **Cons**: Adds complexity to the ETL process to generate and maintain them.\n\n### Best Practice\nAlways use **Surrogate Keys** as primary keys in a Data Warehouse dimension table to insulate the warehouse from changes in the source systems.",
+    "difficulty": "Easy",
+    "tags": [
+      "Data Modeling",
+      "Warehousing"
+    ]
+  },
+  {
+    "id": "data-engineering-24",
+    "question": "What is Data Lineage and why is it important?",
+    "answer": "**Data Lineage** is the process of tracking data from its origin to its destination. It provides visibility into how data transforms as it moves through various pipelines.\n\n### What it tracks\n- **Where** the data came from.\n- **How** it was transformed.\n- **Who** touched it.\n- **Where** it is currently used.\n\n### Why it is important\n1. **Troubleshooting**: If a dashboard shows incorrect data, lineage helps trace back to find which pipeline or source file caused the error.\n2. **Impact Analysis**: If you want to change a column in a source table, lineage tells you which downstream tables, pipelines, and reports will break.\n3. **Compliance**: Regulations like GDPR and HIPAA require companies to know exactly where sensitive data is stored and how it is processed.\n\n### Tools\n- Apache Atlas, Amundsen, DataHub, or built-in features in platforms like dbt and Informatica.",
+    "difficulty": "Medium",
+    "tags": [
+      "Governance",
+      "Lineage"
+    ]
+  },
+  {
+    "id": "data-engineering-25",
+    "question": "What is a DAG in the context of Data Pipelines?",
+    "answer": "**DAG** stands for **Directed Acyclic Graph**. It is a core concept used by orchestrators like Apache Airflow and execution engines like Spark.\n\n### Breaking it down\n1. **Directed**: The flow of execution moves in a specific direction (from task A to task B).\n2. **Acyclic**: There are no cycles or loops. Once a task is completed, it cannot loop back to a previous task.\n3. **Graph**: A structure made of nodes (tasks) and edges (dependencies).\n\n### Why use DAGs?\n- **Dependency Management**: Clearly defines the order in which tasks must run (e.g., \"Don't run the aggregation until the extraction is done\").\n- **Parallelism**: Tasks that do not depend on each other can run at the same time.\n- **Fault Tolerance**: If task B fails, the system knows task A is already done and only needs to retry B or downstream tasks.\n\n### Example in Airflow\n\n```mermaid\ngraph LR\n    A[Extract] --> B[Transform]\n    A --> C[Log Success]\n    B --> D[Load]\n    style A fill:#10b981,color:#fff\n    style B fill:#f59e0b,color:#fff\n    style D fill:#6366f1,color:#fff\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "Orchestration",
+      "Airflow",
+      "DAG"
+    ]
+  },
+  {
+    "id": "data-engineering-26",
+    "question": "Explain 'Backfilling' in Data Pipelines.",
+    "answer": "**Backfilling** is the process of running a data pipeline for a historical period to populate data that was missing or needs to be recalculated.\n\n### When is it needed?\n1. **New Pipeline**: You create a new pipeline today, but you need data for the last 2 years.\n2. **Bug Fix**: You found a bug that corrupted data for the last month. You fix the bug and need to re-run the pipeline for that month.\n3. **Schema Change**: You added a new column and need to populate it for historical records.\n\n### Challenges\n- **Resource Intensive**: Running months or years of data at once can overload the cluster or database.\n- **Idempotency**: The pipeline must be idempotent (running it again for the same date shouldn't duplicate data).\n- **Rate Limiting**: If the pipeline calls external APIs, backfilling might hit rate limits.\n\n### How to do it in Airflow?\nAirflow has built-in support for backfilling using the `airflow dags backfill` command, leveraging the `execution_date` to run tasks for specific historical intervals.",
+    "difficulty": "Medium",
+    "tags": [
+      "Orchestration",
+      "Airflow",
+      "Pipelines"
+    ]
+  },
+  {
+    "id": "data-engineering-27",
+    "question": "What is Data Skew and how do you handle it in Spark?",
+    "answer": "**Data Skew** occurs when data is not distributed evenly across partitions in a cluster. Some partitions have significantly more data than others.\n\n### The Problem\nSpark's performance is limited by the slowest task (the \"straggler\"). If one node gets 90% of the data due to skew, that node will take forever to process, while other nodes sit idle.\n\n### Common Causes\n- **Null values**: If you join on a column with many nulls, all nulls go to the same partition.\n- **Highly skewed keys**: E.g., joining on `country_id` where 90% of users are from the US.\n\n### How to handle it\n1. **Salting**: Add a random number (the \"salt\") to the join key to break up large keys into smaller chunks.\n2. **Broadcast Join**: If the skewed table is joined with a small table, use a broadcast join (no shuffling).\n3. **Filter Nulls**: If the join key has many nulls and you don't need them, filter them out before the join.\n4. **Iterative Broadcast**: Split the large table into skewed and non-skewed parts, broadcast the small table for the skewed part, and do a normal join for the rest.",
+    "difficulty": "Hard",
+    "tags": [
+      "Spark",
+      "Optimization",
+      "Data Skew"
+    ]
+  },
+  {
+    "id": "data-engineering-28",
+    "question": "What causes Spark OOM (Out of Memory) errors and how to fix them?",
+    "answer": "Spark applications can fail with `java.lang.OutOfMemoryError`. This can happen on the Driver or the Executors.\n\n### 1. Driver OOM\n- **Cause**: Bringing too much data back to the driver (e.g., using `.collect()` on a large DataFrame) or too many partitions.\n- **Fix**: Avoid `.collect()`. Use `.take(n)` or write data directly to storage. Increase driver memory (`--driver-memory`).\n\n### 2. Executor OOM\n- **Cause**: Data skew, large broadcast joins, or high concurrency.\n- **Fixes**:\n  - **Data Skew**: Handle skewed keys (see previous question).\n  - **Broadcast size**: Reduce `spark.sql.autoBroadcastJoinThreshold` or increase executor memory.\n  - **Memory configuration**: Adjust `spark.memory.fraction` (default 0.6) to give more memory to execution vs storage.\n  - **Spill to disk**: Ensure Spark can spill to disk if memory is full (though this slows it down).",
+    "difficulty": "Hard",
+    "tags": [
+      "Spark",
+      "Troubleshooting",
+      "OOM"
+    ]
+  },
+  {
+    "id": "data-engineering-29",
+    "question": "Explain Broadcast Variables and Accumulators in Spark.",
+    "answer": "Spark provides two types of shared variables to be used across executors.\n\n### 1. Broadcast Variables\n- **Concept**: Allows the programmer to keep a read-only variable cached on each machine rather than shipping a copy of it with tasks.\n- **Use Case**: Shipping a large lookup table (like a dictionary or a small dimension table) to all worker nodes to avoid shuffling during a join.\n- **Example**:\n  ```python\n  broadcast_var = sc.broadcast([1, 2, 3])\n  ```\n\n### 2. Accumulators\n- **Concept**: Variables that are only \"added\" to through an associative and commutative operation (like a counter). Only the driver can read the value.\n- **Use Case**: Implementing counters (e.g., counting the number of corrupt records) or sums.\n- **Example**:\n  ```python\n  acc = sc.accumulator(0)\n  rdd.foreach(lambda x: acc.add(1))\n  ```\n\n### Summary\n- **Broadcast**: Share large read-only data (Master -> Workers).\n- **Accumulator**: Aggregate data (Workers -> Master).",
+    "difficulty": "Medium",
+    "tags": [
+      "Spark",
+      "Shared Variables"
+    ]
+  },
+  {
+    "id": "data-engineering-30",
+    "question": "Explain the difference between ROW_NUMBER, RANK, and DENSE_RANK in SQL.",
+    "answer": "These are window functions used to assign a ranking or row number to rows within a partition. They behave differently when there are ties (duplicate values).\n\nAssume we are ranking salaries: `[5000, 5000, 4000, 3000]`\n\n### 1. ROW_NUMBER()\nAssigns a unique sequential integer to rows. Ties are broken arbitrarily.\n- **Result**: `1, 2, 3, 4`\n\n### 2. RANK()\nAssigns the same rank to ties. The next rank after a tie leaves a gap.\n- **Result**: `1, 1, 3, 4` (Notice rank 2 is skipped).\n\n### 3. DENSE_RANK()\nAssigns the same rank to ties. The next rank after a tie is the next sequential integer (no gaps).\n- **Result**: `1, 1, 2, 3`\n\n### Use Case\n- Use `ROW_NUMBER` for pagination or deduplication (picking one row from duplicates).\n- Use `RANK` or `DENSE_RANK` when you actually care about ties (e.g., \"Find the top 3 highest paid employees\").",
+    "difficulty": "Easy",
+    "tags": [
+      "SQL",
+      "Window Functions"
+    ]
+  },
+  {
+    "id": "data-engineering-31",
+    "question": "What is a Bridge Table in Data Modeling and when is it used?",
+    "answer": "In dimensional modeling (Kimball), a **Bridge Table** is used to resolve a many-to-many relationship between a fact table and a dimension table, or between two dimensions.\n\n### The Problem\nNormally, a fact table has a one-to-many relationship with dimension tables (e.g., one sale belongs to one customer). But what if a sale belongs to *multiple* salespeople, or an account has *multiple* owners?\n\n### The Solution: Bridge Table\nA bridge table sits between the fact and the dimension to handle the many-to-many relationship. It often includes a weighting factor to allocate measurements correctly.\n\n### Example\nSuppose an account can have multiple owners.\n- **Fact Table**: `Fact_Account_Balance`\n- **Bridge Table**: `Bridge_Account_Owner` (contains `account_id`, `owner_id`, and `weight_factor` e.g., 0.5 if split equally).\n- **Dimension Table**: `Dim_Owner`\n\n### When to use?\n- Multi-valued dimensions (e.g., an author having multiple books, or a patient having multiple diagnoses).\n- Ragged hierarchies.",
+    "difficulty": "Hard",
+    "tags": [
+      "Data Modeling",
+      "Bridge Table"
+    ]
+  },
+  {
+    "id": "data-engineering-32",
+    "question": "What is the difference between a Junk Dimension and a Degenerate Dimension?",
+    "answer": "Both are special types of dimensions in Kimball's methodology used to handle specific data modeling challenges.\n\n### 1. Junk Dimension\nA single dimension table created by combining several small, unrelated low-cardinality flags and indicators (like `is_active`, `payment_method`, `shipping_type`) rather than creating a separate dimension table for each.\n- **Purpose**: Reduces the number of foreign keys in the fact table and keeps the schema clean.\n- **Example**: A table with columns `payment_type` (Cash/Card) and `order_status` (Pending/Complete). It will have at most 4 rows representing all combinations.\n\n### 2. Degenerate Dimension\nA dimension attribute that is stored directly in the fact table instead of a separate dimension table. This happens when the attribute has no other descriptive columns.\n- **Purpose**: Saves space and avoids unnecessary joins for high-cardinality attributes.\n- **Example**: `order_number`, `invoice_number`. You need them in the fact table to group items by order, but creating a separate `Dim_Order` table with just the order number is redundant.\n\n### Summary\n- **Junk**: Combines many small flags into one table.\n- **Degenerate**: Leaves a standalone identifier in the fact table.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Modeling",
+      "Dimensions"
+    ]
+  },
+  {
+    "id": "data-engineering-33",
+    "question": "What is a Conformed Dimension and why is it important?",
+    "answer": "A **Conformed Dimension** is a dimension that has exactly the same meaning and content regardless of which fact table it is joined to.\n\n### Why is it important?\n- **Consistency**: Ensures that a \"Customer\" or \"Date\" means the same thing across the Sales, Marketing, and Finance departments.\n- **Integration**: Allows you to perform drill-across queries (combining data from two different fact tables based on a shared dimension). Without conformed dimensions, you cannot integrate data across the enterprise.\n\n### Examples\n- **Date Dimension**: Standardized across the whole company.\n- **Product Dimension**: Used by both inventory and sales fact tables.\n\n### Rule\nIf two dimension tables share the same natural key but have different attributes, they must be made into a single conformed dimension or at least a strict subset of one another.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Modeling",
+      "Dimensions"
+    ]
+  },
+  {
+    "id": "data-engineering-34",
+    "question": "Explain Big O notation in the context of data processing.",
+    "answer": "Big O notation describes the performance or complexity of an algorithm as the input size grows. In Data Engineering, it helps us understand how pipelines scale with data volume.\n\n### Common Time Complexities\n\n1. **O(1) - Constant Time**:\n   - Time taken is independent of data size.\n   - **Example**: Looking up a value in a hash map or Redis by key.\n\n2. **O(N) - Linear Time**:\n   - Time grows proportionally to data size.\n   - **Example**: Scanning a full table without an index (Full Table Scan).\n\n3. **O(Log N) - Logarithmic Time**:\n   - Time grows slowly as data increases.\n   - **Example**: Finding a record using a B-Tree index in a relational database.\n\n4. **O(N^2) - Quadratic Time**:\n   - Time grows with the square of the data size. Danger zone for big data.\n   - **Example**: Nested loop joins without proper indexes or broadcast mechanisms.\n\n### Why it matters\nA query that works fine on 1,000 rows might crash or take hours on 1,000,000 rows if its complexity is O(N^2). Understanding Big O helps in choosing the right join strategies and indexing.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "Big O"
+    ]
+  },
+  {
+    "id": "data-engineering-35",
+    "question": "How do you optimize slow SQL queries?",
+    "answer": "Query optimization is a core skill for Data Engineers. Here are the main strategies:\n\n### 1. Analyze the Execution Plan\n- Use `EXPLAIN` or `EXPLAIN ANALYZE` to see how the database executes the query.\n- Look for **Full Table Scans** on large tables and high-cost operators.\n\n### 2. Proper Indexing\n- Create indexes on columns used in `WHERE` clauses, `JOIN` conditions, and `ORDER BY` clauses.\n- Avoid over-indexing as it slows down inserts and updates.\n\n### 3. Avoid SELECT *\n- Only select the columns you need. This reduces I/O and network transfer.\n\n### 4. Partitioning\n- Split large tables into smaller physical parts based on a column (e.g., `date`). This allows the database to scan only the relevant partitions (Partition Pruning).\n\n### 5. Join Optimization\n- Join on indexed columns.\n- Filter data *before* joining to reduce the dataset size.\n- Ensure the smaller table is on the correct side of the join depending on the DB engine.\n\n### 6. Avoid Functions in WHERE Clauses\n- Instead of `WHERE YEAR(date_col) = 2023`, use `WHERE date_col >= '2023-01-01' AND date_col <= '2023-12-31'`. The former prevents the database from using an index on `date_col`.",
+    "difficulty": "Medium",
+    "tags": [
+      "SQL",
+      "Optimization"
+    ]
+  },
+  {
+    "id": "data-engineering-36",
+    "question": "What is the difference between a View and a Materialized View?",
+    "answer": "Both are used to save a query as a virtual table, but they operate differently under the hood.\n\n### 1. View (Virtual View)\n- **Concept**: A saved SQL query. It does not store data on disk.\n- **Execution**: Every time you query the view, the database runs the underlying query.\n- **Pros**: Always shows the most up-to-date data. Uses no extra storage.\n- **Cons**: Slow if the underlying query is complex and run frequently.\n\n### 2. Materialized View\n- **Concept**: A saved SQL query whose result is physically stored on disk.\n- **Execution**: When you query it, the database reads the pre-computed results directly.\n- **Pros**: Extremely fast for complex aggregations or joins.\n- **Cons**: Data can become stale. Requires a manual or automatic refresh strategy. Uses storage space.\n\n### Summary\n- **View**: Real-time data, computes on the fly.\n- **Materialized View**: Cached data, pre-computed for speed.",
+    "difficulty": "Easy",
+    "tags": [
+      "SQL",
+      "Views"
+    ]
+  },
+  {
+    "id": "data-engineering-37",
+    "question": "Difference between Data Partitioning and Sharding?",
+    "answer": "Both are techniques to split large datasets to improve performance and manageability, but they happen at different levels.\n\n### 1. Partitioning (Local)\n- **Concept**: Splitting a large table into smaller, more manageable pieces (partitions) within the **same database instance**.\n- **Example**: Partitioning a `Sales` table by `Year`. Data for 2022 and 2023 are stored in separate physical files on the same server.\n- **Purpose**: Improves query performance (by scanning fewer files) and maintenance.\n\n### 2. Sharding (Distributed)\n- **Concept**: Distributing data across **multiple database instances** (servers). Each shard is a standalone database that holds a subset of the data.\n- **Example**: Sharding a user database by `user_id`. Users 1-1000 go to Server A, and 1001-2000 go to Server B.\n- **Purpose**: Horizontal scaling. Handles massive data volumes and request loads that a single server cannot.\n\n### Summary\n- **Partitioning**: Split on the *same* server.\n- **Sharding**: Split across *different* servers.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database",
+      "Architecture",
+      "Scaling"
+    ]
+  },
+  {
+    "id": "data-engineering-38",
+    "question": "What is a Bloom Filter and how is it used in Big Data?",
+    "answer": "A **Bloom Filter** is a space-efficient probabilistic data structure used to test whether an element is a member of a set.\n\n### Key Characteristics\n- **False Positives**: It might tell you an element is in the set when it is not.\n- **False Negatives**: It will never tell you an element is not in the set when it is. (If it says No, it is definitely No).\n- **Space**: Uses very little memory compared to storing the actual elements.\n\n### How it is used in Big Data\n1. **Skipping Files in Data Lakes**: Spark and Parquet use Bloom Filters to quickly check if a row group contains a specific value (e.g., a specific `user_id`) without reading the actual data. If the filter says \"No\", Spark skips reading that entire block.\n2. **Database Lookups**: Cassandra uses Bloom filters to avoid reading from disk if the row key definitely does not exist in the SSTable.\n\n### Summary\nIt is a fast, memory-saving \"gatekeeper\" that says either \"Definitely No\" or \"Maybe Yes\".",
+    "difficulty": "Hard",
+    "tags": [
+      "Algorithms",
+      "Big Data",
+      "Optimization"
+    ]
+  },
+  {
+    "id": "data-engineering-39",
+    "question": "Explain Consistent Hashing and its use in distributed databases.",
+    "answer": "**Consistent Hashing** is a technique used in distributed systems to distribute data across nodes in a way that minimizes data movement when nodes are added or removed.\n\n### The Problem with standard hashing (`hash(key) % N`)\nIf you have `N` nodes and you add a new node (`N+1`), the result of the modulo operation changes for almost all keys. This requires remapping and moving almost all data across the cluster, which is highly disruptive.\n\n### Consistent Hashing Solution\n- Imagine the hash output range as a circle (the \"ring\").\n- Both data keys and nodes are hashed onto this ring.\n- A key is assigned to the first node that appears clockwise from its position on the ring.\n- **Adding/Removing a Node**: Only the keys between the new node and its counter-clockwise neighbor need to be moved. On average, only `Total_Keys / N` keys are moved.\n\n### Use Cases\n- Distributed NoSQL databases like **Cassandra** and **DynamoDB**.\n- Distributed caching systems like **Memcached**.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "data-engineering-40",
+    "question": "Compare Lambda Architecture vs Kappa Architecture.",
+    "answer": "These are two popular architectural patterns for handling big data workloads that involve both batch and real-time processing.\n\n### 1. Lambda Architecture\nMaintains two separate pipelines for processing data: a Batch layer and a Speed (Real-time) layer.\n- **Batch Layer**: Processes all data in large batches. High latency, high accuracy.\n- **Speed Layer**: Processes new data in real-time. Low latency, might be less accurate or missing late-arriving data.\n- **Serving Layer**: Merges results from both layers to answer queries.\n- **Cons**: You have to maintain two separate codebases for batch and streaming (code duplication).\n\n### 2. Kappa Architecture\nRemoves the batch layer and treats everything as a stream.\n- **Concept**: A single streaming pipeline handles both real-time data and historical data (by replaying the stream from a log like Kafka).\n- **Pros**: Single codebase to maintain.\n- **Cons**: Requires a highly capable streaming engine and storage that can replay large volumes of data quickly.\n\n### Architecture Diagram\n\n```mermaid\ngraph TD\n    subgraph Lambda\n        S1[Source] --> BL[Batch Layer]\n        S1 --> SL[Speed Layer]\n        BL --> DW[(Data Warehouse)]\n        SL --> RD[(Redis)]\n        DW --> Serv[Serving Layer]\n        RD --> Serv\n    end\n    \n    subgraph Kappa\n        S2[Source] --> K[Kafka / Stream]\n        K --> SE[Stream Engine]\n        SE --> DL[(Lakehouse / DB)]\n    end\n```",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Lambda",
+      "Kappa"
+    ]
+  },
+  {
+    "id": "data-engineering-41",
+    "question": "What is CDC (Change Data Capture) and how is it used?",
+    "answer": "**CDC (Change Data Capture)** is a set of software design patterns used to determine, track, and capture the data that has changed in a database so that action can be taken using the changed data.\n\n### How it works\nInstead of querying the entire database periodically (which is slow and resource-intensive), CDC listens to the database's transaction log (e.g., Write-Ahead Log in Postgres, Binlog in MySQL). Whenever an insert, update, or delete happens, CDC captures it in real-time.\n\n### Use Cases\n1. **Database Replication**: Keeping a read replica or a data warehouse in sync with the production transactional database with low latency.\n2. **Microservices integration**: Propagating changes from one service's DB to another service.\n3. **Cache invalidation**: Updating Redis or Memcached when data in the main DB changes.\n\n### Popular Tools\n- **Debezium** (open-source, integrates with Kafka).\n- AWS Database Migration Service (DMS).",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "CDC",
+      "Streaming"
+    ]
+  },
+  {
+    "id": "data-engineering-42",
+    "question": "What is a Schema Registry in Kafka and why is it needed?",
+    "answer": "Kafka stores and transports data as raw bytes. It does not know the structure (schema) of the data being sent.\n\n### The Problem\nIf a producer changes the schema of a message (e.g., renames a field) without notifying the consumer, the consumer will fail to parse the message and crash. This is called a \"poison pill\".\n\n### The Solution: Schema Registry\nA **Schema Registry** is a separate service that stores a repository of schemas for your Kafka topics.\n- **Producers**: Before sending data, the producer checks with the registry to ensure the schema is valid and registered. It sends the message with a schema ID.\n- **Consumers**: Use the schema ID to fetch the schema from the registry and deserialize the message correctly.\n\n### Benefits\n- **Schema Evolution**: Supports backward, forward, or full compatibility checks to ensure updates don't break existing consumers.\n- **Payload size**: Messages are smaller because they don't need to carry the full schema, only the schema ID.",
+    "difficulty": "Hard",
+    "tags": [
+      "Kafka",
+      "Streaming",
+      "Governance"
+    ]
+  },
+  {
+    "id": "data-engineering-43",
+    "question": "Explain Spark Adaptive Query Execution (AQE).",
+    "answer": "**Adaptive Query Execution (AQE)** is an optimization feature introduced in Spark 3.0 that re-optimizes the query execution plan at runtime based on the statistics of the data being processed.\n\nTraditionally, Spark creates an execution plan before running the query (static optimization). AQE makes adjustments *during* execution.\n\n### Three Main Features of AQE\n\n1. **Dynamically Coalescing Shuffle Partitions**:\n   - If Spark notices that post-shuffle data is small, it combines small partitions into larger ones to avoid the overhead of running too many small tasks.\n\n2. **Dynamically Switching Join Strategies**:\n   - If after filtering data, one side of a join becomes small enough to fit in memory, AQE converts a Sort-Merge Join into a much faster Broadcast Hash Join.\n\n3. **Dynamically Handling Data Skew**:\n   - If AQE detects that some partitions are significantly larger than others, it splits those large partitions into smaller ones to balance the workload across tasks.\n\n### How to enable it?\nSet `spark.sql.adaptive.enabled = true` (It is enabled by default in Spark 3.2+).",
+    "difficulty": "Hard",
+    "tags": [
+      "Spark",
+      "Optimization",
+      "Advanced"
+    ]
+  },
+  {
+    "id": "data-engineering-44",
+    "question": "Compare DAG in Apache Airflow vs DAG in Apache Spark.",
+    "answer": "Both systems use the concept of a Directed Acyclic Graph (DAG), but they use it at different levels of abstraction.\n\n### 1. Airflow DAG (Macro Level)\n- **Concept**: A DAG of **workflows and tasks**.\n- **Nodes**: High-level operators (e.g., Python scripts, SQL queries, Spark jobs).\n- **Control**: Scheduled by time or external triggers.\n- **Granularity**: Coarse-grained. One task might process millions of rows or run a whole Spark job.\n\n### 2. Spark DAG (Micro Level)\n- **Concept**: A DAG of **data transformations** within a single application.\n- **Nodes**: RDD transformations (e.g., `map`, `filter`, `reduceByKey`).\n- **Control**: Triggered when an \"action\" (like `collect()` or `save()`) is called.\n- **Granularity**: Fine-grained. Operates on individual data partitions and rows.\n\n### Summary\nYou often use an **Airflow DAG** to trigger a **Spark job**, which in turn creates its own **Spark DAG** to process the data.",
+    "difficulty": "Medium",
+    "tags": [
+      "Airflow",
+      "Spark",
+      "DAG"
+    ]
+  },
+  {
+    "id": "data-engineering-45",
+    "question": "Data Governance vs Data Management?",
+    "answer": "These two terms are related but refer to different aspects of handling data in an organization.\n\n### 1. Data Governance (The Rules)\n- **Concept**: The strategy, policies, and standards that define who has access to what data, and how that data can be used. It answers the \"What\" and the \"Who\".\n- **Focus**: Security, compliance (GDPR), data quality, and data ownership.\n- **Analogy**: The laws and regulations of a country.\n\n### 2. Data Management (The Execution)\n- **Concept**: The actual implementation and operations to collect, store, and process data according to governance rules. It answers the \"How\".\n- **Focus**: Database administration, ETL pipeline building, storage optimization.\n- **Analogy**: The infrastructure and police enforcing the laws.\n\n### Summary\nGovernance creates the rules; Management follows them.",
+    "difficulty": "Easy",
+    "tags": [
+      "Governance",
+      "Management"
+    ]
+  },
+  {
+    "id": "data-engineering-46",
+    "question": "What is a Data Catalog and why is it used?",
+    "answer": "A **Data Catalog** is a organized inventory of data assets in the organization. It uses metadata to help data professionals collect, organize, access, and enrich metadata to support data discovery and governance.\n\n### Key Features\n1. **Search and Discovery**: Allows users to search for datasets using keywords (e.g., \"customer sales\").\n2. **Metadata Storage**: Stores information about tables (schemas, columns, types, owners).\n3. **Data Lineage**: Shows how data moves from source to target (as discussed in Q24).\n4. **Data Profiling**: Shows statistics about the data (e.g., min, max, null counts).\n\n### Popular Tools\n- Amundsen (Open-source by Lyft).\n- DataHub (Open-source by LinkedIn).\n- Apache Atlas.\n- Commercial: Collibra, Alation.",
+    "difficulty": "Easy",
+    "tags": [
+      "Governance",
+      "Data Catalog"
+    ]
+  },
+  {
+    "id": "data-engineering-47",
+    "question": "Explain the concept of Data Mesh.",
+    "answer": "**Data Mesh** is a modern sociotechnical paradigm for data architecture, proposed by Zhamak Dehghani. It shifts from a centralized data architecture (monolithic data lake/warehouse) to a decentralized, domain-driven architecture.\n\n### The 4 Core Principles of Data Mesh\n\n1. **Domain-oriented decentralized data ownership and architecture**:\n   - Instead of one central data team, domain teams (like Sales, Marketing) own and manage their own data pipelines.\n\n2. **Data as a product**:\n   - Domain teams are responsible for treating their data as a product and serving it to other teams with high quality and documentation.\n\n3. **Self-serve data infrastructure as a platform**:\n   - A central team provides the tools and infrastructure (like Spark, Snowflake, Kafka) so domain teams can easily build their data products.\n\n4. **Federated computational governance**:\n   - Global rules and standards are enforced automatically across all domains to ensure interoperability.\n\n### Why use it?\nTo solve the bottleneck of a single, overloaded central data team in large organizations.",
+    "difficulty": "Hard",
+    "tags": [
+      "Architecture",
+      "Data Mesh"
+    ]
+  },
+  {
+    "id": "data-engineering-48",
+    "question": "What is Idempotency in Data Pipelines and why is it important?",
+    "answer": "**Idempotency** is the property of certain operations in mathematics and computer science whereby they can be applied multiple times without changing the result beyond the initial application.\n\nIn Data Engineering, a pipeline is idempotent if running it multiple times with the same input data produces the exact same output in the target system.\n\n### Why is it important?\n1. **Fault Tolerance**: If a pipeline fails halfway, you can safely restart it without worrying about creating duplicate records.\n2. **Backfilling**: You can re-run historical data safely without duplicating existing records.\n\n### How to achieve it?\n- **In SQL**: Use `INSERT OVERWRITE` instead of `INSERT INTO`. Or use `UPSERT` (Update if exists, Insert if not) based on a primary key.\n- **In File Systems**: Overwrite the target directory with the new data instead of appending to it.",
+    "difficulty": "Medium",
+    "tags": [
+      "Pipelines",
+      "Idempotency"
+    ]
+  },
+  {
+    "id": "data-engineering-49",
+    "question": "Normalization vs Denormalization?",
+    "answer": "These are two database design techniques.\n\n### 1. Normalization\n- **Concept**: The process of organizing data to minimize redundancy by splitting large tables into smaller tables and defining relationships between them.\n- **Target**: OLTP (Transactional) systems.\n- **Pros**: Saves storage space, ensures data integrity (update in one place), fast inserts/updates.\n- **Cons**: Slow read performance for complex queries because many joins are required.\n\n### 2. Denormalization\n- **Concept**: The process of adding redundant data to a database to optimize read performance.\n- **Target**: OLAP (Analytical) systems like Data Warehouses.\n- **Pros**: Fast read queries because fewer joins are required.\n- **Cons**: Uses more storage, requires care during updates to maintain consistency.\n\n### Summary\n- **Normalize** for writing fast.\n- **Denormalize** for reading fast.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database",
+      "Modeling"
+    ]
+  },
+  {
+    "id": "data-engineering-50",
+    "question": "Explain Primary Key, Foreign Key, and Composite Key.",
+    "answer": "These are fundamental constraints in relational database design.\n\n### 1. Primary Key (PK)\n- A column (or a set of columns) that uniquely identifies each row in a table.\n- Cannot contain `NULL` values.\n- Only one primary key per table.\n- **Example**: `employee_id` in an `Employees` table.\n\n### 2. Foreign Key (FK)\n- A column that creates a link between two tables. It points to the Primary Key of another table.\n- Enforces referential integrity (cannot add a foreign key value that doesn't exist in the referenced table).\n- **Example**: `department_id` in the `Employees` table pointing to `department_id` in the `Departments` table.\n\n### 3. Composite Key\n- A primary key that consists of two or more columns to uniquely identify a row.\n- Used when a single column is not enough to ensure uniqueness.\n- **Example**: In a `Project_Assignments` table, the combination of `employee_id` and `project_id` forms the composite primary key.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database",
+      "SQL"
+    ]
+  },
+  {
+    "id": "data-engineering-51",
+    "question": "What is a Window Function in SQL? Give an example.",
+    "answer": "A **Window Function** performs a calculation across a set of table rows that are somehow related to the current row. Unlike normal aggregate functions, window functions do not group rows into a single output row; the rows retain their separate identities.\n\n### Key Syntax\n```sql\nFUNCTION_NAME() OVER (\n    PARTITION BY column_name\n    ORDER BY column_name\n)\n```\n- **PARTITION BY**: Divides rows into groups or partitions (like `GROUP BY`).\n- **ORDER BY**: Specifies the order of rows within the partition.\n\n### Example\nSuppose we want to find the running total of sales for each employee.\n\n```sql\nSELECT \n    employee_id,\n    sale_date,\n    sale_amount,\n    SUM(sale_amount) OVER (PARTITION BY employee_id ORDER BY sale_date) AS running_total\nFROM sales;\n```\n\n### Common Window Functions\n- **Aggregate**: `SUM()`, `AVG()`, `COUNT()`.\n- **Ranking**: `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`.\n- **Value**: `LEAD()` (get next row value), `LAG()` (get previous row value).",
+    "difficulty": "Medium",
+    "tags": [
+      "SQL",
+      "Window Functions"
+    ]
+  },
+  {
+    "id": "data-engineering-52",
+    "question": "Explain the difference between INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN.",
+    "answer": "Joins combine rows from two or more tables based on a related column.\n\nAssume Table A (Left) and Table B (Right).\n\n### 1. INNER JOIN\nReturns records that have matching values in both tables.\n- **Result**: Only the intersection.\n\n### 2. LEFT (OUTER) JOIN\nReturns all records from the left table, and the matched records from the right table. If no match, right side results are `NULL`.\n- **Result**: All of Table A + matching parts of Table B.\n\n### 3. RIGHT (OUTER) JOIN\nReturns all records from the right table, and the matched records from the left table. If no match, left side results are `NULL`.\n- **Result**: All of Table B + matching parts of Table A.\n\n### 4. FULL (OUTER) JOIN\nReturns all records when there is a match in either left or right table.\n- **Result**: Everything from both tables, filled with `NULL` where there is no match.\n\n### Visual Guide\n\n```mermaid\ngraph TD\n    subgraph INNER JOIN\n        direction LR\n        A1((A)) --- B1((B))\n        style A1 fill:#3b82f6,color:#fff\n        style B1 fill:#3b82f6,color:#fff\n    end\n    \n    subgraph LEFT JOIN\n        direction LR\n        A2((A)) --- B2((B))\n        style A2 fill:#10b981,color:#fff\n        style B2 fill:#fff,color:#000\n    end\n```",
+    "difficulty": "Easy",
+    "tags": [
+      "SQL",
+      "Joins"
+    ]
+  },
+  {
+    "id": "data-engineering-53",
+    "question": "What is a subquery and a CTE (Common Table Expression)? Compare them.",
+    "answer": "Both are used to write complex queries by breaking them down, but they differ in readability and reuse.\n\n### 1. Subquery\nA query nested inside another query.\n- **Example**:\n  ```sql\n  SELECT name FROM employees \n  WHERE department_id IN (SELECT id FROM departments WHERE region = 'US');\n  ```\n- **Pros**: Good for simple filters.\n- **Cons**: Can become hard to read if deeply nested. Cannot be referenced multiple times easily.\n\n### 2. CTE (Common Table Expression)\nA temporary result set defined using the `WITH` clause.\n- **Example**:\n  ```sql\n  WITH US_Depts AS (\n      SELECT id FROM departments WHERE region = 'US'\n  )\n  SELECT name FROM employees \n  WHERE department_id IN (SELECT id FROM US_Depts);\n  ```\n- **Pros**: Highly readable, can be referenced multiple times in the main query, supports recursion.\n- **Cons**: Performance is usually the same as subqueries (depends on the DB optimizer).\n\n### Summary\n- **Subquery**: Inline, good for simple logic.\n- **CTE**: Defined at the top, excellent for readability and complex queries.",
+    "difficulty": "Easy",
+    "tags": [
+      "SQL",
+      "Subquery",
+      "CTE"
+    ]
+  },
+  {
+    "id": "data-engineering-54",
+    "question": "Explain how Database Indexing works using B-Trees.",
+    "answer": "Most relational databases use a **B-Tree (Balanced Tree)** structure for indexing.\n\n### How a B-Tree works\nInstead of scanning the whole table row by row (O(N)), a B-Tree organizes data in a tree structure where nodes contain keys and pointers to child nodes or data rows.\n- **Root Node**: The starting point.\n- **Internal Nodes**: Guide the search to the correct leaf node.\n- **Leaf Nodes**: Contain the actual keys and pointers to the row on disk.\n\n### Search Process\nTo find a key (e.g., `id = 5`):\n1. Start at the root.\n2. If 5 is less than the root key, go left. If greater, go right.\n3. Repeat at the next node until you reach the leaf node.\n4. This takes **O(Log N)** time, which is extremely fast.\n\n### Why is it used?\n- Keeps data sorted.\n- Allows fast lookups, range queries, and sorting.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database",
+      "Indexing",
+      "B-Tree"
+    ]
+  },
+  {
+    "id": "data-engineering-55",
+    "question": "Difference between Clustered and Non-Clustered Indexes?",
+    "answer": "Indexes improve query performance, but they are stored differently.\n\n### 1. Clustered Index\n- **Concept**: Defines the physical order in which data is stored on disk.\n- **Number**: Only **one** per table (because you can only sort the physical rows in one way).\n- **Storage**: The leaf nodes of a clustered index contain the actual data rows.\n- **Default**: Usually the Primary Key automatically creates a clustered index.\n\n### 2. Non-Clustered Index\n- **Concept**: A separate structure from the data rows. It contains the indexed columns and a pointer (bookmark) to the actual data row.\n- **Number**: Can have **multiple** per table.\n- **Storage**: The leaf nodes contain pointers to the data rows, not the data itself.\n- **Analogy**: The index at the back of a book. It points you to the page where the content is.\n\n### Summary\n- **Clustered**: The index *is* the data.\n- **Non-Clustered**: The index points to the data.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database",
+      "Indexing"
+    ]
+  },
+  {
+    "id": "data-engineering-56",
+    "question": "What is Data Quality and how do you measure it?",
+    "answer": "**Data Quality** measures how fit a dataset is to serve its specific purpose in business operations or decision-making.\n\n### The 6 Dimensions of Data Quality\n\n1. **Completeness**: Is all necessary data present? (e.g., No missing values in critical columns like `email`).\n2. **Accuracy**: Is the data correct? (e.g., Is the date of birth a valid date in the past?).\n3. **Consistency**: Does the data match across different systems? (e.g., A customer's address should be the same in Sales and Shipping).\n4. **Timeliness**: Is the data available when needed? (e.g., Daily sales reports should be ready by 8 AM).\n5. **Validity**: Does the data follow the defined format or rules? (e.g., Phone numbers should contain only digits).\n6. **Uniqueness**: Are there duplicate records?\n\n### How to measure it?\n- Use tools like **Great Expectations**, **Soda**, or custom SQL scripts to run checks on data before and after ETL processes.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Quality",
+      "Governance"
+    ]
+  },
+  {
+    "id": "data-engineering-57",
+    "question": "Explain the concept of Data Profiling.",
+    "answer": "**Data Profiling** is the process of examining data available in an existing data source and collecting statistics or informative summaries about that data.\n\n### What do you look for?\n1. **Frequencies**: How often does a specific value appear?\n2. **Null counts**: How many missing values are in a column?\n3. **Value distributions**: Min, Max, Average, Median, Standard Deviation.\n4. **Data types**: Are there mixed types in a column (e.g., strings in an integer column)?\n5. **Patterns**: Do values follow expected patterns (e.g., regex for emails)?\n\n### Why do it?\n- To understand the quality of data before building a pipeline.\n- To discover unknown relationships between tables.\n- To identify edge cases that might break your code.",
+    "difficulty": "Easy",
+    "tags": [
+      "Data Profiling",
+      "Governance"
+    ]
+  },
+  {
+    "id": "data-engineering-58",
+    "question": "What is a Deadlock in databases and how is it resolved?",
+    "answer": "A **Deadlock** is a situation where two or more transactions are waiting for each other to release locks, causing both to be stuck indefinitely.\n\n### Example\n1. Transaction A locks Row 1.\n2. Transaction B locks Row 2.\n3. Transaction A tries to lock Row 2 (waits for B).\n4. Transaction B tries to lock Row 1 (waits for A).\n- **Result**: Neither can proceed.\n\n### How databases resolve it\nMost modern relational databases have a **Deadlock Detector**.\n1. It automatically detects the circular wait.\n2. It chooses one transaction as the \"victim\" and aborts it (rolls it back).\n3. This releases its locks, allowing the other transaction to complete.\n4. The application must be programmed to handle the aborted transaction and retry it.\n\n### How to prevent it?\n- Access tables in the same order in all transactions.\n- Keep transactions short and avoid user interaction inside them.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database",
+      "Transactions",
+      "Deadlock"
+    ]
+  },
+  {
+    "id": "data-engineering-59",
+    "question": "Explain Optimistic vs Pessimistic Concurrency Control.",
+    "answer": "How databases handle concurrent access to the same data without conflicts.\n\n### 1. Pessimistic Concurrency Control\n- **Concept**: Assumes conflicts will happen. It locks data when a transaction starts reading or writing it.\n- **How**: Using locks (Read locks, Write locks).\n- **Pros**: Safe, guarantees consistency.\n- **Cons**: Can cause deadlocks and reduces concurrency (other transactions must wait).\n- **Best for**: High conflict environments (e.g., financial systems).\n\n### 2. Optimistic Concurrency Control (OCC)\n- **Concept**: Assumes conflicts are rare. It does not lock data during reads or writes.\n- **How**: When committing, it checks if another transaction has modified the data in the meantime (using a version number or timestamp). If yes, the transaction fails and must be retried.\n- **Pros**: High concurrency, no deadlocks.\n- **Cons**: High overhead if conflicts actually happen often (many retries).\n- **Best for**: Low conflict environments (e.g., web applications).",
+    "difficulty": "Hard",
+    "tags": [
+      "Database",
+      "Concurrency"
+    ]
+  },
+  {
+    "id": "data-engineering-60",
+    "question": "What are Transaction Isolation Levels in databases?",
+    "answer": "Isolation levels define how transaction integrity is visible to other transactions. They prevent specific phenomena:\n- **Dirty Read**: Reading uncommitted data.\n- **Non-Repeatable Read**: Reading the same row twice and getting different data.\n- **Phantom Read**: Running a query twice and getting different sets of rows.\n\n### The 4 Standard Isolation Levels\n\n1. **Read Uncommitted**:\n   - Lowest level. Allows dirty reads.\n   - **Pros**: Fast.\n   - **Cons**: Dangerous.\n\n2. **Read Committed**:\n   - Only reads committed data. Prevents dirty reads.\n   - Default for many DBs (like Postgres).\n\n3. **Repeatable Read**:\n   - Ensures that if a transaction reads a row, it will see the same data if it reads it again. Prevents non-repeatable reads.\n   - Default for MySQL (InnoDB).\n\n4. **Serializable**:\n   - Highest level. Transactions are executed as if they were running sequentially one after the other. Prevents all phenomena.\n   - **Cons**: Slowest, causes many serialization failures.",
+    "difficulty": "Hard",
+    "tags": [
+      "Database",
+      "Transactions",
+      "Isolation Levels"
+    ]
+  },
+  {
+    "id": "data-engineering-61",
+    "question": "What is the difference between a Data Warehouse and a Data Mart?",
+    "answer": "Both are used for storing data for analysis, but they differ in scope and audience.\n\n### 1. Data Warehouse (DW)\n- **Concept**: A centralized repository that integrates data from multiple disparate sources across the entire enterprise.\n- **Scope**: Enterprise-wide.\n- **Data**: Detailed and summarized data.\n- **Design**: Usually follows Inmon (normalized) or Kimball (dimensional) methodology.\n- **Audience**: The entire organization.\n\n### 2. Data Mart\n- **Concept**: A subset of a Data Warehouse, focused on a specific business line or department (e.g., Sales, Finance, Marketing).\n- **Scope**: Department-specific.\n- **Data**: Summarized and tailored for specific use cases.\n- **Design**: Usually highly de-normalized (star schema).\n- **Audience**: Specific teams or departments.\n\n### Summary\nA Data Mart is a \"mini data warehouse\" tailored for a specific team, while a Data Warehouse serves the whole company.",
+    "difficulty": "Easy",
+    "tags": [
+      "Data Modeling",
+      "Warehousing"
+    ]
+  },
+  {
+    "id": "data-engineering-62",
+    "question": "Compare Star Schema vs Snowflake Schema.",
+    "answer": "These are two ways to organize tables in a dimensional model.\n\n### 1. Star Schema\n- **Concept**: A central fact table surrounded by dimension tables. Dimension tables are **not** normalized.\n- **Structure**: Simple. Queries require fewer joins.\n- **Pros**: Fast query performance, easy for users to understand.\n- **Cons**: Data redundancy in dimensions (e.g., repeating city names for every customer in that city).\n\n### 2. Snowflake Schema\n- **Concept**: An extension of the Star Schema where dimension tables are normalized (split into multiple related tables).\n- **Structure**: Complex. Looks like a snowflake.\n- **Pros**: Saves storage space (less redundancy), easier to maintain data integrity in dimensions.\n- **Cons**: Slower query performance due to more joins.\n\n### Summary\n- **Star Schema**: Denormalized dimensions. Fast reads.\n- **Snowflake Schema**: Normalized dimensions. Saves space.",
+    "difficulty": "Easy",
+    "tags": [
+      "Data Modeling",
+      "Schema"
+    ]
+  },
+  {
+    "id": "data-engineering-63",
+    "question": "Explain the difference between ETL and ELT.",
+    "answer": "These are the two main patterns for moving data from source systems to a data warehouse.\n\n### 1. ETL (Extract, Transform, Load)\n- **Process**:\n  1. **Extract** data from sources.\n  2. **Transform** data (clean, aggregate, join) in a separate processing area (like Spark or Informatica).\n  3. **Load** data into the target Data Warehouse.\n- **Target**: Traditional on-premise data warehouses where storage and compute are expensive.\n- **Pros**: Only clean, transformed data enters the warehouse. Saves warehouse storage.\n- **Cons**: Slower to implement; any change in transformation requires re-running the whole pipeline.\n\n### 2. ELT (Extract, Load, Transform)\n- **Process**:\n  1. **Extract** data from sources.\n  2. **Load** data directly into the target Data Warehouse or Data Lake in its raw form.\n  3. **Transform** data using the compute power of the Data Warehouse (using SQL, e.g., via dbt).\n- **Target**: Modern Cloud Data Warehouses (Snowflake, BigQuery) where storage is cheap and compute is highly scalable.\n- **Pros**: Fast loading, high flexibility (you can change transformations without reloading data).\n- **Cons**: Requires powerful warehouse compute; raw data takes up storage.\n\n### Summary\n- **ETL**: Transform *before* loading.\n- **ELT**: Transform *after* loading (Modern approach).",
+    "difficulty": "Medium",
+    "tags": [
+      "Pipelines",
+      "ETL",
+      "ELT"
+    ]
+  },
+  {
+    "id": "data-engineering-64",
+    "question": "What is a Slowly Changing Dimension (SCD)?",
+    "answer": "A **Slowly Changing Dimension (SCD)** is a dimension table that contains data that changes slowly over time, rather than changing on a regular schedule.\n\n### The Problem\nSuppose a customer lives in New York but moves to California. How do we handle this in the `Customer` dimension table?\n- If we just overwrite the address, historical sales in New York will now look like they happened in California.\n- If we don't handle it, we lose data accuracy.\n\n### Solution\nSCD techniques define how to handle these changes to preserve history or update data based on business needs.\n\nCommon types are Type 1, Type 2, and Type 3 (detailed in the next question).",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Modeling",
+      "SCD"
+    ]
+  },
+  {
+    "id": "data-engineering-65",
+    "question": "Explain SCD Type 1, Type 2, and Type 3.",
+    "answer": "These are the three most common ways to handle slowly changing dimensions.\n\n### 1. SCD Type 1 (Overwrite)\n- **Action**: Overwrite the old value with the new value.\n- **History**: No history is kept.\n- **Use Case**: Correcting errors (e.g., fixing a typo in a name).\n- **Example**: Changing `City` from \"NY\" to \"CA\". Old sales will now show \"CA\".\n\n### 2. SCD Type 2 (Add a New Row)\n- **Action**: Add a new row for the new value and mark the old row as inactive (using effective dates or an `is_current` flag).\n- **History**: Full history is preserved.\n- **Use Case**: Tracking changes over time (e.g., customer moves). This is the most common type.\n- **Example**:\n  - Row 1: Customer A, City: NY, Active: False (2020-2022)\n  - Row 2: Customer A, City: CA, Active: True (2022-Present)\n\n### 3. SCD Type 3 (Add a New Column)\n- **Action**: Add a column to store the previous value.\n- **History**: Limited history (only the current and previous value).\n- **Use Case**: When you only care about the immediate past change.\n- **Example**: Table has `Current_City` and `Previous_City` columns.\n\n### Summary\n- **Type 1**: No history.\n- **Type 2**: Full history (New row).\n- **Type 3**: Limited history (New column).",
+    "difficulty": "Hard",
+    "tags": [
+      "Data Modeling",
+      "SCD"
+    ]
+  },
+  {
+    "id": "data-engineering-66",
+    "question": "What is a Partitioned Table in BigQuery/Hive?",
+    "answer": "A **Partitioned Table** is a table that is divided into segments, called partitions, that make it easier to manage and query your data.\n\n### How it works\nBy dividing a large table into smaller partitions, you improve query performance and reduce costs by reducing the number of bytes read by a query.\n\n### Common Partitioning Strategies\n1. **Time-unit column**: Partition by a `DATE` or `TIMESTAMP` column (e.g., partition by day, month, or year).\n2. **Ingestion time**: Partition based on when the data was loaded into the database.\n3. **Integer range**: Partition by an integer column (e.g., `customer_id` ranges).\n\n### Example in BigQuery\nIf you partition a table by `created_date` and run:\n```sql\nSELECT * FROM my_table WHERE created_date = '2023-01-01';\n```\nBigQuery only scans the data in the partition for `2023-01-01`, ignoring all other days. This saves money and time.\n\n### Rule of Thumb\nUse partitioning on columns that are frequently used in `WHERE` filters.",
+    "difficulty": "Easy",
+    "tags": [
+      "BigQuery",
+      "Hive",
+      "Partitioning"
+    ]
+  },
+  {
+    "id": "data-engineering-67",
+    "question": "What is Clustering in BigQuery and how does it differ from Partitioning?",
+    "answer": "Both Partitioning and Clustering are used to organize data in BigQuery for performance and cost reduction, but they work differently.\n\n### 1. Partitioning\n- **Concept**: Divides the table into physical segments based on a column (usually a date).\n- **Limits**: Maximum of 4000 partitions per table in BigQuery.\n- **Best for**: Columns with low cardinality or time-series data.\n\n### 2. Clustering\n- **Concept**: Sorts the data within the table (or within each partition) based on the contents of one or more columns.\n- **How**: Co-locates rows with similar values in the same storage blocks.\n- **Limits**: Can cluster by up to 4 columns. No limit on unique values.\n- **Best for**: Columns with high cardinality (e.g., `user_id`, `product_id`) used in filters or aggregations.\n\n### Can you use both?\n**Yes!** The best practice for large tables in BigQuery is to **Partition by Date** and then **Cluster by ID** or high-cardinality columns.\n\n### Summary\n- **Partitioning**: Splits data into separate folders/files.\n- **Clustering**: Sorts data within those folders/files.",
+    "difficulty": "Medium",
+    "tags": [
+      "BigQuery",
+      "Optimization"
+    ]
+  },
+  {
+    "id": "data-engineering-68",
+    "question": "Explain the concept of MapReduce.",
+    "answer": "**MapReduce** is a programming model and an associated implementation for processing and generating big data sets with a parallel, distributed algorithm on a cluster.\n\nIt was the foundation of the original Hadoop ecosystem.\n\n### The Two Steps\n\n1. **Map**:\n   - Takes a set of data and converts it into another set of data, where individual elements are broken down into tuples (key/value pairs).\n   - **Example**: Counting words in a document. `(\"hello\", 1), (\"world\", 1)`.\n\n2. **Reduce**:\n   - Takes the output from a map as an input and combines those data tuples into a smaller set of tuples.\n   - **Example**: Summing up the counts. `(\"hello\", 2), (\"world\", 5)`.\n\n### Shuffle and Sort (The hidden step)\nBetween Map and Reduce, data is transferred across nodes (Shuffled) and sorted so that all values for the same key go to the same reducer.\n\n### Legacy Status\nWhile understanding MapReduce is important for foundational knowledge, modern systems like **Spark** have largely replaced it because they process data in-memory rather than writing intermediate results to disk, making them 100x faster.",
+    "difficulty": "Medium",
+    "tags": [
+      "Algorithms",
+      "MapReduce",
+      "Hadoop"
+    ]
+  },
+  {
+    "id": "data-engineering-69",
+    "question": "What is Hadoop HDFS and how does it work?",
+    "answer": "**HDFS (Hadoop Distributed File System)** is the primary storage system used by Hadoop applications. It is designed to store massive datasets reliably and stream those datasets at high bandwidth to user applications.\n\n### Key Concepts\n\n1. **Write Once, Read Many**: Optimized for batch processing rather than interactive use.\n2. **Block-Structured**: Files are split into large blocks (typically 128MB or 256MB) and distributed across nodes.\n3. **Replication**: Each block is replicated (usually 3 times) across different nodes to ensure fault tolerance. If one node fails, data is not lost.\n\n### Architecture\n- **NameNode**: The master node. It manages the filesystem metadata (where files are located) and directs traffic.\n- **DataNodes**: The worker nodes. They store the actual data blocks and perform read/write operations directed by the NameNode.\n\n### Modern Context\nIn cloud environments, HDFS is often replaced by object stores like **Amazon S3** or **Google Cloud Storage**, which separate compute from storage and are cheaper to maintain.",
+    "difficulty": "Medium",
+    "tags": [
+      "Hadoop",
+      "HDFS",
+      "Storage"
+    ]
+  },
+  {
+    "id": "data-engineering-70",
+    "question": "Compare Apache Hive vs Apache Spark SQL.",
+    "answer": "Both are used to query large datasets using SQL in a big data environment, but they have different execution engines.\n\n### 1. Apache Hive\n- **Execution Engine**: Traditionally uses MapReduce (or Tez/Spark in newer versions).\n- **Processing**: Disk-based. It writes intermediate results to disk.\n- **Latency**: High latency. Good for heavy, long-running batch jobs where memory is limited.\n- **Pros**: Can handle datasets larger than the cluster's memory easily.\n\n### 2. Spark SQL\n- **Execution Engine**: Spark (In-memory processing).\n- **Processing**: Tries to keep data in memory as much as possible.\n- **Latency**: Low latency. Much faster than Hive for interactive queries and iterative processing.\n- **Pros**: 10x to 100x faster than traditional Hive. Integrates with Spark's ML and streaming libraries.\n\n### Summary\n- **Hive**: Older, disk-based, great for massive batch jobs.\n- **Spark SQL**: Modern, memory-based, fast for interactive and batch processing.",
+    "difficulty": "Medium",
+    "tags": [
+      "SQL",
+      "Hive",
+      "Spark"
+    ]
+  },
+  {
+    "id": "data-engineering-71",
+    "question": "What is Presto (Trino) and when should you use it?",
+    "answer": "**Presto** (now split into Presto and **Trino**) is an open-source distributed SQL query engine designed for running interactive analytic queries against data sources of all sizes ranging from gigabytes to petabytes.\n\n### Key Characteristics\n- **Query Engine Only**: Presto does not store data. It queries data where it lives (HDFS, S3, MySQL, Cassandra, Kafka) without needing to move it.\n- **In-Memory**: Processes data in memory, making it very fast.\n- **Federated Queries**: You can join data from a table in Hive with a table in PostgreSQL in a single SQL query.\n\n### When to use?\n- Interactive ad-hoc analysis by data scientists and analysts.\n- Queries that need to span multiple different databases (Federation).\n- When you want fast SQL on top of a Data Lake without moving data into a warehouse.\n\n### Presto vs Spark\n- **Presto** is optimized for interactive SQL queries (low latency).\n- **Spark** is a general-purpose cluster computing framework better suited for complex ETL and machine learning.",
+    "difficulty": "Medium",
+    "tags": [
+      "SQL",
+      "Query Engine",
+      "Presto"
+    ]
+  },
+  {
+    "id": "data-engineering-72",
+    "question": "What is dbt (data build tool) and why is it popular?",
+    "answer": "**dbt (data build tool)** is a development framework that combines modular SQL with software engineering best practices to make data transformation reliable and fast.\n\nIt is the 'T' in ELT (Extract, Load, Transform).\n\n### Why is it popular?\n1. **SQL-based**: Anyone who knows SQL can use dbt to build production-grade pipelines.\n2. **Version Control**: dbt code is just SQL files and YAML, making it easy to use with Git.\n3. **Testing**: You can write tests in YAML to ensure data quality (e.g., test that a column is unique or not null).\n4. **Documentation**: Automatically generates documentation and data lineage graphs from your code.\n5. **DRY (Don't Repeat Yourself)**: Uses Jinja templating to allow macros and re-usable code blocks.\n\n### How it works\nYou write `SELECT` statements. dbt handles turning those statements into tables and views in your data warehouse.",
+    "difficulty": "Easy",
+    "tags": [
+      "ETL",
+      "ELT",
+      "dbt"
+    ]
+  },
+  {
+    "id": "data-engineering-73",
+    "question": "What is a Data Lakehouse?",
+    "answer": "A **Data Lakehouse** is a new, open data management architecture that combines the best features of data lakes and data warehouses.\n\n### The Problem it Solves\n- **Data Lakes** are great for storing massive amounts of raw data cheaply (S3, GCS), but they lack ACID transactions and good SQL performance.\n- **Data Warehouses** are great for fast SQL and ACID transactions, but they are expensive and struggle with unstructured data.\n\n### The Lakehouse Solution\nIt implements data warehouse-like structures and data management features directly on top of the cheap storage used for data lakes.\n\n### Key Features\n- **ACID Transactions**: Ensures data consistency during concurrent reads and writes.\n- **Schema Enforcement**: Prevents bad data from corrupting the lake.\n- **BI Support**: Fast enough for business intelligence tools to query directly.\n\n### Enabling Technologies\nOpen-source table formats like **Delta Lake**, **Apache Iceberg**, and **Apache Hudi** make Lakehouses possible.",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Lakehouse"
+    ]
+  },
+  {
+    "id": "data-engineering-74",
+    "question": "Compare Delta Lake vs Apache Iceberg vs Apache Hudi.",
+    "answer": "These are the three major open-source table formats that enable the Data Lakehouse architecture. They all provide ACID transactions, time travel, and schema evolution on top of object storage.\n\n### 1. Delta Lake\n- **Backed by**: Databricks.\n- **Best for**: Spark-heavy environments. It is tightly integrated with Apache Spark.\n- **Pros**: Very fast, mature, great support for Spark.\n- **Cons**: Historically less open than others (though now fully open source).\n\n### 2. Apache Iceberg\n- **Backed by**: Netflix, Apple, Snowflake.\n- **Best for**: Multi-engine environments (Spark, Trino, Flink, Snowflake). It separates the physical data from the table metadata very cleanly.\n- **Pros**: Excellent engine agnostic design, great for hidden partitioning.\n- **Cons**: Slower adoption in some legacy systems compared to Delta.\n\n### 3. Apache Hudi\n- **Backed by**: Uber.\n- **Best for**: Streaming and fast upserts/deletes.\n- **Pros**: Great for incremental processing and low-latency streaming ingestion.\n- **Cons**: Higher complexity to set up and tune.\n\n### Summary\n- Use **Delta** if you are all-in on Spark/Databricks.\n- Use **Iceberg** if you use many different query engines.\n- Use **Hudi** if you need fast, streaming upserts.",
+    "difficulty": "Hard",
+    "tags": [
+      "Lakehouse",
+      "Storage Formats"
+    ]
+  },
+  {
+    "id": "data-engineering-75",
+    "question": "What is ACID compliance in databases?",
+    "answer": "ACID is a set of properties that guarantee database transactions are processed reliably.\n\n### A - Atomicity (\"All or Nothing\")\nA transaction is treated as a single unit. Either all of its operations succeed, or none of them do. If one part fails, the whole transaction is rolled back.\n\n### C - Consistency\nA transaction must take the database from one valid state to another, maintaining all predefined rules, constraints, and triggers.\n\n### I - Isolation\nConcurrent execution of transactions brings the database to a state that would be obtained if transactions were executed sequentially. One transaction cannot see the intermediate state of another.\n\n### D - Durability\nOnce a transaction has been committed, it will remain committed even in the case of a system failure (e.g., power outage). The data is written to non-volatile memory (disk).\n\n### Importance\nCrucial for financial systems and applications where data corruption cannot be tolerated.",
+    "difficulty": "Easy",
+    "tags": [
+      "Database",
+      "ACID",
+      "Transactions"
+    ]
+  },
+  {
+    "id": "data-engineering-76",
+    "question": "Compare ACID vs BASE in databases.",
+    "answer": "These are two different philosophies for handling consistency and availability in database systems.\n\n### 1. ACID (Focus on Consistency)\n- **Stands for**: Atomicity, Consistency, Isolation, Durability.\n- **Consistency**: Immediate Consistency. Data is always correct and up-to-date.\n- **Use Case**: Relational DBs (Postgres, MySQL), financial systems.\n- **Trade-off**: Harder to scale horizontally.\n\n### 2. BASE (Focus on Availability)\n- **Stands for**: Basically Available, Soft state, Eventual consistency.\n- **Consistency**: Eventual Consistency. Data will be consistent *at some point* in the future, but might be stale right now.\n- **Use Case**: NoSQL DBs (Cassandra, MongoDB), social media feeds, shopping carts.\n- **Trade-off**: High scalability and availability at the cost of immediate correctness.\n\n### CAP Theorem Context\n- ACID systems choose **Consistency** over Availability when partition failures occur.\n- BASE systems choose **Availability** over Consistency.",
+    "difficulty": "Medium",
+    "tags": [
+      "Database",
+      "ACID",
+      "BASE"
+    ]
+  },
+  {
+    "id": "data-engineering-77",
+    "question": "What is the difference between a Message Queue and a Message Broker?",
+    "answer": "Both are used for asynchronous communication between services, but they differ in complexity and capabilities.\n\n### 1. Message Queue\n- **Concept**: A simple point-to-point communication channel. One message is typically consumed by exactly one consumer.\n- **Pattern**: Producer -> Queue -> Consumer.\n- **Use Case**: Task distribution, decoupling heavy background jobs.\n- **Example**: RabbitMQ (can do both, but fits here), Amazon SQS.\n\n### 2. Message Broker (Pub/Sub)\n- **Concept**: A more complex system that allows for Publish/Subscribe patterns. One message can be read by multiple independent consumers.\n- **Pattern**: Producer -> Topic -> Multiple Consumers.\n- **Use Case**: Event-driven architectures, real-time data streaming.\n- **Example**: Apache Kafka, Apache Pulsar.\n\n### Summary\n- **Queue**: One-to-one (usually). Good for tasks.\n- **Broker**: One-to-many. Good for events and streams.",
+    "difficulty": "Medium",
+    "tags": [
+      "Streaming",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "data-engineering-78",
+    "question": "Explain At-Least-Once, At-Most-Once, and Exactly-Once delivery semantics.",
+    "answer": "In distributed streaming systems (like Kafka), these define the guarantees for message delivery.\n\n### 1. At-Most-Once\n- **Guarantee**: Messages may be lost but are never delivered more than once.\n- **How**: Producer sends message and doesn't wait for ack. Or consumer reads message and commits offset *before* processing.\n- **Use Case**: Real-time sensor data where losing a data point is okay, but duplicates are bad.\n\n### 2. At-Least-Once\n- **Guarantee**: Messages are never lost but may be delivered more than once (duplicates).\n- **How**: Producer retries until it gets an ack. Consumer commits offset only *after* processing.\n- **Use Case**: Most common. Good when you cannot afford to lose data and can handle duplicates downstream.\n\n### 3. Exactly-Once\n- **Guarantee**: Messages are delivered exactly once. No loss, no duplicates.\n- **How**: Requires heavy coordination between producer, broker, and consumer (transactions).\n- **Use Case**: Financial transactions where duplicates cause major errors.",
+    "difficulty": "Hard",
+    "tags": [
+      "Streaming",
+      "Kafka",
+      "Semantics"
+    ]
+  },
+  {
+    "id": "data-engineering-79",
+    "question": "What is Consumer Lag in Kafka and how do you monitor it?",
+    "answer": "**Consumer Lag** is the delay between the time a message is written to a Kafka topic and the time it is read by a consumer.\n\n### Calculation\n`Lag = Latest produced offset - Current consumer committed offset`\n\n### Why it matters\n- High lag means your real-time pipeline is no longer real-time; it is falling behind.\n- Can be caused by a slow consumer, a sudden burst of data, or network issues.\n\n### How to fix it?\n1. **Scale out**: Add more consumers to the consumer group (up to the number of partitions).\n2. **Optimize**: Improve consumer processing logic (e.g., use batching or multi-threading).\n3. **Hardware**: Give consumers more CPU/Memory.\n\n### Monitoring Tools\n- Kafka Burrow, Prometheus with Grafana, or Datadog.",
+    "difficulty": "Medium",
+    "tags": [
+      "Kafka",
+      "Monitoring",
+      "Lag"
+    ]
+  },
+  {
+    "id": "data-engineering-80",
+    "question": "How does Kafka scale horizontally?",
+    "answer": "Kafka scales horizontally primarily through **Topics** and **Partitions**.\n\n### 1. Partitions\nA topic is divided into one or more partitions. Each partition is an ordered, immutable sequence of messages.\n- **Distribution**: Partitions are distributed across different brokers in the cluster.\n- **Parallelism**: Multiple consumers in a consumer group can read from different partitions simultaneously.\n\n### 2. Scaling Producers and Consumers\n- **Producers**: Can write to different partitions in parallel.\n- **Consumers**: You can add more consumers to a consumer group to share the load. **Rule**: You cannot have more active consumers in a group than the number of partitions in the topic (extra consumers will sit idle).\n\n### 3. Broker Scaling\nYou can add more brokers to the cluster. Kafka will reassign some partitions to the new brokers to balance the load.\n\n### Summary\nTo handle more data throughput in Kafka, you increase the number of **partitions** for a topic and add more **brokers** and **consumers**.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Engineering",
+      "Kafka"
+    ]
+  },
+  {
+    "id": "data-engineering-81",
+    "question": "What are Vector Databases, and why are they important for modern Data Engineering in the context of Generative AI?",
+    "answer": "Vector databases (e.g., Pinecone, Milvus, Qdrant, Chroma) are designed to store, index, and query high-dimensional vector embeddings. In Generative AI and LLM applications, data engineers convert unstructured data (text, images) into vectors using embedding models.\n\n**Key Features:**\n*   **Similarity Search:** They use algorithms like HNSW (Hierarchical Navigable Small World) to find vectors close to a query vector (k-NN), rather than exact keyword matches.\n*   **RAG Support:** They are the core of Retrieval-Augmented Generation (RAG) pipelines, providing context to LLMs.\n\n**Data Engineering Role:** Data engineers must build pipelines that chunk documents, generate embeddings via APIs or local models, and upsert them into vector DBs in real-time or batch.",
+    "difficulty": "Hard",
+    "tags": [
+      "Vector Databases",
+      "GenAI",
+      "LLM",
+      "RAG"
+    ]
+  },
+  {
+    "id": "data-engineering-82",
+    "question": "How do you implement Data Quality checks in a pipeline using Great Expectations or similar frameworks?",
+    "answer": "Data quality is critical in DE. Frameworks like Great Expectations allow you to define 'Expectations' (assertions about your data) and validate data against them.\n\n**Implementation Steps:**\n1.  **Connect to Data:** Define data sources (Pandas, Spark, SQL).\n2.  **Create Expectations:** Define rules like `expect_column_values_to_not_be_null`, `expect_column_values_to_be_between`, or `expect_table_row_count_to_be_between`.\n3.  **Validate:** Run the validation operator on new batches of data.\n4.  **Review Results:** Generate Data Docs (HTML reports) and trigger alerts (Slack/Email) if validation fails.\n\n**Integration:** This is usually integrated as a task in Airflow or Prefect right after data extraction or transformation.",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Quality",
+      "Great Expectations",
+      "Testing"
+    ]
+  },
+  {
+    "id": "data-engineering-83",
+    "question": "What are the best practices for Cost Optimization in a Big Data environment like Databricks or AWS EMR?",
+    "answer": "Cost optimization requires a mix of architecture design and operational discipline.\n\n**Best Practices:**\n*   **Spot Instances:** Use Spot instances for task nodes in EMR or worker nodes in Databricks for non-critical workloads.\n*   **Auto-scaling:** Configure aggressive auto-scaling to terminate idle nodes.\n*   **Compute/Storage Separation:** Store data in S3/ADLS and use compute only when needed.\n*   **Cluster Sizing:** Right-size clusters based on workload profiling. Avoid over-provisioning.\n*   **Idle Termination:** Set auto-termination timeouts for interactive clusters.\n*   **Data Lifecycle:** Use S3 Glacier for archival data.\n*   **Query Optimization:** Optimize Spark jobs (avoid shuffles, use broadcast joins) to reduce compute time.",
+    "difficulty": "Hard",
+    "tags": [
+      "Cost Optimization",
+      "Databricks",
+      "AWS EMR",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "data-engineering-84",
+    "question": "How do you handle GDPR/CCPA compliance in a Data Lake (e.g., 'Right to be Forgotten')?",
+    "answer": "Handling the 'Right to be Forgotten' (deleting a specific user's data) in a traditional immutable Data Lake (S3/HDFS) is difficult because files are large and rewriting them is expensive.\n\n**Solutions:**\n1.  **Lakehouse Formats (Delta/Iceberg):** These formats support ACID transactions and allow running `DELETE FROM table WHERE user_id = X` efficiently by rewriting only the affected data files.\n2.  **Pseudonymization:** Store user PII in a secure lookup table and use pseudonyms in the data lake. To delete a user, delete only the key in the lookup table, making the data lake data anonymous.\n3.  **Partitioning:** If data is partitioned by date, and retention policies allow, dropping old partitions can help, but doesn't solve specific user deletion requests.",
+    "difficulty": "Hard",
+    "tags": [
+      "GDPR",
+      "Compliance",
+      "Delta Lake",
+      "Iceberg"
+    ]
+  },
+  {
+    "id": "data-engineering-85",
+    "question": "Explain Schema Evolution in Avro and how it supports Backward and Forward Compatibility.",
+    "answer": "Apache Avro is a row-based data serialization system that relies on schemas. When schemas change (evolve), Avro handles it gracefully if rules are followed.\n\n*   **Backward Compatibility:** Code written with the new schema can read data written with the old schema. (e.g., Adding a field with a default value).\n*   **Forward Compatibility:** Code written with the old schema can read data written with the new schema. (e.g., Deleting a field that had a default value).\n*   **Full Compatibility:** Both backward and forward compatible.\n\n**How it works:** Avro stores the schema with the data. When reading, Avro resolves differences between the reader's schema and the writer's schema by using default values and ignoring unknown fields.",
+    "difficulty": "Hard",
+    "tags": [
+      "Avro",
+      "Schema Evolution",
+      "Serialization"
+    ]
+  },
+  {
+    "id": "data-engineering-86",
+    "question": "What is a Recursive CTE in SQL, and when would you use it in Data Engineering?",
+    "answer": "A Recursive Common Table Expression (CTE) is a query that references itself. It is used to traverse hierarchical or tree-structured data.\n\n**Structure:**\nIt consists of an **Anchor member** (the base case) and a **Recursive member** (the step that references the CTE), combined with a `UNION` or `UNION ALL`.\n\n**Use Cases in DE:**\n*   **Organizational Hierarchies:** Finding all employees under a manager.\n*   **Bill of Materials (BOM):** Exploding parts and sub-parts in manufacturing.\n*   **Graph Traversal:** Finding paths between nodes in a network stored in a relational DB.\n*   **Generating Sequences:** Creating a range of dates or numbers on the fly.",
+    "difficulty": "Medium",
+    "tags": [
+      "SQL",
+      "CTE",
+      "Recursive"
+    ]
+  },
+  {
+    "id": "data-engineering-87",
+    "question": "What is the purpose of a Data Catalog (e.g., Apache Atlas, Amundsen, DataHub)?",
+    "answer": "A Data Catalog is a centralized metadata repository that helps organizations find, understand, and trust their data.\n\n**Key Functions:**\n*   **Search and Discovery:** Google-like search for datasets, tables, and columns.\n*   **Data Lineage:** Visualizing how data flows from source to destination.\n*   **Data Profiling:** Showing statistics about columns (null counts, distributions).\n*   **Tagging and Classification:** Marking data as PII, sensitive, or by domain.\n*   **Collaboration:** Allowing users to comment on and rate datasets.\n\nIt bridges the gap between data producers (engineers) and data consumers (analysts, scientists).",
+    "difficulty": "Medium",
+    "tags": [
+      "Data Catalog",
+      "Metadata",
+      "Lineage"
+    ]
+  },
+  {
+    "id": "data-engineering-88",
+    "question": "Compare Data Lake, Data Warehouse, and Lakehouse architectures.",
+    "answer": "**Data Lake:**\n*   Stores raw data (structured, semi-structured, unstructured) in native formats.\n*   Highly scalable, low cost.\n*   Lacks ACID transactions and good performance for BI.\n\n**Data Warehouse:**\n*   Stores processed, structured data optimized for SQL queries and BI.\n*   High performance, supports ACID transactions.\n*   Expensive, hard to scale for unstructured data.\n\n**Lakehouse (Modern Approach):**\n*   Combines the best of both: ACID transactions and BI performance on top of low-cost object storage (like a Data Lake).\n*   Uses formats like Delta Lake or Iceberg.\n*   Supports both ML (via file access) and BI (via SQL).",
+    "difficulty": "Medium",
+    "tags": [
+      "Architecture",
+      "Data Lake",
+      "Data Warehouse",
+      "Lakehouse"
+    ]
+  },
+  {
+    "id": "data-engineering-89",
+    "question": "What is a Feature Store in Machine Learning operations (MLOps), and how does it relate to Data Engineering?",
+    "answer": "A Feature Store is a centralized repository for storing, sharing, and serving machine learning features (processed data used by models).\n\n**Components:**\n*   **Offline Store:** Stores historical features for model training (usually in a Data Lake/Warehouse).\n*   **Online Store:** Serves the latest features with low latency for real-time inference (usually in Redis or DynamoDB).\n\n**Data Engineering Role:** Data engineers build the pipelines that feed the Feature Store. They must ensure that the transformation logic used for batch training (offline) is identical to the logic used for real-time serving (online) to avoid 'training-serving skew'.",
+    "difficulty": "Hard",
+    "tags": [
+      "Feature Store",
+      "MLOps",
+      "Machine Learning"
+    ]
+  },
+  {
+    "id": "data-engineering-90",
+    "question": "What are the main differences between Delta Lake, Apache Iceberg, and Apache Hudi?",
+    "answer": "All three are open-source table formats that bring ACID transactions to data lakes, but they have different strengths:\n\n*   **Delta Lake:** Created by Databricks. Deep integration with Spark. Very fast for batch and streaming. Uses a transaction log (JSON). Now fully open-sourced (Delta 3.0).\n*   **Apache Iceberg:** Created by Netflix. Engine-agnostic (works great with Spark, Trino, Flink). Excellent for huge tables. Tracks data at the file level rather than directory level. Great schema evolution.\n*   **Apache Hudi:** Created by Uber. Optimized for near-real-time upserts and incremental processing. Supports 'Merge on Read' and 'Copy on Write'. Best for heavy write/update workloads with low latency requirements.",
+    "difficulty": "Hard",
+    "tags": [
+      "Table Formats",
+      "Iceberg",
+      "Delta Lake",
+      "Hudi"
+    ]
+  },
+  {
+    "id": "data-engineering-91",
+    "question": "What is the difference between Data Mesh and Data Fabric architectures?",
+    "answer": "**Data Mesh:**\n*   **Concept:** A socio-technical approach that decentralizes data ownership to domain teams (e.g., Finance, Marketing). Data is treated as a product.\n*   **Principles:** Domain ownership, data as a product, self-serve data platform, and federated computational governance.\n*   **Focus:** Organizational and cultural shift, reducing bottlenecks of a central data team.\n\n**Data Fabric:**\n*   **Concept:** A technology-driven approach that creates a unified layer of data access across disparate sources using active metadata, machine learning, and automation.\n*   **Focus:** Technical integration, automating data discovery, governance, and orchestration without necessarily changing organization structure.\n\n**Summary:** Data Mesh is about *people and ownership* (decentralized), while Data Fabric is about *technology and integration* (virtualized/centralized access).",
+    "difficulty": "Hard",
+    "tags": [
+      "Data Mesh",
+      "Data Fabric",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "data-engineering-92",
+    "question": "What is FinOps in the context of Data Engineering, and how does it apply to Snowflake or BigQuery?",
+    "answer": "FinOps (Financial Operations) is the practice of bringing financial accountability to the variable spend model of cloud computing. In Data Engineering, it means designing pipelines and queries that are cost-aware.\n\n**Application in Snowflake/BigQuery:**\n*   **Snowflake:** Use appropriate warehouse sizes (XS instead of L if not needed), set auto-suspend to 1 minute, use resource monitors to hard-limit credit consumption, and use search optimization service sparingly.\n*   **BigQuery:** Use partitioned and clustered tables to reduce the amount of data scanned (since BQ charges per TB scanned). Use query dry-runs to estimate cost. Use slots (reservation) instead of on-demand pricing for predictable large workloads.\n*   **General:** Tag all resources with cost centers to track who is spending what.",
+    "difficulty": "Hard",
+    "tags": [
+      "FinOps",
+      "Cost Management",
+      "Snowflake",
+      "BigQuery"
+    ]
+  },
+  {
+    "id": "data-engineering-93",
+    "question": "Compare Apache Flink and Spark Structured Streaming for stateful stream processing.",
+    "answer": "**Apache Flink:**\n*   **Processing Model:** Native streaming (event-at-a-time). Extremely low latency (milliseconds).\n*   **State Management:** Best-in-class state management. Can handle massive state (GBs to TBs) using RocksDB backend. Supports exact-once processing natively.\n*   **Use Case:** Complex event processing, fraud detection, real-time alerting where latency is critical.\n\n**Spark Structured Streaming:**\n*   **Processing Model:** Micro-batching (by default) or continuous processing (experimental). Latency is usually higher (seconds).\n*   **State Management:** Supports stateful operations but can be harder to manage at massive scale compared to Flink.\n*   **Use Case:** ETL pipelines where data arrives in streams but processing can tolerate a few seconds of latency, and where team already knows Spark.",
+    "difficulty": "Hard",
+    "tags": [
+      "Flink",
+      "Spark",
+      "Streaming",
+      "Stateful"
+    ]
+  },
+  {
+    "id": "data-engineering-94",
+    "question": "What is Data Observability, and what are its five pillars?",
+    "answer": "Data Observability refers to an organization's ability to understand the health and state of its data at any given time. It goes beyond simple testing by monitoring data in production.\n\n**Five Pillars (by Monte Carlo):**\n1.  **Freshness:** Is the data up to date? When was it last updated?\n2.  **Distribution:** Is the data within accepted ranges? Are there anomalies in the values?\n3.  **Volume:** Did we receive the expected amount of data (row count)?\n4.  **Schema:** Did the schema change? Were columns added or dropped?\n5.  **Lineage:** Where did this data come from, and who does it impact if it breaks?\n\nFrameworks like Monte Carlo or Databand automate these checks using ML to detect anomalies without manual threshold setting.",
+    "difficulty": "Hard",
+    "tags": [
+      "Data Observability",
+      "Monitoring",
+      "Lineage"
+    ]
+  },
+  {
+    "id": "data-engineering-95",
+    "question": "What is the 'Modern Data Stack' (MDS), and what are its typical components?",
+    "answer": "The Modern Data Stack is a collection of cloud-native tools centered around a cloud data warehouse, emphasizing ELT over ETL and modularity.\n\n**Typical Components:**\n*   **Ingestion:** Fivetran, Airbyte (low-code/no-code ingestion).\n*   **Storage/Compute:** Snowflake, BigQuery, Databricks.\n*   **Transformation:** dbt (SQL-based transformation), Coalesce.\n*   **Orchestration:** Airflow, Dagster, Prefect.\n*   **BI/Analytics:** Looker, Tableau, Preset.\n*   **Observability:** Monte Carlo, Elementary.\n*   **Data Catalog:** DataHub, Atlan.\n\n**Key Shift:** Moving from proprietary, monolithic on-prem systems (Informatica + Oracle) to modular, cloud-based, SQL-first tools.",
+    "difficulty": "Medium",
+    "tags": [
+      "Modern Data Stack",
+      "MDS",
+      "ELT"
+    ]
+  },
+  {
+    "id": "data-engineering-96",
+    "question": "Explain ELT vs ETL and why cloud data warehouses favored ELT.",
+    "answer": "**ETL (Extract, Transform, Load):**\n*   Data is transformed *before* loading into the target system.\n*   Historically used because on-prem databases were expensive and slow; transformations were done in a separate processing engine.\n\n**ELT (Extract, Load, Transform):**\n*   Data is loaded in its raw or semi-processed form into the target system, and transformations are done *inside* the target system using its compute power.\n\n**Why Cloud favored ELT:**\nCloud Data Warehouses (Snowflake, BigQuery) separated compute from storage and offer massive, scalable compute on demand. It is much faster and cheaper to dump data raw and use the warehouse's own distributed SQL engine to transform it than to maintain separate transformation servers.",
+    "difficulty": "Medium",
+    "tags": [
+      "ETL",
+      "ELT",
+      "Data Warehouse"
+    ]
+  },
+  {
+    "id": "data-engineering-97",
+    "question": "How do you implement automated Data Lineage in a dbt project?",
+    "answer": "dbt (data build tool) has built-in support for data lineage. It generates a Directed Acyclic Graph (DAG) of your models based on the code.\n\n**Implementation:**\n1.  **Use `ref()` function:** Instead of hardcoding table names in SQL (e.g., `FROM analytics.users`), use `FROM {{ ref('stg_users') }}`. This tells dbt that the current model depends on `stg_users`.\n2.  **Use `source()` function:** For raw data, use `FROM {{ source('raw_data', 'clicks') }}`.\n3.  **Generate Docs:** Run `dbt docs generate`. dbt parses the project and creates a visual graph showing how data flows from sources through staging models to final mart tables.\n\nThis documentation can be hosted and shared with analysts to understand data provenance.",
+    "difficulty": "Medium",
+    "tags": [
+      "dbt",
+      "Lineage",
+      "Documentation"
+    ]
+  },
+  {
+    "id": "data-engineering-98",
+    "question": "What is the dbt Semantic Layer, and why is it useful?",
+    "answer": "The dbt Semantic Layer (formerly Metrics) allows data teams to define metrics (like revenue, churn rate, active users) centrally in dbt, and then query them from various BI tools.\n\n**Why it's useful:**\n*   **Consistency:** Avoids different BI tools calculating the same metric differently (e.g., Tableau says revenue is $1M, Looker says $1.1M because of different SQL logic).\n*   **Single Source of Truth:** Metrics are defined once in YAML files in dbt alongside the transformations.\n*   **Dynamic Aggregation:** BI tools can query metrics at different grains (by day, by region) without the data engineer pre-aggregating everything.",
+    "difficulty": "Hard",
+    "tags": [
+      "dbt",
+      "Semantic Layer",
+      "Metrics"
+    ]
+  },
+  {
+    "id": "data-engineering-99",
+    "question": "What is 'Hidden Partitioning' in Apache Iceberg?",
+    "answer": "In traditional table formats (like Hive), if you want to partition by date but your data has a timestamp, the data engineer must create a separate `date` column and users must remember to query by that column for performance.\n\n**Apache Iceberg Hidden Partitioning:**\n*   Iceberg handles the relationship between the column and the partition automatically.\n*   You can define a partition transformation (e.g., `days(timestamp_col)`).\n*   **No extra column needed:** Iceberg creates the partitions behind the scenes.\n*   **Query Pruning:** If a user queries `WHERE timestamp_col between '2023-01-01' and '2023-01-02'`, Iceberg automatically knows which partitions to scan. Users don't need to know the partitioning strategy to query efficiently.",
+    "difficulty": "Hard",
+    "tags": [
+      "Iceberg",
+      "Partitioning"
+    ]
+  },
+  {
+    "id": "data-engineering-100",
+    "question": "Differentiate between the roles of a Data Engineer, a Data Scientist, and an Analytics Engineer.",
+    "answer": "*   **Data Engineer:** Builds and maintains the infrastructure and pipelines to move and store data. Focuses on scalability, reliability, performance, and architecture. (Skills: Python, Spark, Kafka, SQL, Cloud).\n*   **Analytics Engineer:** Sits between DE and Data Scientist. Cleans, transforms, and models data in the warehouse to make it ready for analysis. Focuses on data quality, business logic, and making data self-serve. (Skills: SQL, dbt, software engineering best practices applied to data).\n*   **Data Scientist:** Uses the prepared data to build machine learning models, perform advanced statistical analysis, and find insights. Focuses on predictive modeling and business value. (Skills: Python/R, Statistics, Machine Learning, domain knowledge).",
+    "difficulty": "Easy",
+    "tags": [
+      "Roles",
+      "Data Engineering",
+      "Data Science"
+    ]
+  }
+]

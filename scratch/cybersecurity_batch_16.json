@@ -1,0 +1,64 @@
+[
+  {
+    "id": "cyber-76",
+    "question": "What is Zero Trust Architecture (ZTA), and what are its core principles?",
+    "answer": "### Zero Trust Architecture (ZTA)\n\nZero Trust is a security framework based on the principle of **'never trust, always verify.'** It assumes that threats exist both outside and inside the network, and therefore, no user or device should be trusted by default.\n\n#### Core Principles of Zero Trust\n\n1.  **Verify Explicitly:** Always authenticate and authorize based on all available data points, including user identity, location, device health, service or workload, data classification, and anomalies.\n2.  **Use Least Privilege Access:** Limit user access with Just-In-Time and Just-Enough-Access (JIT/JEA), risk-based adaptive polices, and data protection to secure both data and productivity.\n3.  **Assume Breach:** Minimize impact zones and segment access. Verify end-to-end encryption and use analytics to get visibility, drive detection, and improve defenses.\n\n#### Mermaid Diagram: Zero Trust vs Traditional Perimeter Security\n\n```mermaid\ngraph TD\n    subgraph Traditional [Traditional Perimeter Security]\n        P[Firewall/Perimeter] -->|Trusts| I[Internal Network]\n        I --> U1[User 1]\n        I --> U2[User 2]\n        I --> S[Server]\n        A[Attacker] -->|Breaches| P\n        A -->|Free Movement| I\n    end\n\n    subgraph ZeroTrust [Zero Trust Architecture]\n        U3[User/Device] -->|Request| B[Policy Enforcement Point]\n        B -->|Checks| C[Policy Decision Point]\n        C -->|Evaluate| ID[Identity Provider]\n        C -->|Evaluate| D[Device Health]\n        C -->|Evaluate| CT[Context/Risk]\n        B -->|If Allowed| R[Micro-Segmented Resource]\n    end\n```\n\n#### Key Components\n\n*   **Micro-segmentation:** Breaking down security perimeters into small zones to maintain separate access for separate parts of the network.\n*   **Multi-Factor Authentication (MFA):** Requiring more than one verification method.\n*   **Identity and Access Management (IAM):** Controlling who has access to what.\n*   **Endpoint Security:** Verifying the security posture of devices before granting access.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Zero Trust",
+      "Architecture",
+      "Network Security",
+      "IAM"
+    ]
+  },
+  {
+    "id": "cyber-77",
+    "question": "Explain Software Supply Chain Security and how to defend against attacks like SolarWinds or Log4j.",
+    "answer": "### Software Supply Chain Security\n\nSoftware Supply Chain Security involves securing all the components, libraries, tools, and processes involved in developing and delivering software. Attackers target the supply chain because compromising a single widely used component can grant access to thousands of downstream organizations.\n\n#### Famous Examples\n\n*   **SolarWinds (2020):** Attackers compromised the build system of SolarWinds' Orion software, inserting a backdoor into a legitimate update distributed to thousands of customers.\n*   **Log4j (Log4Shell, 2021):** A critical vulnerability in a ubiquitous Java logging library allowed remote code execution, affecting countless applications globally.\n\n#### Mermaid Diagram: Software Supply Chain Attack Vectors\n\n```mermaid\ngraph TD\n    D[Developer] -->|1. Compromised Code| S[Source Code Repository]\n    S -->|2. Malicious Dependency| B[Build System]\n    B -->|3. Compromised Build| R[Artifact Repository]\n    R -->|4. Tampered Package| C[Customer/Production]\n    \n    subgraph Defenses\n        S -.->|Code Review & Signing| S\n        DP[Third-Party Deps] -.->|SCA Scanning| B\n        B -.->|Hardened Build Environment| B\n        R -.->|Artifact Signing/Provenance| R\n    end\n```\n\n#### Defense Strategies\n\n1.  **Software Bill of Materials (SBOM):** Maintain a comprehensive list of all components and dependencies used in your software.\n2.  **Software Composition Analysis (SCA):** Automatically scan dependencies for known vulnerabilities and license issues.\n3.  **Dependency Pinning and Hashing:** Lock dependencies to specific versions and verify their integrity using cryptographic hashes.\n4.  **Vendor Risk Management:** Assess the security posture of third-party vendors and open-source projects.\n5.  **Secure Build Pipelines:** Use isolated, ephemeral build environments and sign build artifacts to ensure provenance.\n",
+    "difficulty": "Hard",
+    "tags": [
+      "Supply Chain",
+      "SCA",
+      "SBOM",
+      "DevSecOps"
+    ]
+  },
+  {
+    "id": "cyber-78",
+    "question": "What is Cloud Security Posture Management (CSPM), and why is it important?",
+    "answer": "### Cloud Security Posture Management (CSPM)\n\nCSPM is a market segment of IT security tools that are designed to identify misconfiguration issues and compliance risks in the cloud. A central objective of CSPM is to continuously monitor cloud infrastructure for gaps in security policy enforcement.\n\n#### Why CSPM is Important\n\nIn cloud environments, infrastructure is defined by code and can change rapidly. Manual audits are insufficient. Misconfigurations (like publicly accessible S3 buckets) are the leading cause of cloud data breaches.\n\n#### Mermaid Diagram: CSPM Workflow\n\n```mermaid\ngraph LR\n    C[Cloud Providers<br>AWS, Azure, GCP] -->|API Integration| CSPM[CSPM Tool]\n    CSPM -->|1. Discovery| D[Asset Inventory]\n    CSPM -->|2. Assessment| A[Scan against Frameworks<br>CIS, NIST, HIPAA]\n    CSPM -->|3. Detection| V[Identify Misconfigurations<br>& Vulnerabilities]\n    V -->|4. Alerting| N[Notify Security Team]\n    V -->|5. Remediation| R[Auto-Remediate<br>or Guidance]\n```\n\n#### Key Capabilities\n\n*   **Continuous Monitoring:** Real-time visibility into cloud resources and their security state.\n*   **Compliance Assessment:** Mapping cloud configurations to regulatory standards and best practices.\n*   **Misconfiguration Remediation:** Automatically fixing or providing steps to fix security gaps.\n*   **Risk Visualization:** Providing dashboards and reports to understand the overall security posture.\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Cloud Security",
+      "CSPM",
+      "Compliance",
+      "AWS",
+      "Azure"
+    ]
+  },
+  {
+    "id": "cyber-79",
+    "question": "Compare SAST, DAST, and IAST in DevSecOps.",
+    "answer": "### SAST vs. DAST vs. IAST\n\nThese are three different methodologies for testing application security, often integrated into a DevSecOps CI/CD pipeline.\n\n#### 1. SAST (Static Application Security Testing)\n*   **Method:** Analyzes source code, bytecode, or binaries without executing the program.\n*   **When:** Early in the SDLC (Static/White-box).\n*   **Pros:** Finds issues early; points to the exact line of code; doesn't require a running app.\n*   **Cons:** High false positives; cannot find runtime or configuration issues.\n\n#### 2. DAST (Dynamic Application Security Testing)\n*   **Method:** Attacks a running application from the outside to find security vulnerabilities.\n*   **When:** Testing/Staging/Production (Dynamic/Black-box).\n*   **Pros:** Finds runtime and environment issues; low false positives; language agnostic.\n*   **Cons:** Finds issues late in SDLC; cannot pinpoint the exact code location.\n\n#### 3. IAST (Interactive Application Security Testing)\n*   **Method:** Combines elements of both SAST and DAST. It uses an agent inside the running application to monitor execution and analyze code.\n*   **When:** During functional testing (Gray-box).\n*   **Pros:** High accuracy (low false positives); provides code-level detail; finds runtime issues.\n*   **Cons:** Can slow down application performance; requires language-specific agents.\n\n#### Mermaid Diagram: Testing in the SDLC\n\n```mermaid\ngraph LR\n    Code[Code] -->|SAST| Build[Build]\n    Build --> Test[Test/QA]\n    Test -->|IAST| Deploy[Deploy]\n    Deploy -->|DAST| Prod[Production]\n    \n    subgraph SDLC\n        Code\n        Build\n        Test\n        Deploy\n        Prod\n    end\n```\n",
+    "difficulty": "Medium",
+    "tags": [
+      "DevSecOps",
+      "SAST",
+      "DAST",
+      "IAST",
+      "Application Security"
+    ]
+  },
+  {
+    "id": "cyber-80",
+    "question": "How do you defend against and recover from a Ransomware attack?",
+    "answer": "### Ransomware Defense and Recovery\n\nRansomware is malware that encrypts a victim's files, with the attacker demanding a ransom to restore access. Modern ransomware also involves data exfiltration (Double Extortion).\n\n#### Defense-in-Depth Strategy\n\n1.  **Preparation/Prevention:**\n    *   **Backups:** Implement the 3-2-1 backup rule (3 copies, 2 different media, 1 offsite/immutable). This is the most critical recovery control.\n    *   **Patch Management:** Keep systems updated to prevent exploitation of known vulnerabilities.\n    *   **Endpoint Detection and Response (EDR):** Use advanced endpoint security to detect and block malicious behavior.\n    *   **Email Security:** Filter malicious attachments and phishing links.\n2.  **Containment:**\n    *   **Network Segmentation:** Prevent lateral movement of the ransomware.\n    *   **Privileged Access Management (PAM):** Restrict administrator credentials.\n\n#### Mermaid Diagram: Ransomware Kill Chain and Defenses\n\n```mermaid\ngraph TD\n    Infection[1. Infection Vector<br>Phishing, RDP] -->|Defense: Email Filter, MFA| Execution[2. Malware Execution]\n    Execution -->|Defense: EDR, Antivirus| C2[3. Command & Control]\n    C2 -->|Defense: Network Monitoring| Discovery[4. Internal Recon]\n    Discovery -->|Defense: Segmentation| Encryption[5. Data Encryption]\n    Encryption -->|Defense: Immutable Backups| Ransom[6. Ransom Demand]\n```\n\n#### Recovery Process\n\n1.  **Isolate:** Disconnect infected systems from the network immediately to stop the spread.\n2.  **Identify:** Determine the strain of ransomware and the extent of the infection.\n3.  **Contain:** Prevent further spread and secure unaffected systems.\n4.  **Eradicate:** Remove the malware from infected systems.\n5.  **Restore:** Restore data from clean, verified backups. Do not pay the ransom if possible, as it funds future attacks and does not guarantee data recovery.\n",
+    "difficulty": "Medium",
+    "tags": [
+      "Ransomware",
+      "Incident Response",
+      "Backups",
+      "EDR"
+    ]
+  }
+]

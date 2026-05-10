@@ -1,0 +1,1519 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web3 Mermaid Diagrams Test</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .test-case { margin-bottom: 40px; border: 1px solid #ccc; padding: 20px; border-radius: 5px; }
+        .title { font-weight: bold; margin-bottom: 10px; }
+        .mermaid { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Web3 Mermaid Diagrams Test</h1>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-1</div>
+        <pre class="mermaid">
+graph LR
+    subgraph &quot;Block 1 (Genesis)&quot;
+        B1[Data]
+        H1[Hash: 0000a]
+    end
+    subgraph &quot;Block 2&quot;
+        B2[Data]
+        P2[Prev Hash: 0000a]
+        H2[Hash: 0000b]
+    end
+    subgraph &quot;Block 3&quot;
+        B3[Data]
+        P3[Prev Hash: 0000b]
+        H3[Hash: 0000c]
+    end
+    B1 --&gt; B2
+    H1 -.-&gt; P2
+    B2 --&gt; B3
+    H2 -.-&gt; P3
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-2</div>
+        <pre class="mermaid">
+graph TD
+    I1[&quot;Input: &#x27;Hello World&#x27;&quot;] --&gt; F1[SHA-256 Hash Function]
+    F1 --&gt; O1[&quot;Output: b94d27b9934d3d08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9&quot;]
+    I2[&quot;Input: &#x27;Hello world&#x27;&quot;] --&gt; F2[SHA-256 Hash Function]
+    F2 --&gt; O2[&quot;Output: 64ec88ca00b268e5ba1a35678a1b5316d212f4f366b2477232534a8aeca37f3c&quot;]
+    style O1 fill:#0f172a,stroke:#38bdf8
+    style O2 fill:#0f172a,stroke:#f43f5e
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-3</div>
+        <pre class="mermaid">
+graph LR
+    subgraph &quot;Genesis Block (Index 0)&quot;
+        H0[Hash: 0000abc]
+        P0[Prev Hash: 0000000]
+        D0[Data: Initial State]
+    end
+    subgraph &quot;Block 1 (Index 1)&quot;
+        H1[Hash: 0000def]
+        P1[Prev Hash: 0000abc]
+        D1[Data: Transactions]
+    end
+    subgraph &quot;Block 2 (Index 2)&quot;
+        H2[Hash: 0000ghi]
+        P2[Prev Hash: 0000def]
+        D2[Data: Transactions]
+    end
+    H0 -.-&gt; P1
+    H1 -.-&gt; P2
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-4</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;P2P Mesh Network&quot;
+        N1((Node A)) --- N2((Node B))
+        N1 --- N3((Node C))
+        N2 --- N3
+        N2 --- N4((Node D))
+        N3 --- N5((Node E))
+        N4 --- N5
+    end
+    Tx[New Transaction] --&gt; N1
+    N1 --&gt;|Broadcast| N2
+    N1 --&gt;|Broadcast| N3
+    N2 --&gt;|Relay| N4
+    N3 --&gt;|Relay| N5
+    style Tx fill:#22c55e,stroke:#fff
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-5</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Public (Permissionless)&quot;
+        P1[Anyone can Read/Write/Validate]
+        P2[Slow, High Cost, High Security]
+    end
+    subgraph &quot;Private (Permissioned)&quot;
+        Pr1[Single Entity Controls Access]
+        Pr2[Fast, Low Cost, Low Security]
+    end
+    subgraph &quot;Consortium (Hybrid)&quot;
+        C1[Group of Entities Control Access]
+        C2[Moderate Speed &amp; Security]
+    end
+    style P1 fill:#0f172a,stroke:#38bdf8
+    style Pr1 fill:#0f172a,stroke:#f43f5e
+    style C1 fill:#0f172a,stroke:#a855f7
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-6</div>
+        <pre class="mermaid">
+graph LR
+    subgraph &quot;Original Chain&quot;
+        B1[Block 1] --&gt; B2[Block 2]
+        B2 --&gt; B3[Block 3]
+    end
+    subgraph &quot;Tampered Chain&quot;
+        B2_T[Block 2 Tampered] -.-&gt;|Invalid Link| B3
+        B2_T --&gt; B3_N[Block 3 Recalculated]
+    end
+    style B2_T fill:#f43f5e,stroke:#fff
+    style B3_N fill:#e2e8f0,stroke:#64748b
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-7</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Archive Node&quot;
+        A1[Full Chain Data]
+        A2[Historical State Data]
+    end
+    subgraph &quot;Full Node&quot;
+        F1[Full Chain Data]
+        F2[Current State Only]
+    end
+    subgraph &quot;Light Node&quot;
+        L1[Block Headers Only]
+        L2[Queries Full Nodes]
+    end
+    style A1 fill:#0f172a,stroke:#a855f7
+    style F1 fill:#0f172a,stroke:#38bdf8
+    style L1 fill:#0f172a,stroke:#22c55e
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-8</div>
+        <pre class="mermaid">
+graph TD
+    subgraph BS[&quot;Block Structure&quot;]
+        subgraph BH[&quot;Block Header (Metadata)&quot;]
+            H1[Prev Hash]
+            H2[Merkle Root]
+            H3[Timestamp]
+            H4[Nonce]
+        end
+        subgraph BB[&quot;Block Body (Transactions)&quot;]
+            T1[&quot;Tx 1: A -&gt; B&quot;]
+            T2[&quot;Tx 2: C -&gt; D&quot;]
+            T3[&quot;Tx 3: E -&gt; F&quot;]
+        end
+    end
+    H2 -.-&gt;|Summarizes| BB
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-9</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Hard Fork&quot;
+        H_B1[Block] --&gt; H_B2[Block]
+        H_B2 --&gt; H_B3_New[New Rule Block]
+        H_B2 --&gt; H_B3_Old[Old Rule Block]
+    end
+    subgraph &quot;Soft Fork&quot;
+        S_B1[Block] --&gt; S_B2[Block]
+        S_B2 --&gt; S_B3[Stricter Rule Block]
+        S_B2 -.-&gt; S_B3_Old[Old Rule Block - Orphaned]
+    end
+    style H_B3_New fill:#22c55e,stroke:#fff
+    style H_B3_Old fill:#f43f5e,stroke:#fff
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-10</div>
+        <pre class="mermaid">
+graph LR
+    B1[Block N
+TS: 1600000000] --&gt; B2[Block N+1
+TS: 1600000600]
+    B2 --&gt; B3[Block N+2
+TS: 1600001200]
+    style B1 fill:#0f172a,stroke:#38bdf8
+    style B2 fill:#0f172a,stroke:#38bdf8
+    style B3 fill:#0f172a,stroke:#38bdf8
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-11</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Traditional (EOA)&quot;
+        User --&gt;|Private Key| EOA[EOA Account]
+        EOA --&gt;|Transaction| EVM[EVM]
+    end
+    subgraph &quot;Account Abstraction (ERC-4337)&quot;
+        User2[User] --&gt;|Signature| AA[Smart Account]
+        AA --&gt;|UserOp| Bundler[Bundler]
+        Bundler --&gt;|Execute| Paymaster[Paymaster / Gas Sponsor]
+        Paymaster --&gt;|Execute| EVM2[EVM]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-12</div>
+        <pre class="mermaid">
+graph TD
+    Root[Merkle Root] --&gt; H12[Hash 1-2]
+    Root --&gt; H34[Hash 3-4]
+    H12 --&gt; H1[Hash 1]
+    H12 --&gt; H2[Hash 2]
+    H34 --&gt; H3[Hash 3]
+    H34 --&gt; H4[Hash 4]
+    H1 --&gt; Tx1[Tx 1]
+    H2 --&gt; Tx2[Tx 2]
+    H3 --&gt; Tx3[Tx 3]
+    H4 --&gt; Tx4[Tx 4]
+    style Tx3 fill:#f9f,stroke:#333,stroke-width:2px
+    style H4 fill:#bbf,stroke:#333,stroke-width:2px
+    style H12 fill:#bbf,stroke:#333,stroke-width:2px
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-13</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Storage Slot (32 Bytes)&quot;
+        S1[uint128 a - 16B] --&gt; Slot1[Slot 0]
+        S2[uint128 b - 16B] --&gt; Slot1
+        S3[uint256 c - 32B] --&gt; Slot2[Slot 1]
+    end
+    subgraph &quot;Unpacked (Wasteful)&quot;
+        U1[uint128 a] --&gt; USlot1[Slot 0]
+        U2[uint128 b] --&gt; USlot2[Slot 1]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-14</div>
+        <pre class="mermaid">
+graph TD
+    User --&gt;|1. Request Loan| Pool[Lending Pool]
+    Pool --&gt;|2. Send Funds| User
+    User --&gt;|3. Arbitrage/Exploit| Protocol[Other Protocol]
+    User --&gt;|4. Repay Loan + Fee| Pool
+    Pool --&gt;|5. Verify &amp; Commit| State[Blockchain State]
+    note[If Step 4 fails, all steps revert]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-15</div>
+        <pre class="mermaid">
+graph TD
+    Target[Target Contract] --&gt;|&quot;1. Call with Eth&quot;| Attacker[Attacker Contract]
+    Attacker --&gt;|&quot;2. fallback() calls withdraw()&quot;| Target
+    Target --&gt;|&quot;3. Checks balance (still &gt;0)&quot;| Attacker
+    Target --&gt;|&quot;4. Sends Eth again&quot;| Attacker
+    style Attacker fill:#f9f,stroke:#333,stroke-width:2px
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-16</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Optimistic Rollup&quot;
+        OR_Tx[Transactions] --&gt; OR_Batch[Batch]
+        OR_Batch --&gt;|Assume Valid| L1_Opt[Layer 1]
+        L1_Opt --&gt;|Fraud Proof Window| Challenge[Challenge Period]
+    end
+    subgraph &quot;ZK Rollup&quot;
+        ZK_Tx[Transactions] --&gt; ZK_Batch[Batch]
+        ZK_Batch --&gt;|Generate Proof| ZK_Prover[Prover]
+        ZK_Prover --&gt;|Validity Proof| L1_ZK[Layer 1]
+        L1_ZK --&gt;|Instant Finality| Valid[Valid State]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-17</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;ERC-20 (Fungible)&quot;
+        TokenA[Token 1] === TokenB[Token 2]
+    end
+    subgraph &quot;ERC-721 (Non-Fungible)&quot;
+        NFT1[&quot;NFT #1&quot;] -.- NFT2[&quot;NFT #2&quot;]
+    end
+    subgraph &quot;ERC-1155 (Multi-Token)&quot;
+        Contract --&gt; Gold[Gold - Fungible]
+        Contract --&gt; Sword[&quot;Sword #1 - NFT&quot;]
+        Contract --&gt; Shield[&quot;Shield #2 - NFT&quot;]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-18</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;EVM Architecture&quot;
+        Stack[Stack - max 1024]
+        Memory[Memory - Volatile]
+        Storage[Storage - Persistent]
+        Bytecode[Bytecode] --&gt;|Execute| Stack
+        Stack &lt;--&gt; Memory
+        Stack &lt;--&gt; Storage
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-19</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;LP Deposit&quot;
+        D1[10 ETH @ $2000] --&gt; Pool
+        D2[20000 DAI @ $1] --&gt; Pool
+    end
+    subgraph &quot;Price Changes (ETH goes up)&quot;
+        Pool --&gt; Arb[Arbitrageur buys ETH]
+        Pool --&gt; NewState[LP has less ETH, more DAI]
+    end
+    subgraph &quot;Comparison&quot;
+        NewState --&gt;|Value &lt;| Hold[Value if just held in wallet]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-20</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Off-Chain Data&quot;
+        API1[Binance API] --&gt; Node1[Chainlink Node 1]
+        API2[Coinbase API] --&gt; Node2[Chainlink Node 2]
+        API3[Kraken API] --&gt; Node3[Chainlink Node 3]
+    end
+    Node1 --&gt; Aggregator[On-Chain Aggregator Contract]
+    Node2 --&gt; Aggregator
+    Node3 --&gt; Aggregator
+    Aggregator --&gt;|Median Price| dApp[DeFi Smart Contract]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-21</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Chain A (Ethereum)&quot;
+        ETH[10 ETH] --&gt;|Lock| ContractA[Bridge Contract]
+    end
+    ContractA --&gt;|Relayer/Oracle Message| ContractB[Bridge Contract B]
+    subgraph &quot;Chain B (Polygon)&quot;
+        ContractB --&gt;|Mint| wETH[10 wETH]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-22</div>
+        <pre class="mermaid">
+graph TD
+    Blockchain[Blockchain Blocks] --&gt;|Events| Subgraph[The Graph Subgraph]
+    Subgraph --&gt;|Index &amp; Store| DB[&quot;Database&quot;]
+    dApp[Frontend/App] --&gt;|GraphQL Query| DB
+    DB --&gt;|Fast Response| dApp
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-23</div>
+        <pre class="mermaid">
+graph TD
+    Validator[Validator Node] --&gt;|Double Signs Blocks| Network[Consensus Layer]
+    Network --&gt;|Detects Malice| Slashing[Slashing Mechanism]
+    Slashing --&gt;|Burns 32 ETH| Stake[Validator&#x27;s Locked Stake]
+    style Slashing fill:#f9f,stroke:#333,stroke-width:2px
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-24</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Symmetric&quot;
+        Data1[Plain Text] --&gt;|Key A| Enc1[Cipher Text]
+        Enc1 --&gt;|Key A| Data1_D[Plain Text]
+    end
+    subgraph &quot;Asymmetric&quot;
+        Data2[Plain Text] --&gt;|Public Key| Enc2[Cipher Text]
+        Enc2 --&gt;|Private Key| Data2_D[Plain Text]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-25</div>
+        <pre class="mermaid">
+graph TD
+    Search[Search for Event X] --&gt; Header[Check Block Header Bloom Filter]
+    Header --&gt;|No| Skip[Skip Block - Definitely not here]
+    Header --&gt;|Yes| Scan[Scan Block Data - Might be here]
+    Scan --&gt;|Found| Return[Return Event]
+    Scan --&gt;|Not Found| Next[False Positive - Continue]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-26</div>
+        <pre class="mermaid">
+graph TD
+    Mempool[Public Mempool] --&gt;|Tx A: Buy 100 ETH| MEV_Bot[MEV Bot]
+    MEV_Bot --&gt;|Tx B: Buy 10 ETH with high gas| Block[Block]
+    Mempool --&gt;|Tx A| Block
+    MEV_Bot --&gt;|Tx C: Sell 10 ETH| Block
+    note[Transactions ordered: B, A, C]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-27</div>
+        <pre class="mermaid">
+graph TD
+    User --&gt;|Call function| Proxy[&quot;Proxy Contract (Holds State)&quot;]
+    Proxy --&gt;|delegatecall| Impl1[&quot;Implementation V1 (Logic)&quot;]
+    style Impl1 fill:#bbb,stroke:#333
+    Proxy --&gt;|Upgraded delegatecall| Impl2[&quot;Implementation V2 (New Logic)&quot;]
+    style Impl2 fill:#dfd,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-28</div>
+        <pre class="mermaid">
+graph TD
+    Val1[Validator 1 Sig] --&gt; Aggregator[Aggregator]
+    Val2[Validator 2 Sig] --&gt; Aggregator
+    Val3[Validator 3 Sig] --&gt; Aggregator
+    Aggregator --&gt;|Combine| SingleSig[Single Aggregated Signature]
+    SingleSig --&gt;|Fast Verify| Block[Block Header]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-29</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Blockchain&quot;
+        B1[Block 1] --&gt; B2[Block 2] --&gt; B3[Block 3]
+    end
+    subgraph &quot;DAG&quot;
+        T1[Tx 1] --&gt; T3[Tx 3]
+        T2[Tx 2] --&gt; T3
+        T3 --&gt; T4[Tx 4]
+        T3 --&gt; T5[Tx 5]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-30</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Location Addressing (Web2)&quot;
+        URL[http://mysite.com/cat.jpg] --&gt; Server[Specific Server]
+    end
+    subgraph &quot;Content Addressing (IPFS)&quot;
+        CID[QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco] --&gt; Network[IPFS Swarm]
+        Network --&gt; Node1[Node A]
+        Network --&gt; Node2[Node B]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-31</div>
+        <pre class="mermaid">
+graph TD
+    User[User Tx] --&gt;|Total Fee| Block[Block]
+    Block --&gt;|Base Fee| Burn[Burned - Destroyed]
+    Block --&gt;|Priority Fee| Validator[Validator]
+    style Burn fill:#f9f,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-32</div>
+        <pre class="mermaid">
+graph TD
+    User[User] --&gt;|Controls| DID[DID: &#x27;did:ethr:0x123...&#x27;]
+    DID --&gt;|Resolves to| Doc[DID Document]
+    Doc --&gt;|Contains| PK[Public Keys]
+    Doc --&gt;|Contains| Auth[Authentication Methods]
+    Doc --&gt;|Points to| Service[Service Endpoints]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-33</div>
+        <pre class="mermaid">
+graph LR
+    Issuer[University/DAO] --&gt;|Mint| SBT[Soulbound Token]
+    SBT --&gt;|Bound to| Soul[User Wallet]
+    Soul --&gt;|Attempt Transfer| Fail[Denied - Non-Transferable]
+    style Fail fill:#f9f,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-34</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Plasma&quot;
+        P_Tx[Transactions] --&gt; P_State[Off-Chain State]
+        P_State --&gt;|Only Header| L1_P[Layer 1]
+        note1[Data withheld? Users stuck!] 
+    end
+    subgraph &quot;Rollups&quot;
+        R_Tx[Transactions] --&gt; R_Data[Compressed Data]
+        R_Data --&gt;|Posted to| L1_R[Layer 1]
+        note2[Data always available on L1] 
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-35</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Unhealthy (Centralized)&quot;
+        Geth[Geth - 80%] --&gt; Risk[High Risk of Total Failure]
+    end
+    subgraph &quot;Healthy (Diverse)&quot;
+        Nethermind[Nethermind - 30%] --&gt; Safe[Network Resilient]
+        Besu[Besu - 25%] --&gt; Safe
+        Geth2[Geth - 45%] --&gt; Safe
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-36</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Pre-Merge&quot;
+        PoW[Mainnet - PoW] --- Beacon[Beacon Chain - PoS]
+    end
+    subgraph &quot;The Merge&quot;
+        PoW --&gt;|Execution Layer| Unified[Unified Ethereum]
+        Beacon --&gt;|Consensus Layer| Unified
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-37</div>
+        <pre class="mermaid">
+graph TD
+    Attacker --&gt;|Injects JS| Frontend[dApp Frontend]
+    User --&gt;|Interacts| Frontend
+    Frontend --&gt;|Malicious Script| Wallet[User Wallet]
+    Wallet --&gt;|Signs Fake Tx| Blockchain[Blockchain]
+    style Attacker fill:#f9f,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-38</div>
+        <pre class="mermaid">
+graph TD
+    subgraph &quot;Peak 1&quot;
+        Root1 --&gt; H12[Hash 1-2]
+        H12 --&gt; H1[Hash 1]
+        H12 --&gt; H2[Hash 2]
+    end
+    subgraph &quot;Peak 2&quot;
+        Root2 --&gt; H3[Hash 3]
+    end
+    Root1 --&gt; Final[Final Root]
+    Root2 --&gt; Final
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-39</div>
+        <pre class="mermaid">
+graph TD
+    Contract --&gt;|Request Randomness| VRF_Oracle[VRF Oracle]
+    VRF_Oracle --&gt;|Generate| Rand[Random Number + Proof]
+    Rand --&gt;|Callback| Contract
+    Contract --&gt;|Verify Proof| Valid[Use Random Number]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-40</div>
+        <pre class="mermaid">
+graph TD
+    Network[Network Stops Finalizing]
+    Network --&gt;|&gt;1/3 Nodes Offline| Leak[Inactivity Leak Active]
+    Leak --&gt;|Gradually Burns| Stake[Offline Nodes&#x27; Stake]
+    Stake --&gt;|Decreases| Weight[Total Active Weight Shifts]
+    Weight --&gt;|Reaches 2/3| Finality[Finality Resumes]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-41</div>
+        <pre class="mermaid">
+graph TD
+    User[User Transaction] --&gt;|Public Mempool| Attacker[MEV Bot/Attacker]
+    Attacker --&gt;|Frontrun/Sandwich| Builder[Block Builder]
+    User --&gt;|Private RPC Flashbots| Builder
+    Builder --&gt;|Profitable Block| Validator[Validator]
+    style User fill:#f9f,stroke:#333,stroke-width:2px
+    style Attacker fill:#f99,stroke:#333,stroke-width:2px
+    style Builder fill:#9f9,stroke:#333,stroke-width:2px
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-42</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant User
+    participant ChainA as Source Chain
+    participant Bridge as Bridge Relayer
+    participant ChainB as Destination Chain
+    
+    User-&gt;&gt;ChainA: Lock Asset (e.g., 1 ETH)
+    ChainA-&gt;&gt;Bridge: Event: Asset Locked
+    Bridge-&gt;&gt;ChainB: Verify &amp; Command Mint
+    ChainB-&gt;&gt;User: Mint Wrapped Asset (e.g., 1 wETH)
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-43</div>
+        <pre class="mermaid">
+graph LR
+    ETH[Staked ETH] --&gt;|Secures| Ethereum[Ethereum Network]
+    ETH --&gt;|Opt-in Restaking| EigenLayer[EigenLayer Protocol]
+    EigenLayer --&gt;|Secures| AVS1[Oracle Service]
+    EigenLayer --&gt;|Secures| AVS2[DA Layer]
+    style ETH fill:#ff9,stroke:#333
+    style Ethereum fill:#bbf,stroke:#333
+    style EigenLayer fill:#bfb,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-44</div>
+        <pre class="mermaid">
+graph TD
+    ZK[Zero Knowledge Proofs] --&gt; SNARK[zk-SNARK]
+    ZK --&gt; STARK[zk-STARK]
+    SNARK --&gt;|Pro| SmallSize[Small Proof Size]
+    SNARK --&gt;|Con| TrustedSetup[Needs Trusted Setup*]
+    STARK --&gt;|Pro| Transparent[No Trusted Setup]
+    STARK --&gt;|Pro| Quantum[Post-Quantum Secure]
+    STARK --&gt;|Con| LargeSize[Large Proof Size]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-45</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant User
+    participant Wallet as Smart Contract Wallet
+    participant EP as EntryPoint Contract
+    participant PM as Paymaster Contract
+    
+    User-&gt;&gt;EP: Send UserOperation
+    EP-&gt;&gt;PM: validatePaymasterUserOp()
+    PM--&gt;&gt;EP: Approved (I&#x27;ll pay)
+    EP-&gt;&gt;Wallet: Execute Transaction
+    EP-&gt;&gt;PM: Post-Op (Charge PM or adjust balance)
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-46</div>
+        <pre class="mermaid">
+graph TD
+    subgraph Monolithic
+    M_Exec[Execution]
+    M_Cons[Consensus]
+    M_DA[Data Availability]
+    end
+    subgraph Modular
+    Rollup[Rollup - Execution] --&gt; Ethereum[Ethereum - Settlement/Consensus]
+    Rollup --&gt; Celestia[Celestia - Data Availability]
+    end
+    style Monolithic fill:#f9f,stroke:#333
+    style Modular fill:#bbf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-47</div>
+        <pre class="mermaid">
+graph LR
+    OR[Optimistic Rollup] --&gt;|Assumes Valid| L1_1[Ethereum]
+    OR --&gt;|Challenge Period 7 Days| Finality1[Finality]
+    ZKR[ZK Rollup] --&gt;|Generates Proof| L1_2[Ethereum]
+    L1_2 --&gt;|Instant Verification| Finality2[Finality]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-48</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant Victim as Vulnerable Contract
+    participant Attacker as Attacker Contract
+    
+    Attacker-&gt;&gt;Victim: withdraw()
+    Victim-&gt;&gt;Attacker: send funds (External Call)
+    Note over Attacker: Re-enters before state updates!
+    Attacker-&gt;&gt;Victim: withdraw() again
+    Victim-&gt;&gt;Attacker: send funds again...
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-49</div>
+        <pre class="mermaid">
+graph TD
+    Attacker[Attacker] --&gt;|Creates| ID1[Fake ID 1]
+    Attacker --&gt;|Creates| ID2[Fake ID 2]
+    Attacker --&gt;|Creates| ID3[Fake ID 3]
+    ID1 &amp; ID2 &amp; ID3 --&gt;|Overwhelm| Network[P2P Network]
+    Network --&gt;|Solution: PoS/PoW| Cost[Economic Cost Barrier]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-50</div>
+        <pre class="mermaid">
+graph LR
+    AddrA[Address A] --&gt;|Deposit + Secret| Pool[Tornado Cash Pool]
+    Pool --&gt;|Merkle Tree of Deposits| MT[Merkle Tree]
+    Secret --&gt;|Generate ZK Proof| Proof[ZK Proof]
+    Proof --&gt;|Verify| Contract[Mixer Contract]
+    Contract --&gt;|Withdraw| AddrB[Address B]
+    style Pool fill:#bbf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-51</div>
+        <pre class="mermaid">
+graph TD
+    User[User Order: 100 ETH to DAI] --&gt; Aggregator[DEX Aggregator]
+    Aggregator --&gt;|Route 1: 40%| Uni[Uniswap V3]
+    Aggregator --&gt;|Route 2: 40%| Curve[Curve Finance]
+    Aggregator --&gt;|Route 3: 20%| Sushi[Sushiswap]
+    Uni &amp; Curve &amp; Sushi --&gt;|Aggregate| Output[Best DAI Return]
+    style Aggregator fill:#f9f,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-52</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant Attacker
+    participant FL as Flash Loan Provider
+    participant DEX as Liquidity Pool
+    participant Lending as Lending Protocol
+    
+    Attacker-&gt;&gt;FL: Borrow $10M (No Collateral)
+    Attacker-&gt;&gt;DEX: Dump $10M to inflate Asset X price
+    Attacker-&gt;&gt;Lending: Deposit Asset X (now valued at $20M)
+    Attacker-&gt;&gt;Lending: Borrow $15M of ETH
+    Attacker-&gt;&gt;FL: Repay $10M + Fee
+    Note over Attacker: Profit: $5M ETH minus fees
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-53</div>
+        <pre class="mermaid">
+graph TD
+    Attacker[Attacker] --&gt;|Flash Loan| Tokens[Borrow 1M Governance Tokens]
+    Tokens --&gt;|Vote| Proposal[Malicious Proposal]
+    Proposal --&gt;|Passes| Treasury[Drain DAO Treasury]
+    Tokens --&gt;|Return| Lender[Flash Loan Provider]
+    style Proposal fill:#f99,stroke:#333
+    style Treasury fill:#f99,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-54</div>
+        <pre class="mermaid">
+graph LR
+    User[User] --&gt;|1 ETH| Lido[Lido Protocol]
+    Lido --&gt;|Stake| Beacon[Ethereum Beacon Chain]
+    Lido --&gt;|Issue| stETH[stETH Derivative]
+    stETH --&gt;|Use in| DeFi[DeFi Ecosystem]
+    style Lido fill:#bbf,stroke:#333
+    style stETH fill:#ff9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-55</div>
+        <pre class="mermaid">
+graph TD
+    subgraph MS[&quot;Multi-Sig (On-Chain)&quot;]
+    Key1[Key 1] &amp; Key2[Key 2] &amp; Key3[Key 3] --&gt;|Send Signatures| SC[Smart Contract]
+    SC --&gt;|Verify &amp; Execute| Tx1[Transaction]
+    end
+    subgraph MPC[&quot;MPC (Off-Chain)&quot;]
+    Share1[Share 1] &amp; Share2[Share 2] &amp; Share3[Share 3] --&gt;|Compute Off-Chain| SingleKey[Single Signature]
+    SingleKey --&gt;|Execute| Tx2[Standard Transaction]
+    end
+    style SC fill:#f9f,stroke:#333
+    style SingleKey fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-56</div>
+        <pre class="mermaid">
+graph TD
+    style USDC fill:#bbf,stroke:#333
+    style DAI fill:#ff9,stroke:#333
+    style UST fill:#f99,stroke:#333
+    
+    USDC[Fiat-Backed: USDC] --&gt;|Regulated| Banks[Off-chain Bank Reserves]
+    DAI[Over-Collateralized: DAI] --&gt;|Smart Contracts| Crypto[On-chain Crypto Vaults]
+    UST[Algorithmic: UST] --&gt;|Algorithm| LUNA[Burn/Mint Mechanics]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-57</div>
+        <pre class="mermaid">
+graph TD
+    Chain[Blockchain Data] --&gt;|Manifest| Subgraph[Subgraph]
+    Indexer[Indexer Node] --&gt;|Indexes| Subgraph
+    Curator[Curator] --&gt;|Signals| Subgraph
+    Delegator[Delegator] --&gt;|Stakes GRT on| Indexer
+    App[dApp Frontend] --&gt;|Queries| Indexer
+    style Subgraph fill:#ff9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-58</div>
+        <pre class="mermaid">
+graph TD
+    subgraph Web2
+    AppWeb2[Applications: Google, FB] ---|High Value| ProtocolWeb2[Protocols: HTTP, TCP/IP]
+    end
+    subgraph Web3
+    AppWeb3[Applications: Uniswap, OpenSea] ---|Low Value| ProtocolWeb3[Protocols: Ethereum, Solana]
+    end
+    style AppWeb2 fill:#f99,stroke:#333
+    style ProtocolWeb3 fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-59</div>
+        <pre class="mermaid">
+graph LR
+    User[User Transaction] --&gt;|Pays| TotalFee[Total Fee]
+    TotalFee --&gt;|Base Fee| Burn[Burned: Removed from Supply]
+    TotalFee --&gt;|Tip| Validator[Validator Reward]
+    style Burn fill:#f99,stroke:#333
+    style Validator fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-60</div>
+        <pre class="mermaid">
+graph TD
+    Issuer[University / DAO] --&gt;|Mints SBT| Soul[User Wallet/Soul]
+    Soul --&gt;|Attempt Transfer| Blocked[Forbidden: Cannot Transfer]
+    style Soul fill:#f9f,stroke:#333
+    style Blocked fill:#f99,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-61</div>
+        <pre class="mermaid">
+graph TD
+    subgraph Interactive ZKP
+    P1[Prover] --&gt;|1. Commitment| V1[Verifier]
+    V1 --&gt;|2. Challenge| P1
+    P1 --&gt;|3. Response| V1
+    end
+    subgraph Non-Interactive ZKP
+    P2[Prover] --&gt;|Generate Proof| Proof[Proof Object]
+    Proof --&gt;|Verify at any time| V2[Verifier]
+    end
+    style Proof fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-62</div>
+        <pre class="mermaid">
+graph TD
+    User[User Wallet] --&gt;|UserOp| Bundler[Bundler]
+    Bundler --&gt;|Query| Paymaster[Paymaster Contract]
+    Paymaster --&gt;|Validate &amp; Approve| Bundler
+    Bundler --&gt;|Execute Tx| Chain[Blockchain]
+    Paymaster --&gt;|Pays Gas in ETH| Bundler
+    User -.-&gt;|Optional: Pays in USDC| Paymaster
+    style Paymaster fill:#ff9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-63</div>
+        <pre class="mermaid">
+graph LR
+    subgraph Chain A
+    UserA[User] --&gt;|Lock 1 BTC| BridgeA[Bridge Contract]
+    end
+    subgraph Bridge Relayer
+    BridgeA --&gt;|Event| Relayer[Relayer/Validator]
+    end
+    subgraph Chain B
+    Relayer --&gt;|Mint| BridgeB[Bridge Contract]
+    BridgeB --&gt;|1 wBTC| UserB[User]
+    end
+    style BridgeA fill:#f99,stroke:#333
+    style BridgeB fill:#bbf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-64</div>
+        <pre class="mermaid">
+graph TD
+    Issuer[Issuer: e.g., University] --&gt;|Signs VC| Holder[Holder: User Wallet]
+    Holder --&gt;|Presents Proof| Verifier[Verifier: e.g., Employer]
+    Verifier --&gt;|Verifies DID| Blockchain[Blockchain/DID Registry]
+    style Holder fill:#f9f,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-65</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant User
+    participant L2 as Layer 2 Rollup
+    participant L1 as Layer 1 Ethereum
+    
+    User-&gt;&gt;L2: Execute Transaction
+    L2-&gt;&gt;L1: Post Batch (Optimistic)
+    Note over L1: 7-Day Challenge Window Opens
+    Note over L1: Challengers verify data
+    Note over L1: 7 days pass...
+    L1-&gt;&gt;L1: Finalize State
+    User-&gt;&gt;L1: Withdraw Funds (Available now)
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-66</div>
+        <pre class="mermaid">
+graph LR
+    Searcher[Searchers] --&gt;|Find MEV| Builder[Block Builders]
+    Builder --&gt;|Submit Blocks| Relay[Relays]
+    Relay --&gt;|Send Bids| Proposer[Block Proposers / Validators]
+    Proposer --&gt;|Sign Highest Bid| Chain[Ethereum Blockchain]
+    style Relay fill:#ff9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-67</div>
+        <pre class="mermaid">
+graph TD
+    User[User] --&gt;|Calls| Proxy[&quot;Proxy Contract (State)&quot;]
+    Proxy --&gt;|delegatecall| V1[&quot;Implementation V1 (Logic)&quot;]
+    Admin[Admin] --&gt;|Upgrade| Proxy
+    Proxy --&gt;|delegatecall| V2[&quot;Implementation V2 (New Logic)&quot;]
+    style Proxy fill:#bbf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-68</div>
+        <pre class="mermaid">
+graph TD
+    IPFS[IPFS] --&gt;|Requires| Pinning[Active Pinning by Nodes]
+    IPFS --&gt;|Pricing| Subscription[Pay monthly or lose data]
+    Arweave[Arweave] --&gt;|Uses| Endowment[Storage Endowment Pool]
+    Arweave --&gt;|Pricing| OneTime[Pay once, store forever]
+    style IPFS fill:#bbf,stroke:#333
+    style Arweave fill:#f9f,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-69</div>
+        <pre class="mermaid">
+graph TD
+    subgraph ERC-1155 Single Contract
+    ID1[ID 1: Gold Coins - Fungible]
+    ID2[ID 2: Sword - NFT]
+    ID3[ID 3: Shield - NFT]
+    end
+    Contract[Contract] --&gt;|Batch Transfer| User[User Wallet]
+    style Contract fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-70</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant Victim
+    participant Attacker
+    
+    Attacker-&gt;&gt;Victim: Withdraw Funds
+    Victim-&gt;&gt;Victim: Checks: Has Balance? Yes
+    Victim-&gt;&gt;Attacker: Transfer ETH (Interaction)
+    Note over Attacker: Fallback function triggered
+    Attacker-&gt;&gt;Victim: Withdraw Funds (Re-enter)
+    Victim-&gt;&gt;Victim: Checks: Has Balance? Yes (Not updated yet!)
+    Victim-&gt;&gt;Attacker: Transfer ETH again
+    Note over Victim: Balance only updated after loops end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-71</div>
+        <pre class="mermaid">
+graph TD
+    User[User Deposits 1 ETH and 100 DAI] --&gt; Pool[Liquidity Pool]
+    Market[ETH Price Doubles] --&gt; Arb[Arbitrageurs buy cheap ETH from Pool]
+    Pool --&gt; Result[Pool now has 0.7 ETH and 140 DAI]
+    User --&gt;|Withdraws| Loss[Value is less than holding 1 ETH and 100 DAI]
+    style Loss fill:#f99,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-72</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant User
+    participant Mempool
+    participant Bot as MEV Bot
+    participant DEX
+    
+    User-&gt;&gt;Mempool: Pending Buy Order (Asset X)
+    Bot-&gt;&gt;Mempool: Spots User Order
+    Bot-&gt;&gt;DEX: Buy Asset X (High Gas) - Price goes UP
+    User-&gt;&gt;DEX: Buy Asset X (Slippage hit) - Price goes HIGHER
+    Bot-&gt;&gt;DEX: Sell Asset X - Bot takes profit
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-73</div>
+        <pre class="mermaid">
+graph LR
+    User[User] --&gt;|Deposit Asset| Vault[ERC-4626 Vault]
+    Vault --&gt;|Mints| Shares[Yield-Bearing Shares]
+    Vault --&gt;|Deploys to| Strategy[Yield Strategy]
+    style Vault fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-74</div>
+        <pre class="mermaid">
+graph TD
+    EndpointA[Chain A Endpoint] --&gt;|Block Header| Oracle[Oracle]
+    EndpointA --&gt;|Tx Proof| Relayer[Relayer]
+    Oracle --&gt;|Deliver| EndpointB[Chain B Endpoint]
+    Relayer --&gt;|Deliver| EndpointB
+    EndpointB --&gt;|Verify Match| Execute[Execute Message]
+    style Oracle fill:#ff9,stroke:#333
+    style Relayer fill:#ff9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-75</div>
+        <pre class="mermaid">
+graph TD
+    subgraph Malicious
+    DoubleSign[Double Signing] --&gt;|Triggers| Slash[Slashing: Hard Loss + Ejection]
+    end
+    subgraph Negligent
+    Offline[Validator Offline] --&gt;|Triggers| Penalty[Inactivity Penalty: Slow leak of ETH]
+    end
+    style Slash fill:#f99,stroke:#333
+    style Penalty fill:#ff9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-76</div>
+        <pre class="mermaid">
+graph TD
+    User[User: $150 ETH Collateral / $100 DAI Borrowed] --&gt;|ETH Price Drops| Drop[Collateral falls to $110]
+    Drop --&gt;|Health Factor &lt; 1.0| Liquidatable[Eligible for Liquidation]
+    Liquidator[Liquidator Bot] --&gt;|Pays $50 DAI Debt| Protocol[Lending Protocol]
+    Protocol --&gt;|Gives $55 ETH| Liquidator[Liquidator earns $5 profit]
+    style Liquidatable fill:#f99,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-77</div>
+        <pre class="mermaid">
+graph TD
+    User[User Broadcasts Tx] --&gt; Mempool[Public Mempool]
+    Mempool --&gt;|Scanned by| Bot[MEV Bot / Predator]
+    Bot --&gt;|Submits Front-run Tx with higher gas| Miner[Miner/Validator]
+    Miner --&gt;|Includes Bot Tx first| Block[New Block]
+    style Mempool fill:#bbf,stroke:#333
+    style Bot fill:#f99,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-78</div>
+        <pre class="mermaid">
+graph TD
+    subgraph Centralized
+    API[Single API] --&gt;|Feeds| Node1[Single Node] --&gt;|Push| SC1[Smart Contract]
+    end
+    subgraph DC[&quot;Decentralized (Chainlink)&quot;]
+    Sources[Multiple APIs] --&gt; Nodes[Network of Nodes] --&gt;|Aggregate| SC2[Smart Contract]
+    end
+    style SC1 fill:#f99,stroke:#333
+    style SC2 fill:#9f9,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-79</div>
+        <pre class="mermaid">
+graph LR
+    User[User looks up alice.eth] --&gt; Registry[ENS Registry]
+    Registry --&gt;|Points to| Resolver[Resolver Contract]
+    Resolver --&gt;|Returns| Address[0x71C...897]
+    style Registry fill:#ff9,stroke:#333
+    style Resolver fill:#bbf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-80</div>
+        <pre class="mermaid">
+sequenceDiagram
+    participant DAO as The DAO Contract
+    participant Hacker as Attacker Contract
+    
+    Hacker-&gt;&gt;DAO: Withdraw (First Call)
+    DAO-&gt;&gt;Hacker: Transfer ETH
+    Note over Hacker: Fallback triggers recursive call
+    Hacker-&gt;&gt;DAO: Withdraw (Re-entered)
+    DAO-&gt;&gt;Hacker: Transfer ETH again
+    Note over DAO: Balance is never updated during loop!
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-81</div>
+        <pre class="mermaid">
+graph TD
+    UserA[User A Wallet]
+    UserB[User B Wallet]
+    NFT[Standard NFT]
+    SBT[Soulbound Token]
+    
+    UserA --&gt;|Can Transfer| NFT
+    NFT --&gt;|To| UserB
+    
+    UserA --&gt;|Bound To| SBT
+    SBT -.-&gt;|Cannot Transfer| UserB
+    
+    style SBT fill:#f9f,stroke:#333,stroke-width:2px
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-82</div>
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User
+    participant SCW as Smart Contract Wallet
+    participant Bundler
+    participant EntryPoint as EntryPoint Contract
+    participant Paymaster
+    
+    User-&gt;&gt;Bundler: Send UserOperation
+    Bundler-&gt;&gt;EntryPoint: handleOps([UserOps])
+    EntryPoint-&gt;&gt;SCW: Validate Operation
+    EntryPoint-&gt;&gt;Paymaster: Validate Gas Sponsorship (Optional)
+    EntryPoint-&gt;&gt;SCW: Execute Operation
+    EntryPoint-&gt;&gt;Bundler: Refund Gas
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-83</div>
+        <pre class="mermaid">
+graph LR
+    User[User Transaction]
+    Mempool[Public Mempool]
+    Searcher[MEV Searcher]
+    Builder[Block Builder]
+    Proposer[Validator/Proposer]
+    
+    User --&gt; Mempool
+    Searcher --&gt;|Monitors| Mempool
+    Searcher --&gt;|Creates Bundle| Builder
+    Builder --&gt;|Sends Block| Proposer
+    
+    style Searcher fill:#ffd2aa,stroke:#333
+    style Builder fill:#aaffaa,stroke:#333
+    style Proposer fill:#aaaaff,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-84</div>
+        <pre class="mermaid">
+graph LR
+    subgraph Source Chain
+        UserA[User] --&gt;|Lock Asset| BridgeA[Source Bridge Contract]
+    end
+    subgraph Relayer/Oracle
+        BridgeA --&gt;|Event| Monitor[Relayer/Validator Set]
+        Monitor --&gt;|Verify &amp; Sign| BridgeB
+    end
+    subgraph Destination Chain
+        BridgeB[Dest Bridge Contract] --&gt;|Mint Wrapped Asset| UserB[User]
+    end
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-85</div>
+        <pre class="mermaid">
+graph TD
+    Researcher[Researcher]
+    IPNFT[IP-NFT]
+    DAO[DeSci DAO]
+    Funders[Community Funders]
+    
+    Researcher --&gt;|Creates| IPNFT
+    IPNFT --&gt;|Funded By| DAO
+    Funders --&gt;|Pool Capital In| DAO
+    DAO --&gt;|Grants to| Researcher
+    
+    style IPNFT fill:#ccf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-86</div>
+        <pre class="mermaid">
+graph LR
+    Token[Native Token]
+    Lock[Lock Contract]
+    veToken[veToken]
+    Benefits[Voting Power + Fees]
+    
+    Token --&gt;|Lock for Time T| Lock
+    Lock --&gt;|Issues| veToken
+    veToken --&gt;|Grants| Benefits
+    
+    style veToken fill:#ffd,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-87</div>
+        <pre class="mermaid">
+graph TD
+    subgraph Groth16
+        S1[Per-Circuit Setup] --&gt; P1[Small Proof] --&gt; V1[Fast Verification]
+    end
+    subgraph PLONK
+        S2[Universal Setup] --&gt; P2[Medium Proof] --&gt; V2[Fast Verification]
+    end
+    
+    style Groth16 fill:#eef,stroke:#333
+    style PLONK fill:#fee,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-88</div>
+        <pre class="mermaid">
+graph LR
+    HTTP[HTTP: Location Based] --&gt;|Points To| Server[Specific Server]
+    IPFS[IPFS: Content Based] --&gt;|Points To| Hash[Cryptographic Hash/CID]
+    
+    Hash --&gt;|Can be served by| Node1[Node 1]
+    Hash --&gt;|Can be served by| Node2[Node 2]
+    Hash --&gt;|Can be served by| Node3[Node 3]
+    
+    style IPFS fill:#acf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-89</div>
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    Attacker-&gt;&gt;Lender: Take Flash Loan (Gov Tokens)
+    Attacker-&gt;&gt;GovContract: Cast Vote with borrowed tokens
+    GovContract-&gt;&gt;GovContract: Proposal Passes
+    Attacker-&gt;&gt;GovContract: Execute Proposal (Drain Funds)
+    Attacker-&gt;&gt;Lender: Repay Flash Loan
+    Note over Attacker: Profit retained
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-90</div>
+        <pre class="mermaid">
+graph LR
+    User[User]
+    ZKProof[ZK Compliance Proof]
+    Protocol[DeFi Protocol]
+    Regulator[Regulator]
+    
+    User --&gt;|Generates| ZKProof
+    ZKProof --&gt;|Validates| Protocol
+    User -.-&gt;|Provides Viewing Key| Regulator
+    
+    style ZKProof fill:#dfd,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-91</div>
+        <pre class="mermaid">
+graph TD
+    Tx[Transaction] --&gt;|Carries| Blob[Data Blob]
+    Blob --&gt;|Stored In| Consensus[Consensus Layer]
+    Tx --&gt;|Executed In| EVM[Execution Layer]
+    EVM -.-&gt;|Cannot Access| Blob
+    L2[Layer 2] --&gt;|Posts Data As| Blob
+    
+    style Blob fill:#fbb,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-92</div>
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    Contract-&gt;&gt;Contract: 1. Checks (require balance &gt;= amount)
+    Contract-&gt;&gt;Contract: 2. Effects (balance = balance - amount)
+    Contract-&gt;&gt;Attacker: 3. Interactions (transfer funds)
+    Attacker-&gt;&gt;Contract: Reentrant Call (fallback)
+    Contract-&gt;&gt;Contract: 1. Checks (FAILS: balance is 0)
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-93</div>
+        <pre class="mermaid">
+graph TD
+    Stable[Algorithmic Stablecoin] &lt;--&gt;|Peg Mechanism| Volatile[Volatile Token]
+    Stable --&gt;|Panic Selling| Drop[Price Drops Below Peg]
+    Drop --&gt;|Triggers| Mint[Mint Volatile Token to Burn Stable]
+    Mint --&gt;|Causes| Inflation[Hyper-inflation of Volatile Token]
+    Inflation --&gt;|Leads To| Collapse[Complete Collapse/Death Spiral]
+    
+    style Collapse fill:#f99,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-94</div>
+        <pre class="mermaid">
+graph LR
+    Issuer[Issuer e.g., University] --&gt;|Issues VC| Holder[Holder/User Wallet]
+    Holder --&gt;|Presents Proof| Verifier[Verifier e.g., Employer]
+    Verifier --&gt;|Checks DID| Blockchain[Blockchain/DID Registry]
+    Blockchain --&gt;|Verifies Authenticity| Verifier
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-95</div>
+        <pre class="mermaid">
+graph TD
+    PoW[Proof of Work Chain] --&gt;|Merged Into| PoS[Proof of Stake Chain]
+    PoW --&gt;|High Issuance| ETH[ETH Supply]
+    PoS --&gt;|Low Issuance| ETH
+    Activity[High Network Activity] --&gt;|Burns Fee| ETH
+    ETH --&gt;|Net Effect| Deflation[Potential Deflation]
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-96</div>
+        <pre class="mermaid">
+graph LR
+    User[User] --&gt;|Calls| Proxy[Proxy Contract Storage]
+    Proxy --&gt;|delegatecall| LogicV1[Logic Contract V1]
+    Admin[Admin] --&gt;|Upgrades to| LogicV2[Logic Contract V2]
+    Proxy --&gt;|delegatecall| LogicV2
+    
+    style Proxy fill:#ccf,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-97</div>
+        <pre class="mermaid">
+graph TD
+    Inflow[New Players/Investment] --&gt;Pool[Reward Pool]
+    Pool --&gt;|Earned By| Players[Players]
+    Players --&gt;|Sell on Market| Dump[Price Drop]
+    Sink[Token Sinks: Upgrades/Cosmetics] --&gt;|Burns/Recycles| Pool
+    
+    style Dump fill:#fbb,stroke:#333
+    style Sink fill:#bfb,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-98</div>
+        <pre class="mermaid">
+graph TD
+    Web2[Web2: Siloed] --&gt; FB[Facebook Graph]
+    Web2 --&gt; TW[Twitter Graph]
+    
+    Web3[Web3: Shared &amp; Owned] --&gt; Profile[User Profile NFT]
+    Profile --&gt; App1[Lens App A]
+    Profile --&gt; App2[Lens App B]
+    Profile --&gt; App3[Lens App C]
+    
+    style Web3 fill:#bfb,stroke:#333
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-99</div>
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    Attacker-&gt;&gt;DEX: 1. Buy Asset (Front-run)
+    Victim-&gt;&gt;DEX: 2. Buy Asset (Worse Price)
+    Attacker-&gt;&gt;DEX: 3. Sell Asset (Profit)
+        </pre>
+    </div>
+
+    <div class="test-case">
+        <div class="title">Question ID: web3-100</div>
+        <pre class="mermaid">
+graph TD
+    Hurdle1[Seed Phrases] --&gt; Sol1[Account Abstraction]
+    Hurdle2[High Gas Fees] --&gt; Sol2[L2 Rollups/Danksharding]
+    Hurdle3[Scams/Hacks] --&gt; Sol3[Tx Simulation/Guardrails]
+    
+    style Sol1 fill:#bfb,stroke:#333
+    style Sol2 fill:#bfb,stroke:#333
+    style Sol3 fill:#bfb,stroke:#333
+        </pre>
+    </div>
+
+</body>
+</html>
